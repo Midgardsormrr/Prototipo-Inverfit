@@ -26,7 +26,6 @@ function closeMobile() {
         <component :is="Component" />
       </transition>
     </router-view>
-    <ToastContainer />
   </div>
 
   <!-- Coach Dashboard View (Sidebar + TopNavbar) -->

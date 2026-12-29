@@ -27,6 +27,7 @@ type UpdatePaymentRequest struct {
 // PaymentResponse represents the payment object exposed to the Vue 3 frontend.
 // It is 100% compatible with the TypeScript 'Payment' interface.
 type PaymentResponse struct {
+	Notification         string  `json:"notification,omitempty"`
 	ID                   string  `json:"id"`
 	StudentID            string  `json:"studentId"`
 	StudentName          string  `json:"studentName"`

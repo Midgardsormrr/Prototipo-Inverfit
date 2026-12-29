@@ -3,7 +3,7 @@ import { ref, computed } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { onMounted } from 'vue'
 import { useGymStore } from '@/stores/gym'
-import { Trash2, AlertTriangle, Activity, List, Plus, ArrowLeft } from 'lucide-vue-next'
+import { AlertTriangle, Activity, List, Plus, ArrowLeft } from 'lucide-vue-next'
 import PabloEvaluationWorkbook from '@/components/evaluations/PabloEvaluationWorkbook.vue'
 
 const router = useRouter()
@@ -13,6 +13,7 @@ const gymStore = useGymStore()
 // View Mode: 'list' (general overview of all students) as default, 'workbook' (official evaluation workbook)
 const viewMode = ref<'list' | 'workbook'>('list')
 const selectedWorkbookStudentId = ref('')
+const selectedEvaluationId = ref('')
 
 const searchName = ref('')
 const selectedStatus = ref('')
@@ -110,13 +111,15 @@ const lastUpdateDate = computed(() => {
   return list[0].date
 })
 
-function openWorkbookForStudent(studentId: string) {
+function openWorkbookForStudent(studentId: string, evaluationId: string) {
+  selectedEvaluationId.value = evaluationId
   selectedWorkbookStudentId.value = studentId
   viewMode.value = 'workbook'
 }
 
 function startNewEvaluation(studentId?: string) {
-  if (studentId) selectedWorkbookStudentId.value = studentId
+  selectedEvaluationId.value = 'new'
+  selectedWorkbookStudentId.value = studentId || ''
   viewMode.value = 'workbook'
 }
 
@@ -124,11 +127,6 @@ function goToStudent(studentId: string) {
   router.push(`/alumnos/${studentId}`)
 }
 
-async function handleDelete(id: string) {
-  if (confirm('¿Eliminar este registro de evaluación?')) {
-    await gymStore.deleteEvaluation(id)
-  }
-}
 </script>
 
 <template>
@@ -193,7 +191,7 @@ async function handleDelete(id: string) {
         </span>
       </div>
 
-      <PabloEvaluationWorkbook :student-id="selectedWorkbookStudentId" />
+      <PabloEvaluationWorkbook :student-id="selectedWorkbookStudentId" :evaluation-id="selectedEvaluationId" />
     </div>
 
     <!-- VIEW 2: GENERAL LIST & KPIS -->
@@ -305,7 +303,7 @@ async function handleDelete(id: string) {
                 v-for="ev in filteredEvaluations"
                 :key="ev.id"
                 class="hover:bg-[#FAF9F6] transition-colors group cursor-pointer"
-                @click="openWorkbookForStudent(ev.studentId)"
+                @click="openWorkbookForStudent(ev.studentId, ev.id)"
               >
                 <!-- Alumno -->
                 <td class="py-4 px-6 text-[13px] font-medium text-[#191A1D]">
@@ -367,7 +365,7 @@ async function handleDelete(id: string) {
                 <td class="py-4 px-6 text-[13px] font-semibold text-right whitespace-nowrap" @click.stop>
                   <div class="flex items-center justify-end gap-3">
                     <button
-                      @click.stop="openWorkbookForStudent(ev.studentId)"
+                      @click.stop="openWorkbookForStudent(ev.studentId, ev.id)"
                       class="text-[#CEA549] hover:text-[#BA923B] hover:underline cursor-pointer font-bold flex items-center gap-1"
                     >
                       <component :is="ev.isRegistered ? Activity : Plus" class="w-3.5 h-3.5" />
@@ -379,13 +377,7 @@ async function handleDelete(id: string) {
                     >
                       Ficha Alumno
                     </button>
-                    <button
-                      @click="handleDelete(ev.id)"
-                      title="Eliminar registro"
-                      class="p-1 text-[#8E9097] hover:text-rose-600 transition-colors cursor-pointer"
-                    >
-                      <Trash2 class="w-4 h-4" />
-                    </button>
+
                   </div>
                 </td>
               </tr>

@@ -67,6 +67,7 @@ export const initialCoachAvailability: DayAvailability[] = [
 // Términos y condiciones y reglamento oficial INVERFIT
 export const initialTermsVersions: TermsVersion[] = [
   {
+    number: 1,
     version: 'v1.0 (2026)',
     title: 'Términos y Condiciones del Servicio de Entrenamiento — INVERFIT',
     effectiveDate: 'Octubre 2026',

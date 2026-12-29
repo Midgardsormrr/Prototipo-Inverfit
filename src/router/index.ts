@@ -52,6 +52,12 @@ const router = createRouter({
       meta: { title: 'Contratos y consentimientos' }
     },
     {
+      path: '/firmar-terminos',
+      name: 'firmar-terminos',
+      component: () => import('@/views/TermsSignatureView.vue'),
+      meta: { title: 'Firmar términos', public: true }
+    },
+    {
       path: '/registro-alumno',
       name: 'registro-alumno',
       component: () => import('@/views/PublicOnboardingView.vue'),

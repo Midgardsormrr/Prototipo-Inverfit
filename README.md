@@ -224,3 +224,33 @@ La plataforma cuenta con un backend modular implementado en **Go + Gin** conecta
 - **Versión de la plataforma:** `INVERFIT ❯❯ v1.1`
 - **Ciclo de Cobranza:** Oficial del 1 al 5 de cada mes mediante pasarela e integraciones SumUp.
 - **Consentimientos:** Respaldo digital de firmas conforme al reglamento interno oficial de 4 cláusulas.
+
+### Confirmación de pagos por correo
+
+En modo API, al registrar un pago nuevo o confirmar uno pendiente, el backend envía un mensaje de texto al correo del alumno. Incluye la fecha y el monto si está registrado. El mensaje no incluye comprobantes ni notas internas.
+
+Configura `RESEND_API_KEY` y `PAYMENT_EMAIL_FROM` (remitente verificado en Resend) en el entorno del servidor o en `.env.stack` para Docker Compose. Recrea el contenedor de la API tras modificar estas variables. Mantén las claves fuera de las variables VITE y del repositorio. Habilita el envío únicamente en una API con acceso restringido a personal autorizado.
+
+El modo demo guarda el pago localmente y no envía correos. Si el envío falla o falta configuración, el pago permanece registrado. El aviso de envío indica que el proveedor aceptó la solicitud y no garantiza entrega en la bandeja de entrada. No vuelvas a registrar el pago para reenviar el correo.
+
+### Ficha de evaluación
+
+Desde la ficha del alumno o Evaluaciones, pulsa **Descargar PDF**. El navegador genera un documento de siete páginas con los valores actuales y el protocolo seleccionado, incluso si todavía no guardaste los cambios. La descarga no guarda la evaluación.
+
+### RF-04 · Historial médico y evolución
+
+- En **Alumnos → Ficha → Datos personales**, selecciona **Editar** para actualizar los antecedentes médicos. Al guardar un cambio clínico o de contacto de emergencia, se conserva la versión anterior. El historial permite comparar dos versiones y descargar la seleccionada en PDF. El formulario de ingreso conserva su firma original.
+- En **Evaluaciones**, usa **Nueva evaluación** para una medición independiente. Elige una fecha libre. **Guardar corrección** crea una revisión del registro seleccionado. Las revisiones anteriores se consultan en el selector de historial y se pueden descargar en PDF.
+- En **Evolución**, filtra las fechas y la categoría, elige el indicador y compara A y B. La variación es B menos A. Los porcentajes se comparan en puntos porcentuales. Las revisiones históricas no cuentan como mediciones adicionales y una casilla vacía no equivale a cero.
+
+La configuración `VITE_STUDENTS_DATA_SOURCE` controla también las evaluaciones. En modo demo los datos quedan en el navegador. En modo API se usa la colección `evaluation_versions` y el campo `medicalHistory` del alumno. Despliega la API actualizada junto con el frontend. Las evaluaciones antiguas del navegador se consultan por ID de alumno y se incorporan al servidor al corregirlas. No hay una importación masiva automática. El servidor debe tener acceso restringido antes de usar datos clínicos reales.
+
+### RF-05 · Renovación de términos
+
+En **Contratos → Gestionar términos**, introduce una versión nueva, edita el texto, pulsa **Revisar publicación** y confirma. Todos los alumnos registrados, incluidos los inactivos, quedan pendientes de firmar esa versión. Los registros archivados quedan fuera. Las firmas pendientes no afectan a las reservas, cambios de horario ni cancelaciones. La firma original y los datos de ingreso se conservan.
+
+- En modo demo, usa **Firmar presencialmente** o **Copiar enlace** en el mismo navegador y origen. No se envían correos. Para probar una segunda versión, cambia el identificador de la versión.
+- En modo API, usa `VITE_STUDENTS_DATA_SOURCE=api`. Configura `TERMS_ADMIN_KEY` en el servidor con una clave privada y larga. Pablo la introduce en Contratos para publicar, emitir enlaces o consultar las firmas. No se almacena en el navegador. El acceso al resto de la API debe restringirse antes de utilizar datos reales.
+- Para los correos configura `PUBLIC_APP_URL` con el origen HTTPS del frontend, `RESEND_API_KEY` y `PAYMENT_EMAIL_FROM` con el remitente verificado. El frontend debe servir la ruta `/firmar-terminos`. Mantén las claves fuera de las variables VITE. Reinicia la API tras cambiar el entorno.
+- El servidor consulta la cola de MongoDB cada minuto mientras está activo. Si falta configuración, los envíos quedan pendientes y se procesarán al activarla para la versión vigente. Una dirección ausente o de ejemplo requiere corrección y reenvío manual. El indicador de envío refleja la aceptación del proveedor.
+- Cada enlace es personal, sirve una sola vez y vence a los siete días. Regenerarlo invalida el anterior. Tras el primer correo se envían hasta tres recordatorios separados por 72 horas si no hay firma. El servidor renueva el enlace caducado al enviar un recordatorio. Una firma o una publicación posterior detiene los avisos de la versión anterior. Un reenvío manual no consume recordatorios y aplaza el siguiente aviso automático 72 horas.

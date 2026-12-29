@@ -10,4 +10,5 @@ const pinia = createPinia()
 app.use(pinia)
 app.use(router)
 
-app.mount('#app')
+// Resolve public routes before mounting dashboard components.
+void router.isReady().then(() => app.mount('#app'))

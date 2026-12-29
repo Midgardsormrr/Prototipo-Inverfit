@@ -35,6 +35,10 @@ services:
     environment:
       APP_ENV: ${APP_ENV:-production}
       HTTP_PORT: 8080
+      TERMS_ADMIN_KEY: ${TERMS_ADMIN_KEY:-}
+      PUBLIC_APP_URL: ${PUBLIC_APP_URL:-}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      PAYMENT_EMAIL_FROM: ${PAYMENT_EMAIL_FROM:-}
       MONGODB_URI: ${MONGODB_URI}
       MONGODB_DATABASE: ${MONGODB_DATABASE:-inverfit_container}
       CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:5173}

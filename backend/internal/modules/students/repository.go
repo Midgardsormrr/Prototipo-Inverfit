@@ -131,6 +131,7 @@ func (r *mongoRepository) Update(ctx context.Context, student *Student) error {
 		return ErrDatabaseUnavailable
 	}
 
+	previous := student.UpdatedAt
 	student.UpdatedAt = time.Now().UTC()
 
 	filter := bson.M{
@@ -138,6 +139,9 @@ func (r *mongoRepository) Update(ctx context.Context, student *Student) error {
 		"archivedAt": nil,
 	}
 
+	if !previous.IsZero() {
+		filter["updatedAt"] = previous
+	}
 	updateDoc := bson.M{
 		"$set": bson.M{
 			"fullName":            student.FullName,
@@ -151,6 +155,8 @@ func (r *mongoRepository) Update(ctx context.Context, student *Student) error {
 			"membershipDueDate":   student.MembershipDueDate,
 			"notes":               student.Notes,
 			"healthConditions":    student.HealthConditions,
+			"medicalHistory":      student.MedicalHistory,
+			"onboarding":          student.Onboarding,
 			"emergencyContact":    student.EmergencyContact,
 			"updatedAt":           student.UpdatedAt,
 		},
@@ -162,7 +168,7 @@ func (r *mongoRepository) Update(ctx context.Context, student *Student) error {
 	}
 
 	if res.MatchedCount == 0 {
-		return ErrStudentNotFound
+		return ErrStaleRecord
 	}
 
 	return nil

@@ -5,6 +5,11 @@ import { studentService } from '@/services/students'
 import { Send, Edit, AlertCircle, ArrowLeft, Loader2, RefreshCw, AlertTriangle, Check, ShieldCheck, Heart, Activity, FileCheck2 } from 'lucide-vue-next'
 import SimulatedActionModal from '@/components/modals/SimulatedActionModal.vue'
 import RegisterPaymentModal from '@/components/modals/RegisterPaymentModal.vue'
+import { questions, medicalVersions, clinicalFields } from '@/services/medical'
+import { useAuthStore } from '@/stores/auth'
+import MedicalHistory from '@/components/evaluations/MedicalHistory.vue'
+import StudentProgress from '@/components/evaluations/StudentProgress.vue'
+import { chronological } from '@/services/evaluations'
 import PabloEvaluationWorkbook from '@/components/evaluations/PabloEvaluationWorkbook.vue'
 import type { Student, FrequencyType, StudentStatus } from '@/types'
 
@@ -14,7 +19,14 @@ const props = defineProps<{
 
 const gymStore = useGymStore()
 
-const currentTab = ref<'resumen' | 'datos' | 'pagos' | 'evaluaciones' | 'contrato'>('resumen')
+const auth = useAuthStore()
+const clinical = ref(clinicalFields())
+const targetEvaluation = ref('')
+function openEvaluation(id: string) {
+  targetEvaluation.value = id
+  currentTab.value = 'evaluaciones'
+}
+const currentTab = ref<'evolucion' | 'resumen' | 'datos' | 'pagos' | 'evaluaciones' | 'contrato'>('resumen')
 const isEditing = ref(false)
 const isSaving = ref(false)
 const saveError = ref<string | null>(null)
@@ -73,9 +85,8 @@ async function fetchStudentData() {
   }
 }
 
-async function onEvaluationSaved() {
-  await gymStore.reloadData()
-  await fetchStudentData()
+function onEvaluationSaved(ev: { id: string }) {
+  targetEvaluation.value = ev.id
 }
 
 onMounted(() => {
@@ -86,6 +97,9 @@ onMounted(() => {
 })
 
 watch(() => props.id, () => {
+  targetEvaluation.value = ''
+  currentTab.value = 'resumen'
+  isEditing.value = false
   fetchStudentData()
 })
 
@@ -105,8 +119,9 @@ const editForm = ref({
   notes: ''
 })
 
-watch(student, (s) => {
+function resetEditForm(s: Student | null) {
   if (s) {
+    clinical.value = clinicalFields(medicalVersions(s).at(-1))
     editForm.value = {
       fullName: s.fullName,
       planName: s.planName,
@@ -122,7 +137,11 @@ watch(student, (s) => {
       notes: s.notes || ''
     }
   }
-}, { immediate: true })
+}
+watch(student, resetEditForm, { immediate: true })
+watch(isEditing, editing => {
+  if (!editing) resetEditForm(student.value)
+})
 
 const studentPayments = computed(() => {
   if (!student.value) return []
@@ -131,7 +150,7 @@ const studentPayments = computed(() => {
 
 const studentEvaluations = computed(() => {
   if (!student.value) return []
-  return gymStore.evaluations.filter(e => e.studentId === student.value!.id)
+  return gymStore.evaluations.filter(e => e.studentId === student.value!.id && e.status === 'Registrada').sort(chronological).reverse()
 })
 
 const studentContract = computed(() => {
@@ -155,6 +174,9 @@ async function handleSaveEdit() {
       phone: editForm.value.phone,
       email: editForm.value.email,
       emergencyContact: editForm.value.emergencyContact,
+      clinical: clinical.value,
+      medicalAuthor: auth.user?.name || 'Entrenador',
+      expectedMedicalCount: student.value.medicalHistory?.length || 0,
       healthConditions: editForm.value.healthConditions,
       notes: editForm.value.notes
     })
@@ -174,11 +196,6 @@ async function handleSendPaymentLink() {
   showLinkModal.value = true
 }
 
-async function toggleContractStatus() {
-  if (!studentContract.value) return
-  const nextStatus = studentContract.value.status === 'Aceptado' ? 'Pendiente' : 'Aceptado'
-  await gymStore.updateContractStatus(studentContract.value.id, nextStatus)
-}
 </script>
 
 <template>
@@ -233,7 +250,7 @@ async function toggleContractStatus() {
       </div>
 
       <button
-        @click="isEditing = !isEditing"
+        @click="currentTab = 'datos'; isEditing = !isEditing"
         class="h-[38px] px-4 bg-white border border-[#DCD8CF] hover:bg-[#FAF9F6] text-[#191A1D] rounded-[6px] text-[13px] font-semibold transition-colors flex items-center justify-center gap-1.5 self-start sm:self-auto cursor-pointer shadow-2xs"
       >
         <Edit class="w-4 h-4 text-[#8C6B1B]" />
@@ -327,7 +344,7 @@ async function toggleContractStatus() {
       </button>
 
       <button
-        @click="currentTab = 'evaluaciones'"
+        @click="openEvaluation('')"
         class="py-3 px-4 text-[13px] font-bold border-b-2 transition-colors cursor-pointer whitespace-nowrap flex items-center gap-1.5"
         :class="currentTab === 'evaluaciones' ? 'border-[#CEA549] text-[#191A1D]' : 'border-transparent text-[#6B6D74] hover:text-[#191A1D]'"
       >
@@ -337,6 +354,8 @@ async function toggleContractStatus() {
         </span>
       </button>
 
+      <button @click="currentTab = 'evolucion'" class="py-3 px-4 text-[13px] font-bold border-b-2 cursor-pointer"
+        :class="currentTab === 'evolucion' ? 'border-[#CEA549]' : 'border-transparent text-[#6B6D74]'">Evolución</button>
       <button
         @click="currentTab = 'contrato'"
         class="py-3 px-4 text-[13px] font-bold border-b-2 transition-colors cursor-pointer whitespace-nowrap"
@@ -408,7 +427,7 @@ async function toggleContractStatus() {
             <div class="py-2.5 flex items-center justify-between">
               <span class="text-[12px] text-[#6B6D74]">Documento firmado</span>
               <span class="text-[13px] text-[#191A1D] font-semibold">
-                {{ student.onboarding?.digitalSignature ? 'Firma digital registrada ✓' : (studentContract?.status === 'Aceptado' ? 'Aceptado digitalmente' : 'Pendiente de firma') }}
+                {{ studentContract?.status === 'Aceptado' ? 'Firma registrada ✓' : 'Pendiente de firma' }}
               </span>
             </div>
           </div>
@@ -497,7 +516,7 @@ async function toggleContractStatus() {
 
         <div class="pt-2">
           <button
-            @click="currentTab = 'evaluaciones'"
+            @click="openEvaluation('')"
             class="h-[38px] px-4 bg-[#CEA549] hover:bg-[#BA923B] text-[#0B0B0D] rounded-[6px] text-[13px] font-bold transition-all cursor-pointer shadow-xs flex items-center justify-center gap-2 w-full sm:w-auto"
           >
             <Activity class="w-4 h-4" />
@@ -661,6 +680,15 @@ async function toggleContractStatus() {
           ></textarea>
         </div>
 
+        <fieldset v-if="isEditing" class="grid sm:grid-cols-2 gap-4 pt-4 border-t border-stone-200">
+          <legend class="font-bold text-sm">Actualización médica</legend>
+          <label v-for="(label,key) in questions" :key="key" class="text-xs font-semibold">{{ label }}
+            <select v-if="key==='hadCovid' || key==='injuriesPreventExercise'" v-model="clinical[key]" class="w-full border border-stone-300 rounded-md p-2 block mt-1">
+              <option value="">Sin registro</option><option value="Si">Sí</option><option>No</option>
+            </select>
+            <textarea v-else v-model="clinical[key]" rows="2" class="w-full border border-stone-300 rounded-md p-2 mt-1 font-normal"></textarea>
+          </label>
+        </fieldset>
         <div v-if="isEditing" class="pt-4 flex justify-end gap-3 border-t border-[#ECE8E1]">
           <button
             type="button"
@@ -681,6 +709,7 @@ async function toggleContractStatus() {
         </div>
       </form>
 
+      <MedicalHistory :student="student" />
       <!-- Detailed 20 questions from Onboarding (Pablo's forms.app / Auto-ingreso) -->
       <div v-if="student.onboarding" class="mt-8 pt-6 border-t border-[#ECE8E1] space-y-6">
         <div class="flex items-center justify-between">
@@ -830,12 +859,14 @@ async function toggleContractStatus() {
       </div>
     </div>
 
+    <StudentProgress v-else-if="currentTab === 'evolucion'" :key="student.id" :records="studentEvaluations" @open="openEvaluation" />
     <!-- TAB 4: EVALUACIONES (EVALUACIÓN CIENTÍFICA OFICIAL INVERFIT) -->
     <div v-else-if="currentTab === 'evaluaciones'" class="space-y-6">
       <PabloEvaluationWorkbook
         v-if="student"
         :student-id="student.id"
         :initial-student="student"
+        :evaluation-id="targetEvaluation"
         @saved="onEvaluationSaved"
       />
     </div>
@@ -847,13 +878,7 @@ async function toggleContractStatus() {
           <h3 class="text-[16px] font-bold text-[#191A1D]">Contrato y Términos y Condiciones</h3>
           <p class="text-xs text-[#6B6D74]">Estado de consentimiento informado y aceptación de servicios.</p>
         </div>
-        <button
-          @click="toggleContractStatus"
-          class="px-3.5 py-1.5 rounded text-xs font-bold transition-colors cursor-pointer"
-          :class="studentContract?.status === 'Aceptado' ? 'bg-[#FEF7E0] text-[#B06000] hover:bg-[#FEEFC3]' : 'bg-[#E6F4EA] text-[#137333] hover:bg-[#CEEAD6]'"
-        >
-          {{ studentContract?.status === 'Aceptado' ? 'Marcar como pendiente' : 'Marcar como aceptado' }}
-        </button>
+        <router-link class="text-xs font-bold text-[#805D0E] underline" :to="{path:'/contratos',query:{alumno:student.fullName}}">Consultar documentos y firmas</router-link>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 bg-[#FAF9F6] rounded-lg border border-[#E2DFD8] text-xs">
@@ -878,10 +903,10 @@ async function toggleContractStatus() {
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
             <ShieldCheck class="w-5 h-5 text-[#CEA549]" />
-            <h4 class="text-sm font-bold text-[#191A1D]">Firma Digital Táctil Registrada</h4>
+            <h4 class="text-sm font-bold text-[#191A1D]">Firma original de ingreso</h4>
           </div>
           <span class="px-2.5 py-0.5 rounded text-[11px] font-bold bg-[#E6F4EA] text-[#137333] border border-[#137333]/20 flex items-center gap-1">
-            <Check class="w-3.5 h-3.5" /> Aceptado & Firmado Digitalmente
+            <Check class="w-3.5 h-3.5" /> Registro de ingreso
           </span>
         </div>
 
@@ -902,20 +927,12 @@ async function toggleContractStatus() {
             <strong class="text-[#191A1D]">Versión de términos:</strong>
             {{ student.onboarding.termsVersion || 'v1.0 (Oficial Pablo)' }}
           </p>
-          <p class="sm:col-span-2 text-[11px] text-[#137333] font-medium">
-            ✓ Cláusulas aceptadas: Declaración jurada de salud, asunción de riesgos, política de pagos (del 1 al 5) y cupos de 75 min.
-          </p>
         </div>
       </div>
-
-      <div class="p-4 bg-[#FAF9F6] rounded-lg border border-[#E2DFD8] text-xs text-[#191A1D] font-mono leading-relaxed max-h-60 overflow-y-auto whitespace-pre-wrap">
-CONTRATO DE ADHESIÓN Y CONSENTIMIENTO DE ENTRENAMIENTO — INVERFIT
-Alumno: {{ student.fullName }}
-Plan: {{ student.frequency }}
-Horario acordado: {{ studentAssignedSchedule }}
-
-El alumno declara encontrarse en condiciones físicas para participar en sesiones de fuerza y acondicionamiento. Acepta que los cambios de horario dependen de la disponibilidad del coach dentro de la misma semana y que las inasistencias sin aviso previo no aplazan la mensualidad.
-      </div>
+      <section v-for="doc in gymStore.terms.filter(d=>d.isCurrent)" :key="doc.version" class="p-4 bg-[#FAF9F6] rounded-lg text-xs leading-relaxed max-h-60 overflow-y-auto">
+        <h4 class="font-bold mb-2">{{ doc.title }} · {{ doc.version }}</h4>
+        <p class="whitespace-pre-wrap">{{ doc.content }}</p>
+      </section>
     </div>
 
     <!-- Modals -->

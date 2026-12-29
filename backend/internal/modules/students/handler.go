@@ -5,6 +5,7 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
+	"go.mongodb.org/mongo-driver/mongo"
 )
 
 // ErrorDetail estructura el detalle de error estandarizado para la API.
@@ -20,7 +21,8 @@ type ErrorResponse struct {
 
 // Handler gestiona los endpoints HTTP del módulo de alumnos.
 type Handler struct {
-	service Service
+	service     Service
+	evaluations *mongo.Collection
 }
 
 // NewHandler inicializa una nueva instancia de Handler con su servicio inyectado.
@@ -32,6 +34,8 @@ func NewHandler(service Service) *Handler {
 
 // RegisterRoutes registra los endpoints del módulo de alumnos bajo el grupo recibido (ej: /api/v1/students).
 func (h *Handler) RegisterRoutes(rg *gin.RouterGroup) {
+	rg.GET("/evaluations", h.listEvaluations)
+	rg.POST("/:id/evaluations", h.saveEvaluation)
 	rg.GET("", h.List)
 	rg.GET("/:id", h.GetByID)
 	rg.POST("", h.Create)
@@ -132,6 +136,8 @@ func (h *Handler) Delete(c *gin.Context) {
 // respondError mapea los errores de dominio de la capa service a respuestas HTTP con códigos de estado pertinentes.
 func (h *Handler) respondError(c *gin.Context, err error) {
 	switch {
+	case errors.Is(err, ErrStaleRecord):
+		c.JSON(409, ErrorResponse{ErrorDetail{"STALE_RECORD", err.Error()}})
 	case errors.Is(err, ErrStudentNotFound):
 		c.JSON(http.StatusNotFound, ErrorResponse{
 			Error: ErrorDetail{

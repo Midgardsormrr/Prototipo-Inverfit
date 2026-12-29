@@ -12,7 +12,7 @@ import (
 )
 
 var (
-	dateRegex = regexp.MustCompile(`^\d{4}-\d{2}-\d{2}$`)
+	dateRegex        = regexp.MustCompile(`^\d{4}-\d{2}-\d{2}$`)
 	santiagoLocation *time.Location
 )
 
@@ -38,13 +38,15 @@ type Service interface {
 }
 
 type service struct {
+	mailer        *PaymentMailer
 	repo          Repository
 	studentReader StudentReader
 }
 
 // NewService creates a new payments service instance with required dependencies.
-func NewService(repo Repository, studentReader StudentReader) Service {
+func NewService(repo Repository, studentReader StudentReader, mailer *PaymentMailer) Service {
 	return &service{
+		mailer:        mailer,
 		repo:          repo,
 		studentReader: studentReader,
 	}
@@ -171,6 +173,7 @@ func (s *service) RegisterPayment(ctx context.Context, req RegisterPaymentReques
 	}
 
 	resp := ToPaymentResponse(saved)
+	resp.Notification = s.mailer.notify(ctx, student.Email, saved)
 	return &resp, nil
 }
 

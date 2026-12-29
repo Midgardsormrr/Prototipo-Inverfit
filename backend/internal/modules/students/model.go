@@ -21,14 +21,14 @@ const (
 // StudentOnboarding almacena las 20 preguntas oficiales del formulario de Pablo + consentimiento y firma.
 type StudentOnboarding struct {
 	// 1. Demográficos
-	Rut             string `bson:"rut,omitempty" json:"rut"`
-	BirthDate       string `bson:"birthDate,omitempty" json:"birthDate"`
-	Age             int    `bson:"age,omitempty" json:"age"`
-	Gender          string `bson:"gender,omitempty" json:"gender"`
-	Comuna          string `bson:"comuna,omitempty" json:"comuna"`
-	Occupation      string `bson:"occupation,omitempty" json:"occupation"`
-	HasChildren     string `bson:"hasChildren,omitempty" json:"hasChildren"`
-	ChildrenCount   string `bson:"childrenCount,omitempty" json:"childrenCount"`
+	Rut           string `bson:"rut,omitempty" json:"rut"`
+	BirthDate     string `bson:"birthDate,omitempty" json:"birthDate"`
+	Age           int    `bson:"age,omitempty" json:"age"`
+	Gender        string `bson:"gender,omitempty" json:"gender"`
+	Comuna        string `bson:"comuna,omitempty" json:"comuna"`
+	Occupation    string `bson:"occupation,omitempty" json:"occupation"`
+	HasChildren   string `bson:"hasChildren,omitempty" json:"hasChildren"`
+	ChildrenCount string `bson:"childrenCount,omitempty" json:"childrenCount"`
 
 	// 2. Perfil Deportivo y Objetivos
 	PrimaryGoal         string `bson:"primaryGoal,omitempty" json:"primaryGoal"`
@@ -56,6 +56,7 @@ type StudentOnboarding struct {
 
 // Student representa el documento de persistencia en la colección MongoDB 'students'.
 type Student struct {
+	MedicalHistory      []MedicalVersion   `bson:"medicalHistory,omitempty"`
 	ID                  primitive.ObjectID `bson:"_id,omitempty"`
 	FullName            string             `bson:"fullName"`
 	Email               string             `bson:"email"`

@@ -86,6 +86,9 @@ export interface BoscoJumpData {
 }
 
 export interface Evaluation {
+  version?: number
+  recordedAt?: string
+  history?: Evaluation[]
   id: string
   studentId: string
   studentName: string

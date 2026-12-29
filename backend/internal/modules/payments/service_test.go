@@ -161,7 +161,7 @@ func TestRegisterNewPayment(t *testing.T) {
 		MembershipStatus: "Por revisar",
 	}
 
-	svc := NewService(repo, reader)
+	svc := NewService(repo, reader, nil)
 	amt := int64(45000)
 
 	resp, err := svc.RegisterPayment(context.Background(), RegisterPaymentRequest{
@@ -210,7 +210,7 @@ func TestRegisterPaymentUpdatesPending(t *testing.T) {
 	}
 	_, _ = repo.Create(context.Background(), initialPending)
 
-	svc := NewService(repo, reader)
+	svc := NewService(repo, reader, nil)
 	amt := int64(38000)
 
 	resp, err := svc.RegisterPayment(context.Background(), RegisterPaymentRequest{
@@ -237,7 +237,7 @@ func TestValidationErrors(t *testing.T) {
 	studentID := primitive.NewObjectID().Hex()
 	reader.students[studentID] = &StudentInfo{ID: studentID, FullName: "Test"}
 
-	svc := NewService(repo, reader)
+	svc := NewService(repo, reader, nil)
 
 	// Negative amount
 	neg := int64(-500)
@@ -273,7 +273,7 @@ func TestValidationErrors(t *testing.T) {
 
 func TestFinancialSummary(t *testing.T) {
 	repo := newMockRepo()
-	svc := NewService(repo, nil)
+	svc := NewService(repo, nil, nil)
 
 	p1Amt := int64(45000)
 	p2Amt := int64(30000)
@@ -324,7 +324,7 @@ func TestSimulateReminderAndReceipt(t *testing.T) {
 	p, _ := repo.Create(context.Background(), &Payment{
 		Status: StatusPending,
 	})
-	svc := NewService(repo, nil)
+	svc := NewService(repo, nil, nil)
 
 	remResp, err := svc.SimulateReminder(context.Background(), p.ID.Hex())
 	if err != nil {

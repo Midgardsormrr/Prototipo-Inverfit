@@ -138,9 +138,10 @@ export class HttpClient {
     return this.request<T>(finalEndpoint, { method: 'GET' })
   }
 
-  public post<T>(endpoint: string, body?: any): Promise<T> {
+  public post<T>(endpoint: string, body?: any, bearer?: string): Promise<T> {
     return this.request<T>(endpoint, {
       method: 'POST',
+      headers: bearer ? { Authorization: 'Bearer ' + bearer } : {},
       body: body !== undefined ? JSON.stringify(body) : undefined
     })
   }
