@@ -109,7 +109,7 @@ function setupCanvas() {
   ctx.lineWidth = 2.5
   ctx.lineCap = 'round'
   ctx.lineJoin = 'round'
-  ctx.strokeStyle = '#191A1D'
+  ctx.strokeStyle = '#232321'
 
   // If there was a previous signature saved, redraw
   if (signatureDataUrl.value) {
@@ -372,19 +372,19 @@ const whatsappMessageUrl = computed(() => {
 <template>
   <div class="min-h-screen bg-[#F5F3EE] flex flex-col justify-between">
     <!-- Top Branded Header -->
-    <header class="bg-[#191A1D] border-b border-[#2C2E33] text-white py-5 px-4 sm:px-8 shadow-md">
+    <header class="bg-[#232321] border-b border-[#2C2E33] text-white py-5 px-4 sm:px-8 shadow-md">
       <div class="max-w-3xl mx-auto flex items-center justify-between">
         <div class="flex items-center gap-3">
-          <img src="/brand/Logos_INVERFIT-02.png" alt="INVERFIT" class="h-9 sm:h-11 object-contain" />
+          <img src="/brand/Logos_INVERFIT-03.png" alt="INVERFIT" class="h-9 sm:h-11 object-contain" />
           <div class="h-7 w-[1px] bg-white/20 hidden sm:block"></div>
           <div class="hidden sm:block">
-            <p class="text-xs font-bold text-[#CEA549] uppercase tracking-wider">Entrenamiento Personalizado</p>
+            <p class="text-xs font-bold text-[#CEA746] uppercase tracking-wider">Entrenamiento Personalizado</p>
             <p class="text-[11px] text-[#A6A8B0]">Ficha de Ingreso y Consentimiento</p>
           </div>
         </div>
 
         <div class="flex items-center gap-2 text-xs text-[#A6A8B0] bg-[#222429] px-3 py-1.5 rounded-full border border-white/10">
-          <ShieldCheck class="w-4 h-4 text-[#CEA549]" />
+          <ShieldCheck class="w-4 h-4 text-[#CEA746]" />
           <span class="font-medium text-white">Registro Oficial</span>
         </div>
       </div>
@@ -399,10 +399,10 @@ const whatsappMessageUrl = computed(() => {
         </div>
 
         <div class="space-y-2">
-          <span class="inline-block px-3 py-1 bg-[#CEA549]/15 text-[#8C6B1B] border border-[#CEA549]/30 rounded-full text-xs font-bold uppercase tracking-wider">
+          <span class="inline-block px-3 py-1 bg-[#CEA746]/15 text-[#8C6B1B] border border-[#CEA746]/30 rounded-full text-xs font-bold uppercase tracking-wider">
             ¡Ficha Registrada con Éxito!
           </span>
-          <h1 class="text-2xl sm:text-3xl font-extrabold text-[#191A1D]">
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-[#232321]">
             ¡Bienvenido(a) a INVERFIT, {{ form.fullName }}!
           </h1>
           <p class="text-sm sm:text-base text-[#6B6D74] max-w-xl mx-auto leading-relaxed">
@@ -414,15 +414,15 @@ const whatsappMessageUrl = computed(() => {
         <div class="bg-[#FAF9F6] border border-[#E2DFD8] rounded-xl p-5 text-left max-w-lg mx-auto text-xs sm:text-sm space-y-3">
           <div class="flex justify-between items-center border-b border-[#ECE8E1] pb-2">
             <span class="text-[#6B6D74]">RUT Alumno:</span>
-            <span class="font-bold text-[#191A1D]">{{ form.rut }}</span>
+            <span class="font-bold text-[#232321]">{{ form.rut }}</span>
           </div>
           <div class="flex justify-between items-center border-b border-[#ECE8E1] pb-2">
             <span class="text-[#6B6D74]">Objetivo Principal:</span>
-            <span class="font-bold text-[#191A1D]">{{ form.primaryGoal }}</span>
+            <span class="font-bold text-[#232321]">{{ form.primaryGoal }}</span>
           </div>
           <div class="flex justify-between items-center border-b border-[#ECE8E1] pb-2">
             <span class="text-[#6B6D74]">Frecuencia Solicitada:</span>
-            <span class="font-bold text-[#191A1D]">{{ form.frequency }}</span>
+            <span class="font-bold text-[#232321]">{{ form.frequency }}</span>
           </div>
           <div class="flex justify-between items-center">
             <span class="text-[#6B6D74]">Consentimiento & Firma:</span>
@@ -456,7 +456,7 @@ const whatsappMessageUrl = computed(() => {
       <div v-else class="bg-white rounded-2xl border border-[#E2DFD8] shadow-sm overflow-hidden">
         <!-- Progress Stepper Header -->
         <div class="bg-[#FAF9F6] border-b border-[#E2DFD8] p-4 sm:p-6">
-          <div class="flex items-center justify-between mb-3 text-xs sm:text-sm font-bold text-[#191A1D]">
+          <div class="flex items-center justify-between mb-3 text-xs sm:text-sm font-bold text-[#232321]">
             <span>Paso {{ currentStep }} de {{ totalSteps }}</span>
             <span class="text-[#8C6B1B] font-semibold">{{ Math.round((currentStep / totalSteps) * 100) }}% completado</span>
           </div>
@@ -464,7 +464,7 @@ const whatsappMessageUrl = computed(() => {
           <!-- Progress Bar -->
           <div class="w-full bg-[#E2DFD8] h-2 rounded-full overflow-hidden">
             <div
-              class="bg-[#CEA549] h-full transition-all duration-300 ease-out"
+              class="bg-[#CEA746] h-full transition-all duration-300 ease-out"
               :style="{ width: `${(currentStep / totalSteps) * 100}%` }"
             ></div>
           </div>
@@ -474,12 +474,12 @@ const whatsappMessageUrl = computed(() => {
             <button
               type="button"
               @click="currentStep > 1 && (currentStep = 1)"
-              :class="currentStep === 1 ? 'text-[#8C6B1B] font-bold' : currentStep > 1 ? 'text-[#191A1D] font-medium' : 'text-[#A6A8B0]'"
+              :class="currentStep === 1 ? 'text-[#8C6B1B] font-bold' : currentStep > 1 ? 'text-[#232321] font-medium' : 'text-[#A6A8B0]'"
               class="text-[11px] sm:text-xs flex flex-col items-center gap-1 cursor-pointer"
             >
               <div
                 class="w-6 h-6 rounded-full flex items-center justify-center text-xs"
-                :class="currentStep === 1 ? 'bg-[#CEA549] text-black font-bold' : currentStep > 1 ? 'bg-[#E6F4EA] text-[#137333]' : 'bg-[#E2DFD8] text-[#6B6D74]'"
+                :class="currentStep === 1 ? 'bg-[#CEA746] text-black font-bold' : currentStep > 1 ? 'bg-[#E6F4EA] text-[#137333]' : 'bg-[#E2DFD8] text-[#6B6D74]'"
               >
                 1
               </div>
@@ -490,12 +490,12 @@ const whatsappMessageUrl = computed(() => {
             <button
               type="button"
               @click="currentStep > 2 && (currentStep = 2)"
-              :class="currentStep === 2 ? 'text-[#8C6B1B] font-bold' : currentStep > 2 ? 'text-[#191A1D] font-medium' : 'text-[#A6A8B0]'"
+              :class="currentStep === 2 ? 'text-[#8C6B1B] font-bold' : currentStep > 2 ? 'text-[#232321] font-medium' : 'text-[#A6A8B0]'"
               class="text-[11px] sm:text-xs flex flex-col items-center gap-1 cursor-pointer"
             >
               <div
                 class="w-6 h-6 rounded-full flex items-center justify-center text-xs"
-                :class="currentStep === 2 ? 'bg-[#CEA549] text-black font-bold' : currentStep > 2 ? 'bg-[#E6F4EA] text-[#137333]' : 'bg-[#E2DFD8] text-[#6B6D74]'"
+                :class="currentStep === 2 ? 'bg-[#CEA746] text-black font-bold' : currentStep > 2 ? 'bg-[#E6F4EA] text-[#137333]' : 'bg-[#E2DFD8] text-[#6B6D74]'"
               >
                 2
               </div>
@@ -506,12 +506,12 @@ const whatsappMessageUrl = computed(() => {
             <button
               type="button"
               @click="currentStep > 3 && (currentStep = 3)"
-              :class="currentStep === 3 ? 'text-[#8C6B1B] font-bold' : currentStep > 3 ? 'text-[#191A1D] font-medium' : 'text-[#A6A8B0]'"
+              :class="currentStep === 3 ? 'text-[#8C6B1B] font-bold' : currentStep > 3 ? 'text-[#232321] font-medium' : 'text-[#A6A8B0]'"
               class="text-[11px] sm:text-xs flex flex-col items-center gap-1 cursor-pointer"
             >
               <div
                 class="w-6 h-6 rounded-full flex items-center justify-center text-xs"
-                :class="currentStep === 3 ? 'bg-[#CEA549] text-black font-bold' : currentStep > 3 ? 'bg-[#E6F4EA] text-[#137333]' : 'bg-[#E2DFD8] text-[#6B6D74]'"
+                :class="currentStep === 3 ? 'bg-[#CEA746] text-black font-bold' : currentStep > 3 ? 'bg-[#E6F4EA] text-[#137333]' : 'bg-[#E2DFD8] text-[#6B6D74]'"
               >
                 3
               </div>
@@ -526,7 +526,7 @@ const whatsappMessageUrl = computed(() => {
             >
               <div
                 class="w-6 h-6 rounded-full flex items-center justify-center text-xs"
-                :class="currentStep === 4 ? 'bg-[#CEA549] text-black font-bold' : 'bg-[#E2DFD8] text-[#6B6D74]'"
+                :class="currentStep === 4 ? 'bg-[#CEA746] text-black font-bold' : 'bg-[#E2DFD8] text-[#6B6D74]'"
               >
                 4
               </div>
@@ -547,8 +547,8 @@ const whatsappMessageUrl = computed(() => {
           <!-- STEP 1: DATOS PERSONALES -->
           <div v-if="currentStep === 1" class="space-y-5 animate-in fade-in duration-150">
             <div>
-              <h2 class="text-lg sm:text-xl font-bold text-[#191A1D] flex items-center gap-2">
-                <User class="w-5 h-5 text-[#CEA549]" />
+              <h2 class="text-lg sm:text-xl font-bold text-[#232321] flex items-center gap-2">
+                <User class="w-5 h-5 text-[#CEA746]" />
                 Paso 1: Identificación y Contacto
               </h2>
               <p class="text-xs sm:text-sm text-[#6B6D74] mt-1">
@@ -559,28 +559,28 @@ const whatsappMessageUrl = computed(() => {
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <!-- Nombre -->
               <div class="sm:col-span-2">
-                <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1.5">
+                <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1.5">
                   Nombre Completo <span class="text-rose-500">*</span>
                 </label>
                 <input
                   v-model="form.fullName"
                   type="text"
                   placeholder="Ej: Nelson López Valenzuela"
-                  class="w-full px-3.5 py-2.5 rounded-lg border border-[#DCD8CF] text-sm text-[#191A1D] focus:outline-none focus:border-[#CEA549] focus:ring-2 focus:ring-[#CEA549]/20 transition-all bg-[#FAF9F6]/50"
+                  class="w-full px-3.5 py-2.5 rounded-lg border border-[#DCD8CF] text-sm text-[#232321] focus:outline-none focus:border-[#CEA746] focus:ring-2 focus:ring-[#CEA746]/20 transition-all bg-[#FAF9F6]/50"
                   required
                 />
               </div>
 
               <!-- RUT -->
               <div>
-                <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1.5">
+                <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1.5">
                   RUT <span class="text-rose-500">*</span>
                 </label>
                 <input
                   v-model="form.rut"
                   type="text"
                   placeholder="Ej: 19.876.543-2"
-                  class="w-full px-3.5 py-2.5 rounded-lg border border-[#DCD8CF] text-sm text-[#191A1D] focus:outline-none focus:border-[#CEA549] focus:ring-2 focus:ring-[#CEA549]/20 transition-all bg-[#FAF9F6]/50"
+                  class="w-full px-3.5 py-2.5 rounded-lg border border-[#DCD8CF] text-sm text-[#232321] focus:outline-none focus:border-[#CEA746] focus:ring-2 focus:ring-[#CEA746]/20 transition-all bg-[#FAF9F6]/50"
                   required
                 />
               </div>
@@ -588,65 +588,65 @@ const whatsappMessageUrl = computed(() => {
               <!-- Fecha Nacimiento / Edad -->
               <div class="grid grid-cols-2 gap-2">
                 <div>
-                  <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1.5">
+                  <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1.5">
                     Nacimiento
                   </label>
                   <input
                     v-model="form.birthDate"
                     type="date"
                     @change="handleBirthDateChange"
-                    class="w-full px-3 py-2.5 rounded-lg border border-[#DCD8CF] text-xs text-[#191A1D] focus:outline-none focus:border-[#CEA549] bg-[#FAF9F6]/50"
+                    class="w-full px-3 py-2.5 rounded-lg border border-[#DCD8CF] text-xs text-[#232321] focus:outline-none focus:border-[#CEA746] bg-[#FAF9F6]/50"
                   />
                 </div>
                 <div>
-                  <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1.5">
+                  <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1.5">
                     Edad
                   </label>
                   <input
                     v-model="form.age"
                     type="number"
                     placeholder="Años"
-                    class="w-full px-3 py-2.5 rounded-lg border border-[#DCD8CF] text-sm text-[#191A1D] focus:outline-none focus:border-[#CEA549] bg-[#FAF9F6]/50"
+                    class="w-full px-3 py-2.5 rounded-lg border border-[#DCD8CF] text-sm text-[#232321] focus:outline-none focus:border-[#CEA746] bg-[#FAF9F6]/50"
                   />
                 </div>
               </div>
 
               <!-- Teléfono / WhatsApp -->
               <div>
-                <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1.5">
+                <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1.5">
                   Teléfono / WhatsApp <span class="text-rose-500">*</span>
                 </label>
                 <input
                   v-model="form.phone"
                   type="tel"
                   placeholder="+56 9 1234 5678"
-                  class="w-full px-3.5 py-2.5 rounded-lg border border-[#DCD8CF] text-sm text-[#191A1D] focus:outline-none focus:border-[#CEA549] focus:ring-2 focus:ring-[#CEA549]/20 transition-all bg-[#FAF9F6]/50"
+                  class="w-full px-3.5 py-2.5 rounded-lg border border-[#DCD8CF] text-sm text-[#232321] focus:outline-none focus:border-[#CEA746] focus:ring-2 focus:ring-[#CEA746]/20 transition-all bg-[#FAF9F6]/50"
                   required
                 />
               </div>
 
               <!-- Correo -->
               <div>
-                <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1.5">
+                <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1.5">
                   Correo Electrónico <span class="text-rose-500">*</span>
                 </label>
                 <input
                   v-model="form.email"
                   type="email"
                   placeholder="ejemplo@correo.cl"
-                  class="w-full px-3.5 py-2.5 rounded-lg border border-[#DCD8CF] text-sm text-[#191A1D] focus:outline-none focus:border-[#CEA549] focus:ring-2 focus:ring-[#CEA549]/20 transition-all bg-[#FAF9F6]/50"
+                  class="w-full px-3.5 py-2.5 rounded-lg border border-[#DCD8CF] text-sm text-[#232321] focus:outline-none focus:border-[#CEA746] focus:ring-2 focus:ring-[#CEA746]/20 transition-all bg-[#FAF9F6]/50"
                   required
                 />
               </div>
 
               <!-- Género -->
               <div>
-                <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1.5">
+                <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1.5">
                   Género
                 </label>
                 <select
                   v-model="form.gender"
-                  class="w-full px-3.5 py-2.5 rounded-lg border border-[#DCD8CF] text-sm text-[#191A1D] focus:outline-none focus:border-[#CEA549] bg-white"
+                  class="w-full px-3.5 py-2.5 rounded-lg border border-[#DCD8CF] text-sm text-[#232321] focus:outline-none focus:border-[#CEA746] bg-white"
                 >
                   <option value="Femenino">Femenino</option>
                   <option value="Masculino">Masculino</option>
@@ -656,41 +656,41 @@ const whatsappMessageUrl = computed(() => {
 
               <!-- Comuna -->
               <div>
-                <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1.5">
+                <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1.5">
                   Comuna de Residencia
                 </label>
                 <input
                   v-model="form.comuna"
                   type="text"
                   placeholder="Ej: Concepción, San Pedro de la Paz, Talcahuano"
-                  class="w-full px-3.5 py-2.5 rounded-lg border border-[#DCD8CF] text-sm text-[#191A1D] focus:outline-none focus:border-[#CEA549] bg-[#FAF9F6]/50"
+                  class="w-full px-3.5 py-2.5 rounded-lg border border-[#DCD8CF] text-sm text-[#232321] focus:outline-none focus:border-[#CEA746] bg-[#FAF9F6]/50"
                 />
               </div>
 
               <!-- Ocupación -->
               <div>
-                <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1.5">
+                <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1.5">
                   Ocupación o Actividad
                 </label>
                 <input
                   v-model="form.occupation"
                   type="text"
                   placeholder="Ej: Profesional, Estudiante, Independiente..."
-                  class="w-full px-3.5 py-2.5 rounded-lg border border-[#DCD8CF] text-sm text-[#191A1D] focus:outline-none focus:border-[#CEA549] bg-[#FAF9F6]/50"
+                  class="w-full px-3.5 py-2.5 rounded-lg border border-[#DCD8CF] text-sm text-[#232321] focus:outline-none focus:border-[#CEA746] bg-[#FAF9F6]/50"
                 />
               </div>
 
               <!-- Hijos -->
               <div>
-                <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1.5">
+                <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1.5">
                   ¿Tienes hijos?
                 </label>
                 <div class="flex items-center gap-4 py-2">
-                  <label class="flex items-center gap-1.5 text-xs text-[#191A1D] font-medium cursor-pointer">
-                    <input type="radio" value="No" v-model="form.hasChildren" class="accent-[#CEA549]" /> No
+                  <label class="flex items-center gap-1.5 text-xs text-[#232321] font-medium cursor-pointer">
+                    <input type="radio" value="No" v-model="form.hasChildren" class="accent-[#CEA746]" /> No
                   </label>
-                  <label class="flex items-center gap-1.5 text-xs text-[#191A1D] font-medium cursor-pointer">
-                    <input type="radio" value="Si" v-model="form.hasChildren" class="accent-[#CEA549]" /> Sí
+                  <label class="flex items-center gap-1.5 text-xs text-[#232321] font-medium cursor-pointer">
+                    <input type="radio" value="Si" v-model="form.hasChildren" class="accent-[#CEA746]" /> Sí
                   </label>
                   <input
                     v-if="form.hasChildren === 'Si'"
@@ -704,14 +704,14 @@ const whatsappMessageUrl = computed(() => {
 
               <!-- Contacto de Emergencia -->
               <div class="sm:col-span-2">
-                <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1.5">
+                <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1.5">
                   Contacto de Emergencia (Nombre, Parentesco y Teléfono) <span class="text-rose-500">*</span>
                 </label>
                 <input
                   v-model="form.emergencyContact"
                   type="text"
                   placeholder="Ej: Carmen Valenzuela (Madre) +56 9 8877 6655"
-                  class="w-full px-3.5 py-2.5 rounded-lg border border-[#DCD8CF] text-sm text-[#191A1D] focus:outline-none focus:border-[#CEA549] focus:ring-2 focus:ring-[#CEA549]/20 transition-all bg-[#FAF9F6]/50"
+                  class="w-full px-3.5 py-2.5 rounded-lg border border-[#DCD8CF] text-sm text-[#232321] focus:outline-none focus:border-[#CEA746] focus:ring-2 focus:ring-[#CEA746]/20 transition-all bg-[#FAF9F6]/50"
                   required
                 />
               </div>
@@ -721,8 +721,8 @@ const whatsappMessageUrl = computed(() => {
           <!-- STEP 2: PERFIL DEPORTIVO Y OBJETIVOS -->
           <div v-else-if="currentStep === 2" class="space-y-5 animate-in fade-in duration-150">
             <div>
-              <h2 class="text-lg sm:text-xl font-bold text-[#191A1D] flex items-center gap-2">
-                <Activity class="w-5 h-5 text-[#CEA549]" />
+              <h2 class="text-lg sm:text-xl font-bold text-[#232321] flex items-center gap-2">
+                <Activity class="w-5 h-5 text-[#CEA746]" />
                 Paso 2: Perfil Deportivo y Objetivos
               </h2>
               <p class="text-xs sm:text-sm text-[#6B6D74] mt-1">
@@ -732,7 +732,7 @@ const whatsappMessageUrl = computed(() => {
 
             <!-- Objetivo Principal (Cards) -->
             <div>
-              <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-2">
+              <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-2">
                 ¿Cuál es tu objetivo principal? <span class="text-rose-500">*</span>
               </label>
 
@@ -740,12 +740,12 @@ const whatsappMessageUrl = computed(() => {
                 <!-- Opción 1: Salud y Longevidad -->
                 <div
                   @click="form.primaryGoal = 'Salud, funcionalidad y longevidad'"
-                  :class="form.primaryGoal === 'Salud, funcionalidad y longevidad' ? 'border-[#CEA549] bg-[#CEA549]/10 ring-1 ring-[#CEA549]' : 'border-[#E2DFD8] hover:border-[#CEA549]/40 bg-white'"
+                  :class="form.primaryGoal === 'Salud, funcionalidad y longevidad' ? 'border-[#CEA746] bg-[#CEA746]/10 ring-1 ring-[#CEA746]' : 'border-[#E2DFD8] hover:border-[#CEA746]/40 bg-white'"
                   class="p-4 rounded-xl border cursor-pointer transition-all flex flex-col justify-between"
                 >
                   <div class="space-y-2">
-                    <Heart class="w-5 h-5 text-[#CEA549]" />
-                    <p class="font-bold text-xs sm:text-sm text-[#191A1D]">Salud, Funcionalidad & Longevidad</p>
+                    <Heart class="w-5 h-5 text-[#CEA746]" />
+                    <p class="font-bold text-xs sm:text-sm text-[#232321]">Salud, Funcionalidad & Longevidad</p>
                     <p class="text-[11px] text-[#6B6D74] leading-relaxed">
                       Mejorar postura, articulaciones, vitalidad diaria y masa muscular saludable.
                     </p>
@@ -753,7 +753,7 @@ const whatsappMessageUrl = computed(() => {
                   <div class="mt-3 flex items-center justify-end">
                     <div
                       class="w-4 h-4 rounded-full border flex items-center justify-center"
-                      :class="form.primaryGoal === 'Salud, funcionalidad y longevidad' ? 'border-[#CEA549] bg-[#CEA549]' : 'border-[#DCD8CF]'"
+                      :class="form.primaryGoal === 'Salud, funcionalidad y longevidad' ? 'border-[#CEA746] bg-[#CEA746]' : 'border-[#DCD8CF]'"
                     >
                       <div v-if="form.primaryGoal === 'Salud, funcionalidad y longevidad'" class="w-1.5 h-1.5 rounded-full bg-white"></div>
                     </div>
@@ -763,12 +763,12 @@ const whatsappMessageUrl = computed(() => {
                 <!-- Opción 2: Estética -->
                 <div
                   @click="form.primaryGoal = 'Estética'"
-                  :class="form.primaryGoal === 'Estética' ? 'border-[#CEA549] bg-[#CEA549]/10 ring-1 ring-[#CEA549]' : 'border-[#E2DFD8] hover:border-[#CEA549]/40 bg-white'"
+                  :class="form.primaryGoal === 'Estética' ? 'border-[#CEA746] bg-[#CEA746]/10 ring-1 ring-[#CEA746]' : 'border-[#E2DFD8] hover:border-[#CEA746]/40 bg-white'"
                   class="p-4 rounded-xl border cursor-pointer transition-all flex flex-col justify-between"
                 >
                   <div class="space-y-2">
-                    <Activity class="w-5 h-5 text-[#CEA549]" />
-                    <p class="font-bold text-xs sm:text-sm text-[#191A1D]">Estética & Composición</p>
+                    <Activity class="w-5 h-5 text-[#CEA746]" />
+                    <p class="font-bold text-xs sm:text-sm text-[#232321]">Estética & Composición</p>
                     <p class="text-[11px] text-[#6B6D74] leading-relaxed">
                       Hipertrofia muscular, recomposición corporal, tonificación y reducción de grasa.
                     </p>
@@ -776,7 +776,7 @@ const whatsappMessageUrl = computed(() => {
                   <div class="mt-3 flex items-center justify-end">
                     <div
                       class="w-4 h-4 rounded-full border flex items-center justify-center"
-                      :class="form.primaryGoal === 'Estética' ? 'border-[#CEA549] bg-[#CEA549]' : 'border-[#DCD8CF]'"
+                      :class="form.primaryGoal === 'Estética' ? 'border-[#CEA746] bg-[#CEA746]' : 'border-[#DCD8CF]'"
                     >
                       <div v-if="form.primaryGoal === 'Estética'" class="w-1.5 h-1.5 rounded-full bg-white"></div>
                     </div>
@@ -786,12 +786,12 @@ const whatsappMessageUrl = computed(() => {
                 <!-- Opción 3: Rendimiento -->
                 <div
                   @click="form.primaryGoal = 'Rendimiento deportivo'"
-                  :class="form.primaryGoal === 'Rendimiento deportivo' ? 'border-[#CEA549] bg-[#CEA549]/10 ring-1 ring-[#CEA549]' : 'border-[#E2DFD8] hover:border-[#CEA549]/40 bg-white'"
+                  :class="form.primaryGoal === 'Rendimiento deportivo' ? 'border-[#CEA746] bg-[#CEA746]/10 ring-1 ring-[#CEA746]' : 'border-[#E2DFD8] hover:border-[#CEA746]/40 bg-white'"
                   class="p-4 rounded-xl border cursor-pointer transition-all flex flex-col justify-between"
                 >
                   <div class="space-y-2">
-                    <User class="w-5 h-5 text-[#CEA549]" />
-                    <p class="font-bold text-xs sm:text-sm text-[#191A1D]">Rendimiento Deportivo</p>
+                    <User class="w-5 h-5 text-[#CEA746]" />
+                    <p class="font-bold text-xs sm:text-sm text-[#232321]">Rendimiento Deportivo</p>
                     <p class="text-[11px] text-[#6B6D74] leading-relaxed">
                       Aumento de fuerza máxima, potencia atlética y complemento a otros deportes.
                     </p>
@@ -799,7 +799,7 @@ const whatsappMessageUrl = computed(() => {
                   <div class="mt-3 flex items-center justify-end">
                     <div
                       class="w-4 h-4 rounded-full border flex items-center justify-center"
-                      :class="form.primaryGoal === 'Rendimiento deportivo' ? 'border-[#CEA549] bg-[#CEA549]' : 'border-[#DCD8CF]'"
+                      :class="form.primaryGoal === 'Rendimiento deportivo' ? 'border-[#CEA746] bg-[#CEA746]' : 'border-[#DCD8CF]'"
                     >
                       <div v-if="form.primaryGoal === 'Rendimiento deportivo'" class="w-1.5 h-1.5 rounded-full bg-white"></div>
                     </div>
@@ -810,40 +810,40 @@ const whatsappMessageUrl = computed(() => {
 
             <!-- Detalle de objetivos -->
             <div>
-              <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1.5">
+              <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1.5">
                 Cuéntanos con tus propias palabras qué te gustaría conseguir
               </label>
               <textarea
                 v-model="form.goalDetails"
                 rows="2"
                 placeholder="Ej: Quiero volver a entrenar sin que me duela la zona lumbar, ganar fuerza en piernas y tener más energía durante el día..."
-                class="w-full px-3.5 py-2.5 rounded-lg border border-[#DCD8CF] text-sm text-[#191A1D] focus:outline-none focus:border-[#CEA549] bg-[#FAF9F6]/50"
+                class="w-full px-3.5 py-2.5 rounded-lg border border-[#DCD8CF] text-sm text-[#232321] focus:outline-none focus:border-[#CEA746] bg-[#FAF9F6]/50"
               ></textarea>
             </div>
 
             <!-- Experiencia previa -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1.5">
+                <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1.5">
                   ¿Has entrenado fuerza o pesas antes?
                 </label>
                 <div class="flex items-center gap-6 py-2">
-                  <label class="flex items-center gap-1.5 text-xs text-[#191A1D] font-medium cursor-pointer">
-                    <input type="radio" value="Si" v-model="form.hasTrainedBefore" class="accent-[#CEA549]" /> Sí, tengo experiencia
+                  <label class="flex items-center gap-1.5 text-xs text-[#232321] font-medium cursor-pointer">
+                    <input type="radio" value="Si" v-model="form.hasTrainedBefore" class="accent-[#CEA746]" /> Sí, tengo experiencia
                   </label>
-                  <label class="flex items-center gap-1.5 text-xs text-[#191A1D] font-medium cursor-pointer">
-                    <input type="radio" value="No" v-model="form.hasTrainedBefore" class="accent-[#CEA549]" /> No, seré principiante
+                  <label class="flex items-center gap-1.5 text-xs text-[#232321] font-medium cursor-pointer">
+                    <input type="radio" value="No" v-model="form.hasTrainedBefore" class="accent-[#CEA746]" /> No, seré principiante
                   </label>
                 </div>
               </div>
 
               <div>
-                <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1.5">
+                <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1.5">
                   Tiempo de experiencia entrenando
                 </label>
                 <select
                   v-model="form.trainingExperience"
-                  class="w-full px-3.5 py-2.5 rounded-lg border border-[#DCD8CF] text-sm text-[#191A1D] focus:outline-none focus:border-[#CEA549] bg-white"
+                  class="w-full px-3.5 py-2.5 rounded-lg border border-[#DCD8CF] text-sm text-[#232321] focus:outline-none focus:border-[#CEA746] bg-white"
                 >
                   <option value="Sin experiencia previa">Sin experiencia previa</option>
                   <option value="1-6 meses">1 a 6 meses</option>
@@ -855,20 +855,20 @@ const whatsappMessageUrl = computed(() => {
 
             <!-- Deportes practicados -->
             <div>
-              <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1.5">
+              <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1.5">
                 ¿Qué deportes o disciplinas practicas o has practicado?
               </label>
               <input
                 v-model="form.sportsPracticed"
                 type="text"
                 placeholder="Ej: Fútbol, running, natación, artes marciales, ninguno..."
-                class="w-full px-3.5 py-2.5 rounded-lg border border-[#DCD8CF] text-sm text-[#191A1D] focus:outline-none focus:border-[#CEA549] bg-[#FAF9F6]/50"
+                class="w-full px-3.5 py-2.5 rounded-lg border border-[#DCD8CF] text-sm text-[#232321] focus:outline-none focus:border-[#CEA746] bg-[#FAF9F6]/50"
               />
             </div>
 
             <!-- Frecuencia deseada -->
             <div>
-              <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1.5">
+              <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1.5">
                 ¿Cuántos días a la semana planeas entrenar en INVERFIT? <span class="text-rose-500">*</span>
               </label>
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -878,7 +878,7 @@ const whatsappMessageUrl = computed(() => {
                   :key="freq"
                   @click="form.frequency = freq"
                   class="py-2.5 px-3 rounded-lg border text-xs font-bold transition-all text-center cursor-pointer"
-                  :class="form.frequency === freq ? 'bg-[#CEA549] text-black border-[#CEA549] shadow-xs' : 'bg-white text-[#191A1D] border-[#DCD8CF] hover:border-[#CEA549]/50'"
+                  :class="form.frequency === freq ? 'bg-[#CEA746] text-black border-[#CEA746] shadow-xs' : 'bg-white text-[#232321] border-[#DCD8CF] hover:border-[#CEA746]/50'"
                 >
                   {{ freq }}
                 </button>
@@ -889,7 +889,7 @@ const whatsappMessageUrl = computed(() => {
           <!-- STEP 3: SALUD Y ANTECEDENTES MÉDICOS (PAR-Q+) -->
           <div v-else-if="currentStep === 3" class="space-y-5 animate-in fade-in duration-150">
             <div>
-              <h2 class="text-lg sm:text-xl font-bold text-[#191A1D] flex items-center gap-2">
+              <h2 class="text-lg sm:text-xl font-bold text-[#232321] flex items-center gap-2">
                 <Heart class="w-5 h-5 text-rose-600" />
                 Paso 3: Ficha Clínica y Antecedentes Médicos (PAR-Q+)
               </h2>
@@ -900,7 +900,7 @@ const whatsappMessageUrl = computed(() => {
 
             <!-- Enfermedades Crónicas -->
             <div>
-              <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1.5">
+              <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1.5">
                 ¿Padeces alguna enfermedad crónica diagnosticada?
               </label>
               <p class="text-[11px] text-[#6B6D74] mb-1.5">
@@ -910,13 +910,13 @@ const whatsappMessageUrl = computed(() => {
                 v-model="form.chronicDiseases"
                 type="text"
                 placeholder="Ej: Hipertensión controlada con medicamentos, o Ninguna"
-                class="w-full px-3.5 py-2.5 rounded-lg border border-[#DCD8CF] text-sm text-[#191A1D] focus:outline-none focus:border-[#CEA549] bg-[#FAF9F6]/50"
+                class="w-full px-3.5 py-2.5 rounded-lg border border-[#DCD8CF] text-sm text-[#232321] focus:outline-none focus:border-[#CEA746] bg-[#FAF9F6]/50"
               />
             </div>
 
             <!-- Operaciones / Lesiones -->
             <div>
-              <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1.5">
+              <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1.5">
                 ¿Has tenido operaciones, fracturas o lesiones crónicas?
               </label>
               <p class="text-[11px] text-[#6B6D74] mb-1.5">
@@ -926,35 +926,35 @@ const whatsappMessageUrl = computed(() => {
                 v-model="form.surgeriesInjuries"
                 rows="2"
                 placeholder="Ej: Operación de menisco derecho en 2020. Esguince de tobillo recurrente..."
-                class="w-full px-3.5 py-2.5 rounded-lg border border-[#DCD8CF] text-sm text-[#191A1D] focus:outline-none focus:border-[#CEA549] bg-[#FAF9F6]/50"
+                class="w-full px-3.5 py-2.5 rounded-lg border border-[#DCD8CF] text-sm text-[#232321] focus:outline-none focus:border-[#CEA746] bg-[#FAF9F6]/50"
               ></textarea>
             </div>
 
             <!-- Limitaciones o dolor actual -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1.5">
+                <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1.5">
                   ¿Tienes algún dolor o limitación física actualmente?
                 </label>
                 <div class="flex items-center gap-4 py-2">
-                  <label class="flex items-center gap-1.5 text-xs text-[#191A1D] font-medium cursor-pointer">
-                    <input type="radio" value="No" v-model="form.injuriesPreventExercise" class="accent-[#CEA549]" /> No, me siento bien
+                  <label class="flex items-center gap-1.5 text-xs text-[#232321] font-medium cursor-pointer">
+                    <input type="radio" value="No" v-model="form.injuriesPreventExercise" class="accent-[#CEA746]" /> No, me siento bien
                   </label>
-                  <label class="flex items-center gap-1.5 text-xs text-[#191A1D] font-medium cursor-pointer">
-                    <input type="radio" value="Si" v-model="form.injuriesPreventExercise" class="accent-[#CEA549]" /> Sí, tengo molestias
+                  <label class="flex items-center gap-1.5 text-xs text-[#232321] font-medium cursor-pointer">
+                    <input type="radio" value="Si" v-model="form.injuriesPreventExercise" class="accent-[#CEA746]" /> Sí, tengo molestias
                   </label>
                 </div>
               </div>
 
               <div>
-                <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1.5">
+                <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1.5">
                   ¿Alguna dificultad para comenzar a entrenar?
                 </label>
                 <input
                   v-model="form.currentDifficulties"
                   type="text"
                   placeholder="Ej: Fatiga rápida, mareos con calor, o Ninguna"
-                  class="w-full px-3.5 py-2.5 rounded-lg border border-[#DCD8CF] text-sm text-[#191A1D] focus:outline-none focus:border-[#CEA549] bg-[#FAF9F6]/50"
+                  class="w-full px-3.5 py-2.5 rounded-lg border border-[#DCD8CF] text-sm text-[#232321] focus:outline-none focus:border-[#CEA746] bg-[#FAF9F6]/50"
                 />
               </div>
             </div>
@@ -962,42 +962,42 @@ const whatsappMessageUrl = computed(() => {
             <!-- Antecedente COVID-19 -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-[#ECE8E1] pt-4">
               <div>
-                <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1.5">
+                <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1.5">
                   ¿Tuviste COVID-19 en el pasado?
                 </label>
                 <div class="flex items-center gap-4 py-2">
-                  <label class="flex items-center gap-1.5 text-xs text-[#191A1D] font-medium cursor-pointer">
-                    <input type="radio" value="No" v-model="form.hadCovid" class="accent-[#CEA549]" /> No
+                  <label class="flex items-center gap-1.5 text-xs text-[#232321] font-medium cursor-pointer">
+                    <input type="radio" value="No" v-model="form.hadCovid" class="accent-[#CEA746]" /> No
                   </label>
-                  <label class="flex items-center gap-1.5 text-xs text-[#191A1D] font-medium cursor-pointer">
-                    <input type="radio" value="Si" v-model="form.hadCovid" class="accent-[#CEA549]" /> Sí
+                  <label class="flex items-center gap-1.5 text-xs text-[#232321] font-medium cursor-pointer">
+                    <input type="radio" value="Si" v-model="form.hadCovid" class="accent-[#CEA746]" /> Sí
                   </label>
                 </div>
               </div>
 
               <div v-if="form.hadCovid === 'Si'">
-                <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1.5">
+                <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1.5">
                   ¿Quedaste con secuelas respiratorias o de fatiga?
                 </label>
                 <input
                   v-model="form.covidSequelae"
                   type="text"
                   placeholder="Ej: Ninguna, o ligera agitación al subir escaleras"
-                  class="w-full px-3.5 py-2.5 rounded-lg border border-[#DCD8CF] text-sm text-[#191A1D] focus:outline-none focus:border-[#CEA549] bg-[#FAF9F6]/50"
+                  class="w-full px-3.5 py-2.5 rounded-lg border border-[#DCD8CF] text-sm text-[#232321] focus:outline-none focus:border-[#CEA746] bg-[#FAF9F6]/50"
                 />
               </div>
             </div>
 
             <!-- Hábitos de consumo -->
             <div>
-              <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1.5">
+              <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1.5">
                 Hábitos y consumo frecuente
               </label>
               <input
                 v-model="form.frequentConsumption"
                 type="text"
                 placeholder="Ej: Café frecuente, suplemento de creatina, fumador ocasional, o Ninguno..."
-                class="w-full px-3.5 py-2.5 rounded-lg border border-[#DCD8CF] text-sm text-[#191A1D] focus:outline-none focus:border-[#CEA549] bg-[#FAF9F6]/50"
+                class="w-full px-3.5 py-2.5 rounded-lg border border-[#DCD8CF] text-sm text-[#232321] focus:outline-none focus:border-[#CEA746] bg-[#FAF9F6]/50"
               />
             </div>
           </div>
@@ -1005,8 +1005,8 @@ const whatsappMessageUrl = computed(() => {
           <!-- STEP 4: CONSENTIMIENTO INFORMADO Y FIRMA DIGITAL TÁCTIL -->
           <div v-else-if="currentStep === 4" class="space-y-5 animate-in fade-in duration-150">
             <div>
-              <h2 class="text-lg sm:text-xl font-bold text-[#191A1D] flex items-center gap-2">
-                <FileCheck2 class="w-5 h-5 text-[#CEA549]" />
+              <h2 class="text-lg sm:text-xl font-bold text-[#232321] flex items-center gap-2">
+                <FileCheck2 class="w-5 h-5 text-[#CEA746]" />
                 Paso 4: Consentimiento Informado y Firma Digital
               </h2>
               <p class="text-xs sm:text-sm text-[#6B6D74] mt-1">
@@ -1022,11 +1022,11 @@ const whatsappMessageUrl = computed(() => {
 
             <!-- Checkboxes obligatorios -->
             <div class="space-y-2.5 pt-2">
-              <label class="flex items-start gap-2.5 text-xs text-[#191A1D] font-medium cursor-pointer">
+              <label class="flex items-start gap-2.5 text-xs text-[#232321] font-medium cursor-pointer">
                 <input
                   type="checkbox"
                   v-model="form.consentTermsRead"
-                  class="w-4 h-4 mt-0.5 rounded border-[#DCD8CF] text-[#CEA549] focus:ring-[#CEA549] accent-[#CEA549]"
+                  class="w-4 h-4 mt-0.5 rounded border-[#DCD8CF] text-[#CEA746] focus:ring-[#CEA746] accent-[#CEA746]"
                   required
                 />
                 <span>
@@ -1034,11 +1034,11 @@ const whatsappMessageUrl = computed(() => {
                 </span>
               </label>
 
-              <label class="flex items-start gap-2.5 text-xs text-[#191A1D] font-medium cursor-pointer">
+              <label class="flex items-start gap-2.5 text-xs text-[#232321] font-medium cursor-pointer">
                 <input
                   type="checkbox"
                   v-model="form.consentTruthDeclared"
-                  class="w-4 h-4 mt-0.5 rounded border-[#DCD8CF] text-[#CEA549] focus:ring-[#CEA549] accent-[#CEA549]"
+                  class="w-4 h-4 mt-0.5 rounded border-[#DCD8CF] text-[#CEA746] focus:ring-[#CEA746] accent-[#CEA746]"
                   required
                 />
                 <span>
@@ -1050,7 +1050,7 @@ const whatsappMessageUrl = computed(() => {
             <!-- CANVAS DE FIRMA DIGITAL -->
             <div class="space-y-2 pt-2">
               <div class="flex items-center justify-between">
-                <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider">
+                <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider">
                   Firma Digital Táctil <span class="text-rose-500">*</span>
                 </label>
                 <button
@@ -1063,7 +1063,7 @@ const whatsappMessageUrl = computed(() => {
                 </button>
               </div>
 
-              <div class="relative bg-white rounded-xl border-2 border-dashed border-[#DCD8CF] overflow-hidden group hover:border-[#CEA549]/70 transition-colors shadow-2xs">
+              <div class="relative bg-white rounded-xl border-2 border-dashed border-[#DCD8CF] overflow-hidden group hover:border-[#CEA746]/70 transition-colors shadow-2xs">
                 <canvas
                   ref="signatureCanvas"
                   class="w-full h-40 touch-none cursor-crosshair bg-white"
@@ -1081,7 +1081,7 @@ const whatsappMessageUrl = computed(() => {
                   v-if="!hasSignature"
                   class="absolute inset-0 pointer-events-none flex flex-col items-center justify-center text-[#A6A8B0] text-xs gap-1"
                 >
-                  <FileCheck2 class="w-6 h-6 opacity-40 text-[#CEA549]" />
+                  <FileCheck2 class="w-6 h-6 opacity-40 text-[#CEA746]" />
                   <span>Dibuja tu firma aquí con tu dedo o puntero</span>
                 </div>
 
@@ -1107,7 +1107,7 @@ const whatsappMessageUrl = computed(() => {
               type="button"
               @click="prevStep"
               :disabled="isSubmitting"
-              class="h-11 px-5 rounded-xl border border-[#DCD8CF] bg-white hover:bg-[#FAF9F6] text-xs sm:text-sm font-bold text-[#191A1D] flex items-center gap-2 cursor-pointer transition-colors"
+              class="h-11 px-5 rounded-xl border border-[#DCD8CF] bg-white hover:bg-[#FAF9F6] text-xs sm:text-sm font-bold text-[#232321] flex items-center gap-2 cursor-pointer transition-colors"
             >
               <ArrowLeft class="w-4 h-4" />
               <span>Anterior</span>
@@ -1118,7 +1118,7 @@ const whatsappMessageUrl = computed(() => {
               v-if="currentStep < totalSteps"
               type="button"
               @click="nextStep"
-              class="h-11 px-6 rounded-xl bg-[#CEA549] hover:bg-[#BA923B] text-xs sm:text-sm font-bold text-[#0B0B0D] flex items-center gap-2 cursor-pointer shadow-md transition-all ml-auto"
+              class="h-11 px-6 rounded-xl bg-[#CEA746] hover:bg-[#BA923B] text-xs sm:text-sm font-bold text-[#0B0B0D] flex items-center gap-2 cursor-pointer shadow-md transition-all ml-auto"
             >
               <span>Continuar</span>
               <ArrowRight class="w-4 h-4" />
@@ -1129,7 +1129,7 @@ const whatsappMessageUrl = computed(() => {
               type="button"
               @click="handleSubmit"
               :disabled="isSubmitting"
-              class="h-11 px-7 rounded-xl bg-[#CEA549] hover:bg-[#BA923B] text-xs sm:text-sm font-bold text-[#0B0B0D] flex items-center gap-2 cursor-pointer shadow-md transition-all ml-auto disabled:opacity-60 disabled:cursor-not-allowed"
+              class="h-11 px-7 rounded-xl bg-[#CEA746] hover:bg-[#BA923B] text-xs sm:text-sm font-bold text-[#0B0B0D] flex items-center gap-2 cursor-pointer shadow-md transition-all ml-auto disabled:opacity-60 disabled:cursor-not-allowed"
             >
               <span v-if="isSubmitting">Enviando expediente...</span>
               <span v-else>Finalizar y Enviar Ficha</span>

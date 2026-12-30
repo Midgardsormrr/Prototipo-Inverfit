@@ -69,7 +69,7 @@ const name = (ev: Evaluation) => '#' + (records.value.indexOf(ev)+1) + ' · ' + 
         <div><h2 class="font-bold text-xl">Evolución del alumno</h2>
           <p class="text-xs text-stone-500 mt-1">{{ period.length }} de {{ records.length }} evaluaciones · Solo versiones vigentes</p>
         </div>
-        <button class="rounded-md bg-[#CEA549] px-4 py-2 font-bold cursor-pointer" @click="emit('open','new')">+ Nueva evaluación</button>
+        <button class="rounded-md bg-[#CEA746] px-4 py-2 font-bold cursor-pointer" @click="emit('open','new')">+ Nueva evaluación</button>
       </div>
       <div v-if="records.length" class="flex gap-3 flex-wrap items-end">
         <label>Desde<input type="date" v-model="from" /></label>
@@ -81,7 +81,7 @@ const name = (ev: Evaluation) => '#' + (records.value.indexOf(ev)+1) + ' · ' + 
       <p v-if="!records.length" class="p-8 bg-stone-50 text-center">Registra la primera evaluación para iniciar el seguimiento.</p>
       <p v-else-if="!period.length">{{ from && to && from > to ? 'La fecha inicial debe ser anterior o igual a la final.' : 'No hay evaluaciones en estas fechas.' }}</p>
       <p v-else-if="!chosen">Las evaluaciones seleccionadas no contienen mediciones numéricas.</p>
-      <div v-else class="rounded-lg bg-[#191A1D] p-5 text-white">
+      <div v-else class="rounded-lg bg-[#232321] p-5 text-white">
         <div class="flex justify-between items-center gap-3 flex-wrap">
           <h3 class="font-semibold text-base">{{ chosen.label }} · {{ chosen.unit }}</h3>
           <span class="text-[#E8C667] text-xs">{{ trend.length }} mediciones</span>
@@ -91,7 +91,7 @@ const name = (ev: Evaluation) => '#' + (records.value.indexOf(ev)+1) + ' · ' + 
             <path v-for="y in [40,88,136,184]" :key="y" :d="'M35 '+y+' H765'" stroke="#414348" stroke-dasharray="4 5"/>
             <polyline :points="trend.map(p=>p.x+','+p.y).join(' ')" fill="none" stroke="#E1BA55" stroke-width="3"/>
             <g v-for="(p,i) in trend" :key="p.row.id">
-              <circle :cx="p.x" :cy="p.y" r="5" stroke="#191A1D" stroke-width="2" fill="#F6D479"><title>{{ name(p.row) }} · {{ fmt(p.value) }} {{ chosen.unit }}</title></circle>
+              <circle :cx="p.x" :cy="p.y" r="5" stroke="#232321" stroke-width="2" fill="#F6D479"><title>{{ name(p.row) }} · {{ fmt(p.value) }} {{ chosen.unit }}</title></circle>
               <text v-if="!i || p.x-trend[i-1].x>50 || Math.abs(p.y-trend[i-1].y)>20" :x="p.x" :y="p.y-13" text-anchor="middle" fill="white" font-size="14">{{ fmt(p.value) }}</text>
             </g>
           </svg>
@@ -102,7 +102,7 @@ const name = (ev: Evaluation) => '#' + (records.value.indexOf(ev)+1) + ' · ' + 
         </div>
       </div>
       <div v-if="trend.length" class="flex gap-2 overflow-x-auto pb-2">
-        <button v-for="p in trend" :key="p.row.id" class="text-left text-xs rounded-md px-3 py-2 bg-stone-50 border border-stone-200 whitespace-nowrap cursor-pointer hover:border-[#CEA549]" @click="emit('open',p.row.id)">
+        <button v-for="p in trend" :key="p.row.id" class="text-left text-xs rounded-md px-3 py-2 bg-stone-50 border border-stone-200 whitespace-nowrap cursor-pointer hover:border-[#CEA746]" @click="emit('open',p.row.id)">
           {{ name(p.row) }}<strong class="block pt-1">{{ fmt(p.value) }} {{ chosen?.unit }}</strong>
         </button>
       </div>
@@ -115,7 +115,7 @@ const name = (ev: Evaluation) => '#' + (records.value.indexOf(ev)+1) + ' · ' + 
       </div>
       <p v-if="a===b" class="text-stone-500 text-xs">Selecciona dos evaluaciones distintas para calcular la variación.</p>
       <div v-else class="overflow-auto max-h-96">
-        <table class="w-full text-left text-xs"><thead class="sticky top-0 bg-[#191A1D] text-white"><tr><th>Indicador</th><th>A</th><th>B</th><th>Variación B − A</th></tr></thead>
+        <table class="w-full text-left text-xs"><thead class="sticky top-0 bg-[#232321] text-white"><tr><th>Indicador</th><th>A</th><th>B</th><th>Variación B − A</th></tr></thead>
         <tbody><tr v-for="m in table" :key="m.label" class="border-b border-stone-200" :class="{'bg-amber-50':m.label===chosen?.label}">
           <td><button class="cursor-pointer text-left hover:underline" @click="metric=m.label">{{ m.label }} ({{ m.unit }})</button></td>
           <td>{{ fmt(m.start) }}</td><td>{{ fmt(m.end) }}</td>

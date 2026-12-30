@@ -133,7 +133,7 @@ onUnmounted(()=>window.clearInterval(timer))
     <div v-if="fallback" class="panel">Copia el enlace personal <input class="w-full" readonly :value="fallback" @focus="($event.target as HTMLInputElement).select()"/></div>
     <div class="overflow-x-auto rounded-xl border border-stone-200 bg-white">
       <table class="text-left w-full text-xs">
-        <thead class="bg-[#191A1D] text-white"><tr><th>Alumno</th><th>Estado</th><th>Notificaciones</th><th class="text-right">Acciones</th></tr></thead>
+        <thead class="bg-[#232321] text-white"><tr><th>Alumno</th><th>Estado</th><th>Notificaciones</th><th class="text-right">Acciones</th></tr></thead>
         <tbody class="divide-y divide-stone-200">
           <tr v-for="c in filtered" :key="c.id" class="hover:bg-stone-50">
             <td><router-link class="font-bold text-sm hover:underline" :to="'/alumnos/'+c.studentId">{{ c.studentName }}</router-link><p class="mt-1 text-stone-500">{{ gym.students.find(st=>st.id===c.studentId)?.email }}</p></td>
@@ -161,7 +161,7 @@ onUnmounted(()=>window.clearInterval(timer))
         <select v-model="version" aria-label="Versión del documento"><option v-for="d in gym.terms" :key="d.version" :value="d.version">{{ d.version }} {{ d.isCurrent ? ' · Vigente' : '' }}</option></select>
         <h3 class="font-bold">{{ document.title }}</h3>
         <article class="whitespace-pre-wrap leading-relaxed">{{ document.content }}</article>
-        <div v-if="signature" class="border border-[#CEA549] p-3 rounded">
+        <div v-if="signature" class="border border-[#CEA746] p-3 rounded">
           <p>Firmado · {{ signature.date }}</p><img :src="signature.image" class="max-h-28" alt="Firma del alumno"/>
         </div>
         <p v-else>Sin firma para esta versión.</p>
@@ -177,8 +177,8 @@ onUnmounted(()=>window.clearInterval(timer))
 .panel>strong{display:block;font-size:21px;line-height:1.3;margin-top:7px;overflow-wrap:anywhere}
 .action,.primary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;border-radius:6px;font-weight:600}
 .action{border:1px solid #dcd8cf;padding:7px 9px;background:white}
-.action:hover{border-color:#cea549}
-.primary{padding:12px 20px;background:#cea549;font-size:14px}
+.action:hover{border-color:#cea746}
+.primary{padding:12px 20px;background:#cea746;font-size:14px}
 button:disabled{opacity:.5;cursor:default}
 input,select{padding:9px 12px;border-radius:6px;background:#faf9f6;border:1px solid #dcd8cf;max-width:100%}
 th,td{padding:15px}

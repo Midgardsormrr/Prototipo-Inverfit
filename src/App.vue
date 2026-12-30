@@ -20,7 +20,7 @@ function closeMobile() {
 
 <template>
   <!-- Public Full-Page View (e.g. Student Onboarding / Consent) -->
-  <div v-if="isPublicRoute" class="min-h-screen bg-[#F5F3EE] text-[#191A1D] flex flex-col font-sans">
+  <div v-if="isPublicRoute" class="min-h-screen bg-[#F5F3EE] text-[#232321] flex flex-col font-sans">
     <router-view v-slot="{ Component }">
       <transition name="fade" mode="out-in">
         <component :is="Component" />
@@ -29,7 +29,7 @@ function closeMobile() {
   </div>
 
   <!-- Coach Dashboard View (Sidebar + TopNavbar) -->
-  <div v-else class="min-h-screen bg-[#F5F3EE] text-[#191A1D] flex flex-col font-sans">
+  <div v-else class="min-h-screen bg-[#F5F3EE] text-[#232321] flex flex-col font-sans">
     <!-- Sidebar -->
     <Sidebar :mobile-open="mobileOpen" @close-mobile="closeMobile" />
 

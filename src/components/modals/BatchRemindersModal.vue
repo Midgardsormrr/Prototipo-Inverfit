@@ -141,21 +141,21 @@ function copyTemplate() {
       <div class="px-6 py-4 border-b border-[#E2DFD8] flex items-center justify-between bg-[#FAF9F6]">
         <div>
           <div class="flex items-center gap-2">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-[#CEA549] bg-[#191A1D] px-2 py-0.5 rounded">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-[#CEA746] bg-[#232321] px-2 py-0.5 rounded">
               Ciclo Oficial 1 al 5
             </span>
             <span class="text-xs text-[#8E9097] font-semibold">
               Coach Pablo · Automatización de Cobros
             </span>
           </div>
-          <h2 class="text-lg font-bold text-[#191A1D] mt-1.5 flex items-center gap-2">
-            <Mail class="w-5 h-5 text-[#CEA549]" />
+          <h2 class="text-lg font-bold text-[#232321] mt-1.5 flex items-center gap-2">
+            <Mail class="w-5 h-5 text-[#CEA746]" />
             Despacho de Avisos Masivos de Cobro
           </h2>
         </div>
         <button
           @click="emit('close')"
-          class="text-[#8E9097] hover:text-[#191A1D] text-xl font-light w-8 h-8 rounded-full flex items-center justify-center hover:bg-[#F5F3EE] transition-colors cursor-pointer"
+          class="text-[#8E9097] hover:text-[#232321] text-xl font-light w-8 h-8 rounded-full flex items-center justify-center hover:bg-[#F5F3EE] transition-colors cursor-pointer"
         >
           ✕
         </button>
@@ -169,8 +169,8 @@ function copyTemplate() {
           :class="isWithinWindow ? 'bg-[#FEF7E0] border-[#F0D878] text-[#8C6B1B]' : 'bg-[#FAF9F6] border-[#E2DFD8] text-[#4A4C52]'"
         >
           <div class="space-y-1">
-            <div class="flex items-center gap-2 font-bold text-[#191A1D] text-sm">
-              <span class="w-2.5 h-2.5 rounded-full" :class="isWithinWindow ? 'bg-[#CEA549] animate-pulse' : 'bg-[#8E9097]'"></span>
+            <div class="flex items-center gap-2 font-bold text-[#232321] text-sm">
+              <span class="w-2.5 h-2.5 rounded-full" :class="isWithinWindow ? 'bg-[#CEA746] animate-pulse' : 'bg-[#8E9097]'"></span>
               <span>
                 {{ isWithinWindow ? `Ventana Oficial Activa (Día ${currentDay} del mes)` : `Próximo Ciclo Oficial: Días 1 al 5` }}
               </span>
@@ -182,21 +182,21 @@ function copyTemplate() {
 
           <div class="sm:text-right shrink-0">
             <span class="text-[11px] text-[#8E9097] block">Pendientes de cobro</span>
-            <span class="text-2xl font-bold text-[#191A1D]">{{ pendingPayments.length }} alumnos</span>
+            <span class="text-2xl font-bold text-[#232321]">{{ pendingPayments.length }} alumnos</span>
           </div>
         </div>
 
         <!-- Enlace permanente SumUp activo -->
         <div class="p-3 bg-[#FAF9F6] rounded-lg border border-[#E2DFD8] flex items-center justify-between gap-2 text-xs">
           <div class="flex items-center gap-2 truncate">
-            <ShieldCheck class="w-4 h-4 text-[#CEA549] shrink-0" />
+            <ShieldCheck class="w-4 h-4 text-[#CEA746] shrink-0" />
             <span class="text-[#6B6D74]">Link Permanente SumUp:</span>
-            <code class="font-mono text-[#191A1D] font-bold truncate">{{ gymStore.sumupPermanentLink }}</code>
+            <code class="font-mono text-[#232321] font-bold truncate">{{ gymStore.sumupPermanentLink }}</code>
           </div>
           <button
             @click="copyTemplate"
             type="button"
-            class="px-2 py-1 bg-white border border-[#DCD8CF] hover:border-[#CEA549] rounded text-[11px] font-semibold text-[#191A1D] flex items-center gap-1 shrink-0 transition-colors cursor-pointer"
+            class="px-2 py-1 bg-white border border-[#DCD8CF] hover:border-[#CEA746] rounded text-[11px] font-semibold text-[#232321] flex items-center gap-1 shrink-0 transition-colors cursor-pointer"
           >
             <Copy class="w-3 h-3 text-[#8C6B1B]" />
             {{ copiedTemplate ? 'Copiado' : 'Copiar Texto' }}
@@ -207,7 +207,7 @@ function copyTemplate() {
         <div>
           <div class="flex items-center justify-between mb-2">
             <label class="text-xs font-semibold text-[#6B6D74] uppercase tracking-wider flex items-center gap-1.5">
-              <Users class="w-4 h-4 text-[#CEA549]" /> Alumnos con Cobro Pendiente ({{ selectedPaymentIds.length }} de {{ pendingPayments.length }} seleccionados)
+              <Users class="w-4 h-4 text-[#CEA746]" /> Alumnos con Cobro Pendiente ({{ selectedPaymentIds.length }} de {{ pendingPayments.length }} seleccionados)
             </label>
 
             <button
@@ -231,10 +231,10 @@ function copyTemplate() {
                   :value="p.id"
                   v-model="selectedPaymentIds"
                   @click.stop
-                  class="rounded border-[#DCD8CF] text-[#CEA549] focus:ring-[#CEA549] cursor-pointer"
+                  class="rounded border-[#DCD8CF] text-[#CEA746] focus:ring-[#CEA746] cursor-pointer"
                 />
                 <div>
-                  <span class="font-bold text-xs text-[#191A1D]">{{ p.studentName }}</span>
+                  <span class="font-bold text-xs text-[#232321]">{{ p.studentName }}</span>
                   <p class="text-[11px] text-[#8E9097] leading-none mt-0.5">
                     {{ getStudentEmail(p.studentId) }} · {{ p.frequency }}
                   </p>
@@ -242,7 +242,7 @@ function copyTemplate() {
               </div>
 
               <div class="text-right shrink-0">
-                <span class="text-xs font-bold text-[#191A1D]">
+                <span class="text-xs font-bold text-[#232321]">
                   {{ p.amount ? `$${p.amount.toLocaleString('es-CL')}` : 'Por definir' }}
                 </span>
                 <span class="text-[10px] text-[#8E9097] block">
@@ -276,7 +276,7 @@ function copyTemplate() {
               @click="openBatchEmailClient"
               type="button"
               :disabled="selectedPaymentIds.length === 0 || isProcessing"
-              class="w-full py-2.5 px-4 bg-[#CEA549] hover:bg-[#BA923B] text-[#0B0B0D] rounded-md text-xs font-bold flex items-center justify-center gap-2 transition-colors shadow-xs cursor-pointer disabled:opacity-50"
+              class="w-full py-2.5 px-4 bg-[#CEA746] hover:bg-[#BA923B] text-[#0B0B0D] rounded-md text-xs font-bold flex items-center justify-center gap-2 transition-colors shadow-xs cursor-pointer disabled:opacity-50"
             >
               <Send class="w-4 h-4" />
               <span>Abrir en Correo Masivo (BCC Oculto)</span>
@@ -286,7 +286,7 @@ function copyTemplate() {
               @click="handleDispatchBatch"
               type="button"
               :disabled="selectedPaymentIds.length === 0 || isProcessing"
-              class="w-full py-2.5 px-4 bg-white border border-[#DCD8CF] hover:bg-[#FAF9F6] text-[#191A1D] rounded-md text-xs font-bold flex items-center justify-center gap-2 transition-colors shadow-xs cursor-pointer disabled:opacity-50"
+              class="w-full py-2.5 px-4 bg-white border border-[#DCD8CF] hover:bg-[#FAF9F6] text-[#232321] rounded-md text-xs font-bold flex items-center justify-center gap-2 transition-colors shadow-xs cursor-pointer disabled:opacity-50"
             >
               <Check class="w-4 h-4 text-[#8C6B1B]" />
               <span>{{ isProcessing ? 'Procesando...' : `Registrar Avisos (${selectedPaymentIds.length})` }}</span>
@@ -305,7 +305,7 @@ function copyTemplate() {
           </span>
           <button
             @click="emit('close')"
-            class="px-4 py-2 bg-[#F5F3EE] hover:bg-[#EAE6DD] text-[#191A1D] rounded-md text-xs font-semibold transition-colors cursor-pointer border border-[#DDD8CE]"
+            class="px-4 py-2 bg-[#F5F3EE] hover:bg-[#EAE6DD] text-[#232321] rounded-md text-xs font-semibold transition-colors cursor-pointer border border-[#DDD8CE]"
           >
             Cerrar
           </button>

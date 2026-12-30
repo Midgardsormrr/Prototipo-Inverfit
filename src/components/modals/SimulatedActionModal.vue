@@ -221,28 +221,28 @@ function printReceipt() {
       <div class="px-6 py-4 border-b border-[#E2DFD8] flex items-center justify-between bg-[#FAF9F6]">
         <div>
           <div class="flex items-center gap-2">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-[#CEA549] bg-[#191A1D] px-2 py-0.5 rounded">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-[#CEA746] bg-[#232321] px-2 py-0.5 rounded">
               INVERFIT · Pagos
             </span>
             <span class="text-xs text-[#8E9097] font-semibold">
               Coach Pablo
             </span>
           </div>
-          <h2 class="text-lg font-bold text-[#191A1D] mt-1.5 flex items-center gap-2">
+          <h2 class="text-lg font-bold text-[#232321] mt-1.5 flex items-center gap-2">
             <template v-if="mode === 'link'">
-              <CreditCard class="w-5 h-5 text-[#CEA549]" /> Enlace de Pago SumUp
+              <CreditCard class="w-5 h-5 text-[#CEA746]" /> Enlace de Pago SumUp
             </template>
             <template v-else-if="mode === 'receipt'">
               <CheckCircle2 class="w-5 h-5 text-emerald-600" /> Comprobante Oficial de Pago
             </template>
             <template v-else>
-              <Mail class="w-5 h-5 text-[#CEA549]" /> Aviso de Cobro (Período 1 al 5)
+              <Mail class="w-5 h-5 text-[#CEA746]" /> Aviso de Cobro (Período 1 al 5)
             </template>
           </h2>
         </div>
         <button
           @click="emit('close')"
-          class="text-[#8E9097] hover:text-[#191A1D] text-xl font-light w-8 h-8 rounded-full flex items-center justify-center hover:bg-[#F5F3EE] transition-colors cursor-pointer"
+          class="text-[#8E9097] hover:text-[#232321] text-xl font-light w-8 h-8 rounded-full flex items-center justify-center hover:bg-[#F5F3EE] transition-colors cursor-pointer"
         >
           ✕
         </button>
@@ -267,13 +267,13 @@ function printReceipt() {
               <input
                 v-model="customLink"
                 type="text"
-                class="text-xs text-[#191A1D] font-mono w-full bg-transparent border-0 focus:outline-none"
+                class="text-xs text-[#232321] font-mono w-full bg-transparent border-0 focus:outline-none"
                 placeholder="https://link.sumup.com/pay/..."
               />
               <button
                 @click="copyLink"
                 type="button"
-                class="px-2.5 py-1.5 bg-white border border-[#CEA549] rounded text-xs font-bold text-[#191A1D] hover:bg-[#CEA549]/10 flex items-center gap-1 transition-colors flex-shrink-0 cursor-pointer shadow-2xs"
+                class="px-2.5 py-1.5 bg-white border border-[#CEA746] rounded text-xs font-bold text-[#232321] hover:bg-[#CEA746]/10 flex items-center gap-1 transition-colors flex-shrink-0 cursor-pointer shadow-2xs"
               >
                 <Check v-if="copied" class="w-3.5 h-3.5 text-emerald-600" />
                 <Copy v-else class="w-3.5 h-3.5 text-[#8C6B1B]" />
@@ -291,15 +291,15 @@ function printReceipt() {
               v-model="emailTarget"
               type="email"
               placeholder="correo@ejemplo.com"
-              class="w-full px-3 py-2 border border-[#DCD8CF] rounded-md text-xs text-[#191A1D] bg-white focus:outline-none focus:border-[#CEA549] focus:ring-1 focus:ring-[#CEA549]/30 transition-all font-mono"
+              class="w-full px-3 py-2 border border-[#DCD8CF] rounded-md text-xs text-[#232321] bg-white focus:outline-none focus:border-[#CEA746] focus:ring-1 focus:ring-[#CEA746]/30 transition-all font-mono"
             />
           </div>
 
           <!-- Previsualización del mensaje -->
           <div class="p-3 bg-[#FAF9F6] text-[#4A4C52] border border-[#E2DFD8] rounded-lg text-xs space-y-1.5">
             <div class="flex items-center justify-between">
-              <span class="font-bold text-[#191A1D] text-[11px] uppercase tracking-wide flex items-center gap-1.5">
-                <ShieldCheck class="w-4 h-4 text-[#CEA549]" /> Mensaje de Cobro SumUp
+              <span class="font-bold text-[#232321] text-[11px] uppercase tracking-wide flex items-center gap-1.5">
+                <ShieldCheck class="w-4 h-4 text-[#CEA746]" /> Mensaje de Cobro SumUp
               </span>
               <span class="text-[11px] text-[#8E9097]">Membresía Mensual ({{ effectiveFrequency }})</span>
             </div>
@@ -313,7 +313,7 @@ function printReceipt() {
             <button
               @click="sendLinkByEmail"
               type="button"
-              class="w-full py-2.5 px-3 bg-[#CEA549] hover:bg-[#BA923B] text-[#0B0B0D] rounded-md text-xs font-bold flex items-center justify-center gap-2 transition-colors shadow-xs cursor-pointer"
+              class="w-full py-2.5 px-3 bg-[#CEA746] hover:bg-[#BA923B] text-[#0B0B0D] rounded-md text-xs font-bold flex items-center justify-center gap-2 transition-colors shadow-xs cursor-pointer"
             >
               <Mail class="w-4 h-4" />
               Enviar Link por Correo
@@ -336,10 +336,10 @@ function printReceipt() {
           <!-- Banner período oficial -->
           <div class="p-3 bg-[#FEF7E0] border border-[#F0D878] rounded-md flex items-center justify-between text-xs text-[#8C6B1B]">
             <div class="flex items-center gap-2 font-semibold">
-              <span class="w-2 h-2 rounded-full bg-[#CEA549] animate-pulse"></span>
+              <span class="w-2 h-2 rounded-full bg-[#CEA746] animate-pulse"></span>
               <span>Ventana Oficial de Cobro: <strong>Días 1 al 5 de cada mes</strong></span>
             </div>
-            <span class="font-bold text-[#191A1D]">{{ formattedAmount }}</span>
+            <span class="font-bold text-[#232321]">{{ formattedAmount }}</span>
           </div>
 
           <!-- Datos de destinatario -->
@@ -348,7 +348,7 @@ function printReceipt() {
               <label class="block text-[11px] font-semibold text-[#6B6D74] uppercase tracking-wider mb-1">
                 Alumno
               </label>
-              <div class="px-3 py-2 bg-[#FAF9F6] border border-[#E2DFD8] rounded-md font-bold text-[#191A1D]">
+              <div class="px-3 py-2 bg-[#FAF9F6] border border-[#E2DFD8] rounded-md font-bold text-[#232321]">
                 {{ studentName }}
               </div>
             </div>
@@ -360,7 +360,7 @@ function printReceipt() {
                 v-model="emailTarget"
                 type="email"
                 placeholder="correo@ejemplo.com"
-                class="w-full px-3 py-2 border border-[#DCD8CF] rounded-md text-xs text-[#191A1D] bg-white focus:outline-none focus:border-[#CEA549] font-mono"
+                class="w-full px-3 py-2 border border-[#DCD8CF] rounded-md text-xs text-[#232321] bg-white focus:outline-none focus:border-[#CEA746] font-mono"
               />
             </div>
           </div>
@@ -383,7 +383,7 @@ function printReceipt() {
             <button
               @click="openReminderInEmail"
               type="button"
-              class="w-full py-2.5 bg-[#CEA549] hover:bg-[#BA923B] text-[#0B0B0D] rounded-md text-xs font-bold flex items-center justify-center gap-2 transition-colors shadow-xs cursor-pointer"
+              class="w-full py-2.5 bg-[#CEA746] hover:bg-[#BA923B] text-[#0B0B0D] rounded-md text-xs font-bold flex items-center justify-center gap-2 transition-colors shadow-xs cursor-pointer"
             >
               <Mail class="w-4 h-4" />
               Abrir Aviso en Cliente de Correo (Gmail / Outlook)
@@ -401,7 +401,7 @@ function printReceipt() {
               <button
                 @click="markReminderLogged"
                 type="button"
-                class="py-2 bg-white border border-[#DCD8CF] hover:bg-[#FAF9F6] text-[#191A1D] rounded-md text-xs font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                class="py-2 bg-white border border-[#DCD8CF] hover:bg-[#FAF9F6] text-[#232321] rounded-md text-xs font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 <Check class="w-4 h-4 text-[#8C6B1B]" />
                 Registrar aviso enviado
@@ -419,32 +419,31 @@ function printReceipt() {
         <!-- ============================================== -->
         <div v-else class="space-y-4">
           <!-- Recibo gráfico INVERFIT -->
-          <div class="p-5 bg-[#FAF9F6] border-2 border-[#191A1D] rounded-lg space-y-3 text-xs shadow-xs">
+          <div class="p-5 bg-[#FAF9F6] border-2 border-[#232321] rounded-lg space-y-3 text-xs shadow-xs">
             <div class="flex justify-between items-center border-b pb-3 border-[#E2DFD8]">
               <div class="flex items-center gap-2">
-                <span class="text-sm font-black text-[#191A1D] tracking-tight">INVERFIT</span>
-                <span class="text-sm font-black text-[#CEA549]">❯❯</span>
+                <img src="/brand/Logos_INVERFIT_Mesa%20de%20trabajo%201.png" alt="INVERFIT" class="h-5 w-auto" />
               </div>
-              <span class="text-[11px] font-bold text-[#CEA549] bg-[#191A1D] px-2.5 py-0.5 rounded">
+              <span class="text-[11px] font-bold text-[#CEA746] bg-[#232321] px-2.5 py-0.5 rounded">
                 COMPROBANTE DE PAGO
               </span>
             </div>
 
             <div class="grid grid-cols-2 gap-2 text-[#6B6D74]">
               <span>Alumno:</span>
-              <span class="font-bold text-[#191A1D] text-right">{{ studentName }}</span>
+              <span class="font-bold text-[#232321] text-right">{{ studentName }}</span>
 
               <span>Membresía:</span>
-              <span class="font-semibold text-[#191A1D] text-right">Membresía Mensual ({{ effectiveFrequency }})</span>
+              <span class="font-semibold text-[#232321] text-right">Membresía Mensual ({{ effectiveFrequency }})</span>
 
               <span>Medio de Pago:</span>
-              <span class="font-semibold text-[#191A1D] text-right">{{ method || 'SumUp (Link de pago)' }}</span>
+              <span class="font-semibold text-[#232321] text-right">{{ method || 'SumUp (Link de pago)' }}</span>
 
               <span>N° Operación SumUp:</span>
-              <span class="font-mono text-[#191A1D] text-right font-bold">{{ transactionReference || 'SUM-OFICIAL-01' }}</span>
+              <span class="font-mono text-[#232321] text-right font-bold">{{ transactionReference || 'SUM-OFICIAL-01' }}</span>
 
               <span>Fecha de Pago:</span>
-              <span class="font-semibold text-[#191A1D] text-right">{{ date || new Date().toISOString().split('T')[0] }}</span>
+              <span class="font-semibold text-[#232321] text-right">{{ date || new Date().toISOString().split('T')[0] }}</span>
 
               <span>Monto Recaudado:</span>
               <span class="font-bold text-emerald-700 text-right text-sm">{{ formattedAmount }}</span>
@@ -461,7 +460,7 @@ function printReceipt() {
           <!-- Voucher Original Adjuntado de SumUp o Transferencia -->
           <div v-if="voucherUrl" class="p-4 bg-[#FAF9F6] border border-[#E2DFD8] rounded-lg space-y-2">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-[#191A1D] flex items-center gap-1.5">
+              <span class="text-xs font-bold text-[#232321] flex items-center gap-1.5">
                 <FileCheck class="w-4 h-4 text-emerald-700" />
                 Voucher / Comprobante Original Adjunto
               </span>
@@ -476,7 +475,7 @@ function printReceipt() {
                 alt="Comprobante SumUp adjunto"
               />
               <div v-else class="p-6 text-center text-xs text-[#6B6D74]">
-                <FileText class="w-8 h-8 text-[#CEA549] mx-auto mb-1" />
+                <FileText class="w-8 h-8 text-[#CEA746] mx-auto mb-1" />
                 <span>Documento PDF / Comprobante digital adjunto</span>
               </div>
             </div>
@@ -491,7 +490,7 @@ function printReceipt() {
               v-model="emailTarget"
               type="email"
               placeholder="correo@ejemplo.com"
-              class="w-full px-3 py-2 border border-[#DCD8CF] rounded-md text-xs text-[#191A1D] bg-white focus:outline-none focus:border-[#CEA549] font-mono"
+              class="w-full px-3 py-2 border border-[#DCD8CF] rounded-md text-xs text-[#232321] bg-white focus:outline-none focus:border-[#CEA746] font-mono"
             />
           </div>
 
@@ -500,7 +499,7 @@ function printReceipt() {
             <button
               @click="sendReceiptByEmail"
               type="button"
-              class="w-full py-2 bg-[#CEA549] hover:bg-[#BA923B] text-[#0B0B0D] rounded-md text-xs font-bold flex items-center justify-center gap-2 transition-colors shadow-xs cursor-pointer"
+              class="w-full py-2 bg-[#CEA746] hover:bg-[#BA923B] text-[#0B0B0D] rounded-md text-xs font-bold flex items-center justify-center gap-2 transition-colors shadow-xs cursor-pointer"
             >
               <Send class="w-4 h-4" />
               Enviar por Correo
@@ -508,7 +507,7 @@ function printReceipt() {
             <button
               @click="printReceipt"
               type="button"
-              class="w-full py-2 bg-white border border-[#DCD8CF] hover:bg-[#FAF9F6] text-[#191A1D] rounded-md text-xs font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              class="w-full py-2 bg-white border border-[#DCD8CF] hover:bg-[#FAF9F6] text-[#232321] rounded-md text-xs font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
               <Printer class="w-4 h-4 text-[#8C6B1B]" />
               Imprimir Recibo
@@ -527,7 +526,7 @@ function printReceipt() {
           </span>
           <button
             @click="emit('close')"
-            class="px-4 py-2 bg-[#F5F3EE] hover:bg-[#EAE6DD] text-[#191A1D] rounded-md text-xs font-semibold transition-colors cursor-pointer border border-[#DDD8CE]"
+            class="px-4 py-2 bg-[#F5F3EE] hover:bg-[#EAE6DD] text-[#232321] rounded-md text-xs font-semibold transition-colors cursor-pointer border border-[#DDD8CE]"
           >
             Cerrar
           </button>

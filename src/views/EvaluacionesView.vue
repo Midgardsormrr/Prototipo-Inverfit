@@ -134,7 +134,7 @@ function goToStudent(studentId: string) {
     <!-- Header with View Switcher -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
       <div>
-        <h1 class="text-[26px] font-bold text-[#191A1D] tracking-tight">Evaluaciones</h1>
+        <h1 class="text-[26px] font-bold text-[#232321] tracking-tight">Evaluaciones</h1>
         <p class="text-[14px] text-[#6B6D74] mt-0.5">Protocolos clínicos, antropometría y seguimiento científico del alumno.</p>
       </div>
 
@@ -145,8 +145,8 @@ function goToStudent(studentId: string) {
             @click="viewMode = 'list'"
             class="px-3 py-1.5 rounded-md text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
             :class="viewMode === 'list'
-              ? 'bg-[#191A1D] text-[#CEA549] shadow-xs'
-              : 'text-[#6B6D74] hover:text-[#191A1D]'"
+              ? 'bg-[#232321] text-[#CEA746] shadow-xs'
+              : 'text-[#6B6D74] hover:text-[#232321]'"
           >
             <List class="w-3.5 h-3.5" />
             <span>Vista General (Alumnos)</span>
@@ -156,8 +156,8 @@ function goToStudent(studentId: string) {
             @click="viewMode = 'workbook'"
             class="px-3 py-1.5 rounded-md text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
             :class="viewMode === 'workbook'
-              ? 'bg-[#191A1D] text-[#CEA549] shadow-xs'
-              : 'text-[#6B6D74] hover:text-[#191A1D]'"
+              ? 'bg-[#232321] text-[#CEA746] shadow-xs'
+              : 'text-[#6B6D74] hover:text-[#232321]'"
           >
             <Activity class="w-3.5 h-3.5" />
             <span>Ficha de Evaluación</span>
@@ -167,7 +167,7 @@ function goToStudent(studentId: string) {
         <button
           v-if="viewMode === 'list'"
           @click="startNewEvaluation()"
-          class="h-[38px] px-4 bg-[#CEA549] hover:bg-[#BA923B] text-[#0B0B0D] rounded-[6px] text-[13px] font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-xs hover:shadow"
+          class="h-[38px] px-4 bg-[#CEA746] hover:bg-[#BA923B] text-[#0B0B0D] rounded-[6px] text-[13px] font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-xs hover:shadow"
         >
           <Plus class="w-4 h-4" />
           <span>Evaluar Alumno</span>
@@ -180,9 +180,9 @@ function goToStudent(studentId: string) {
       <div class="flex items-center justify-between pb-1">
         <button
           @click="viewMode = 'list'"
-          class="inline-flex items-center gap-2 text-xs font-bold text-[#191A1D] hover:text-black px-3.5 py-2 rounded-md bg-white border border-[#E2DFD8] hover:border-[#CEA549] transition-all cursor-pointer shadow-2xs group"
+          class="inline-flex items-center gap-2 text-xs font-bold text-[#232321] hover:text-black px-3.5 py-2 rounded-md bg-white border border-[#E2DFD8] hover:border-[#CEA746] transition-all cursor-pointer shadow-2xs group"
         >
-          <ArrowLeft class="w-4 h-4 text-[#CEA549] group-hover:-translate-x-0.5 transition-transform" />
+          <ArrowLeft class="w-4 h-4 text-[#CEA746] group-hover:-translate-x-0.5 transition-transform" />
           <span>← Volver al listado general de alumnos</span>
         </button>
 
@@ -199,30 +199,30 @@ function goToStudent(studentId: string) {
       <!-- 3 KPI Summary Cards -->
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <!-- Card 1 -->
-        <div class="relative bg-white rounded-[10px] border border-[#E2DFD8] p-4 flex flex-col justify-between shadow-2xs hover:border-[#CEA549]/60 transition-all group overflow-hidden">
-          <div class="absolute top-0 left-0 right-0 h-[3px] bg-transparent group-hover:bg-[#CEA549] transition-colors"></div>
+        <div class="relative bg-white rounded-[10px] border border-[#E2DFD8] p-4 flex flex-col justify-between shadow-2xs hover:border-[#CEA746]/60 transition-all group overflow-hidden">
+          <div class="absolute top-0 left-0 right-0 h-[3px] bg-transparent group-hover:bg-[#CEA746] transition-colors"></div>
           <span class="text-[13px] font-semibold text-[#6B6D74]">Evaluaciones registradas</span>
-          <span class="text-[30px] font-bold text-[#191A1D] leading-tight my-1">
+          <span class="text-[30px] font-bold text-[#232321] leading-tight my-1">
             {{ registeredEvaluationsCount }}
           </span>
           <span class="text-[12px] text-[#8E9097]">Historial del gimnasio</span>
         </div>
 
         <!-- Card 2 -->
-        <div class="relative bg-white rounded-[10px] border border-[#E2DFD8] p-4 flex flex-col justify-between shadow-2xs hover:border-[#CEA549]/60 transition-all group overflow-hidden">
-          <div class="absolute top-0 left-0 right-0 h-[3px] bg-transparent group-hover:bg-[#CEA549] transition-colors"></div>
+        <div class="relative bg-white rounded-[10px] border border-[#E2DFD8] p-4 flex flex-col justify-between shadow-2xs hover:border-[#CEA746]/60 transition-all group overflow-hidden">
+          <div class="absolute top-0 left-0 right-0 h-[3px] bg-transparent group-hover:bg-[#CEA746] transition-colors"></div>
           <span class="text-[13px] font-semibold text-[#6B6D74]">Alumnos por evaluar</span>
-          <span class="text-[30px] font-bold text-[#191A1D] leading-tight my-1">
+          <span class="text-[30px] font-bold text-[#232321] leading-tight my-1">
             {{ pendingEvaluationsCount }}
           </span>
           <span class="text-[12px] text-[#8E9097]">Seguimiento pendiente</span>
         </div>
 
         <!-- Card 3 -->
-        <div class="relative bg-white rounded-[10px] border border-[#E2DFD8] p-4 flex flex-col justify-between shadow-2xs hover:border-[#CEA549]/60 transition-all group overflow-hidden">
-          <div class="absolute top-0 left-0 right-0 h-[3px] bg-transparent group-hover:bg-[#CEA549] transition-colors"></div>
+        <div class="relative bg-white rounded-[10px] border border-[#E2DFD8] p-4 flex flex-col justify-between shadow-2xs hover:border-[#CEA746]/60 transition-all group overflow-hidden">
+          <div class="absolute top-0 left-0 right-0 h-[3px] bg-transparent group-hover:bg-[#CEA746] transition-colors"></div>
           <span class="text-[13px] font-semibold text-[#6B6D74]">Última actualización</span>
-          <span class="text-[22px] font-bold text-[#191A1D] leading-tight truncate my-1">
+          <span class="text-[22px] font-bold text-[#232321] leading-tight truncate my-1">
             {{ lastUpdateDate }}
           </span>
           <span class="text-[12px] text-[#8E9097]">Evaluaciones oficiales</span>
@@ -236,12 +236,12 @@ function goToStudent(studentId: string) {
             v-model="searchName"
             type="text"
             placeholder="⌕  Buscar alumno..."
-            class="w-full h-[40px] px-3.5 bg-[#FAF9F6] border border-[#DCD8CF] rounded-[6px] text-[13px] text-[#191A1D] placeholder-[#8E9097] focus:outline-none focus:border-[#CEA549] focus:bg-white focus:ring-1 focus:ring-[#CEA549]/30 transition-all"
+            class="w-full h-[40px] px-3.5 bg-[#FAF9F6] border border-[#DCD8CF] rounded-[6px] text-[13px] text-[#232321] placeholder-[#8E9097] focus:outline-none focus:border-[#CEA746] focus:bg-white focus:ring-1 focus:ring-[#CEA746]/30 transition-all"
           />
           <button
             v-if="searchName"
             @click="searchName = ''"
-            class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-[#8E9097] hover:text-[#191A1D]"
+            class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-[#8E9097] hover:text-[#232321]"
           >
             ✕
           </button>
@@ -250,7 +250,7 @@ function goToStudent(studentId: string) {
         <div class="flex items-center gap-3 w-full md:w-auto justify-end">
           <select
             v-model="selectedStatus"
-            class="h-[40px] px-3 bg-[#FAF9F6] border border-[#DCD8CF] rounded-[6px] text-[13px] font-semibold text-[#191A1D] hover:bg-white focus:outline-none focus:border-[#CEA549] focus:ring-1 focus:ring-[#CEA549]/30 transition-all cursor-pointer"
+            class="h-[40px] px-3 bg-[#FAF9F6] border border-[#DCD8CF] rounded-[6px] text-[13px] font-semibold text-[#232321] hover:bg-white focus:outline-none focus:border-[#CEA746] focus:ring-1 focus:ring-[#CEA746]/30 transition-all cursor-pointer"
           >
             <option value="">Todos los estados  ▾</option>
             <option value="Registrada">Evaluación Registrada</option>
@@ -259,7 +259,7 @@ function goToStudent(studentId: string) {
 
           <select
             v-model="selectedProtocol"
-            class="h-[40px] px-3 bg-[#FAF9F6] border border-[#DCD8CF] rounded-[6px] text-[13px] font-semibold text-[#191A1D] hover:bg-white focus:outline-none focus:border-[#CEA549] focus:ring-1 focus:ring-[#CEA549]/30 transition-all cursor-pointer"
+            class="h-[40px] px-3 bg-[#FAF9F6] border border-[#DCD8CF] rounded-[6px] text-[13px] font-semibold text-[#232321] hover:bg-white focus:outline-none focus:border-[#CEA746] focus:ring-1 focus:ring-[#CEA746]/30 transition-all cursor-pointer"
           >
             <option value="">Todos los protocolos  ▾</option>
             <option value="clinico_deportivo">Clínico-Deportivo (Encoder ADR)</option>
@@ -306,14 +306,14 @@ function goToStudent(studentId: string) {
                 @click="openWorkbookForStudent(ev.studentId, ev.id)"
               >
                 <!-- Alumno -->
-                <td class="py-4 px-6 text-[13px] font-medium text-[#191A1D]">
+                <td class="py-4 px-6 text-[13px] font-medium text-[#232321]">
                   <div class="flex items-center gap-3">
-                    <div class="w-8 h-8 rounded-full bg-[#191A1D] text-[#CEA549] border border-[#CEA549]/40 flex items-center justify-center text-[12px] font-bold">
+                    <div class="w-8 h-8 rounded-full bg-[#232321] text-[#CEA746] border border-[#CEA746]/40 flex items-center justify-center text-[12px] font-bold">
                       {{ ev.studentName.charAt(0) }}
                     </div>
                     <div>
                       <div class="flex items-center gap-1.5 flex-wrap">
-                        <span class="group-hover:text-black font-bold text-[#191A1D]">{{ ev.studentName }}</span>
+                        <span class="group-hover:text-black font-bold text-[#232321]">{{ ev.studentName }}</span>
                         <span
                           v-if="ev.clinicalAlert"
                           class="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded text-[10px] font-bold bg-[#FEF7E0] text-[#B06000] border border-[#F0D878]"
@@ -345,7 +345,7 @@ function goToStudent(studentId: string) {
                   </span>
                   <span
                     v-else
-                    class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-[#FAF9F6] text-[#CEA549] border border-[#E2DFD8]"
+                    class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-[#FAF9F6] text-[#CEA746] border border-[#E2DFD8]"
                   >
                     Clínico-Deportivo (Encoder ADR)
                   </span>
@@ -366,7 +366,7 @@ function goToStudent(studentId: string) {
                   <div class="flex items-center justify-end gap-3">
                     <button
                       @click.stop="openWorkbookForStudent(ev.studentId, ev.id)"
-                      class="text-[#CEA549] hover:text-[#BA923B] hover:underline cursor-pointer font-bold flex items-center gap-1"
+                      class="text-[#CEA746] hover:text-[#BA923B] hover:underline cursor-pointer font-bold flex items-center gap-1"
                     >
                       <component :is="ev.isRegistered ? Activity : Plus" class="w-3.5 h-3.5" />
                       <span>{{ ev.isRegistered ? 'Ver Evaluación →' : 'Evaluar →' }}</span>

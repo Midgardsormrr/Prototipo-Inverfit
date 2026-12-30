@@ -56,7 +56,7 @@ function handleLogout() {
 
 <template>
   <aside
-    class="fixed inset-y-0 left-0 z-40 w-[232px] bg-[#191A1D] border-r border-[#282A30] flex flex-col justify-between transition-transform duration-200 ease-in-out md:translate-x-0 shadow-xl md:shadow-none"
+    class="fixed inset-y-0 left-0 z-40 w-[232px] bg-[#232321] border-r border-[#282A30] flex flex-col justify-between transition-transform duration-200 ease-in-out md:translate-x-0 shadow-xl md:shadow-none"
     :class="mobileOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'"
   >
     <!-- Top section -->
@@ -91,21 +91,21 @@ function handleLogout() {
           class="w-full h-[42px] rounded-[6px] px-3 flex items-center gap-3 relative text-[14px] transition-all cursor-pointer text-left group"
           :class="[
             isActive(item)
-              ? 'bg-[#24262B] text-[#CEA549] font-bold shadow-xs'
+              ? 'bg-[#24262B] text-[#CEA746] font-bold shadow-xs'
               : 'text-[#A0A2A8] font-normal hover:bg-[#24262B]/60 hover:text-white'
           ]"
         >
           <!-- Active vertical bar on the left matching Figma & brand gold -->
           <span
             v-if="isActive(item)"
-            class="absolute left-0 top-1 bottom-1 w-[3.5px] bg-[#CEA549] rounded-r-[2px]"
+            class="absolute left-0 top-1 bottom-1 w-[3.5px] bg-[#CEA746] rounded-r-[2px]"
           ></span>
 
           <!-- Circle indicator / icon matching Figma with gold accent -->
           <div
             class="w-[9px] h-[9px] rounded-full transition-colors flex-shrink-0"
             :class="isActive(item)
-              ? 'bg-[#CEA549] ring-2 ring-[#CEA549]/30'
+              ? 'bg-[#CEA746] ring-2 ring-[#CEA746]/30'
               : 'bg-[#3A3C43] group-hover:bg-[#5A5D66]'"
           ></div>
 
@@ -118,7 +118,7 @@ function handleLogout() {
     <div class="border-t border-[#282A30] p-4 bg-[#141518]">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-3">
-          <div class="w-[36px] h-[36px] rounded-full bg-[#24262B] border border-[#CEA549]/50 flex items-center justify-center text-[#CEA549] font-bold text-[14px] shadow-xs">
+          <div class="w-[36px] h-[36px] rounded-full bg-[#24262B] border border-[#CEA746]/50 flex items-center justify-center text-[#CEA746] font-bold text-[14px] shadow-xs">
             P
           </div>
           <div>
@@ -138,9 +138,8 @@ function handleLogout() {
       </div>
 
       <div class="mt-3 pt-2 text-[10px] text-[#6B6D74] text-center border-t border-[#282A30] flex items-center justify-center gap-1.5 font-medium">
-        <span class="tracking-wider text-[#A0A2A8] font-bold">INVERFIT</span>
-        <span class="text-[#CEA549] font-black">❯❯</span>
-        <span class="text-[#CEA549] font-bold">v1.1</span>
+        <BrandLogo variant="dark" :size="14" />
+        <span class="text-[#CEA746] font-bold">v1.1</span>
       </div>
     </div>
   </aside>

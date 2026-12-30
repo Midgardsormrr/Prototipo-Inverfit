@@ -245,12 +245,12 @@ async function handleAssign() {
       <div class="px-6 py-4 border-b border-[#E2DFD8] flex items-center justify-between bg-[#FAF9F6]">
         <div>
           <div class="flex items-center gap-2">
-            <h2 class="text-lg font-bold text-[#191A1D]">
+            <h2 class="text-lg font-bold text-[#232321]">
               {{ blockId ? 'Editar Bloque de Horario' : 'Programar Bloque en Agenda' }}
             </h2>
             <span
               v-if="selectedDay === 'Sáb'"
-              class="px-2 py-0.5 rounded text-[11px] font-bold bg-[#CEA549]/15 text-[#8C6B1B] border border-[#CEA549]/30 flex items-center gap-1"
+              class="px-2 py-0.5 rounded text-[11px] font-bold bg-[#CEA746]/15 text-[#8C6B1B] border border-[#CEA746]/30 flex items-center gap-1"
             >
               <Award class="w-3 h-3" />
               Sábado: Evaluaciones
@@ -262,7 +262,7 @@ async function handleAssign() {
         </div>
         <button
           @click="emit('close')"
-          class="text-[#8E9097] hover:text-[#191A1D] text-xl font-light w-8 h-8 rounded-full flex items-center justify-center hover:bg-[#F5F3EE] transition-colors"
+          class="text-[#8E9097] hover:text-[#232321] text-xl font-light w-8 h-8 rounded-full flex items-center justify-center hover:bg-[#F5F3EE] transition-colors"
         >
           ✕
         </button>
@@ -277,7 +277,7 @@ async function handleAssign() {
         <!-- Day selector -->
         <div>
           <label class="block text-xs font-bold text-[#6B6D74] uppercase tracking-wider mb-1 flex items-center gap-1.5">
-            <Calendar class="w-3.5 h-3.5 text-[#CEA549]" />
+            <Calendar class="w-3.5 h-3.5 text-[#CEA746]" />
             Día de la Semana *
           </label>
           <div class="grid grid-cols-7 gap-1">
@@ -288,7 +288,7 @@ async function handleAssign() {
               @click="selectedDay = d"
               class="py-2 text-xs font-bold rounded-md border transition-all cursor-pointer text-center relative"
               :class="selectedDay === d
-                ? 'bg-[#191A1D] border-[#191A1D] text-[#CEA549] shadow-xs'
+                ? 'bg-[#232321] border-[#232321] text-[#CEA746] shadow-xs'
                 : (d === 'Sáb' ? 'bg-[#FAF6EC] border-[#E8DEC7] text-[#8C6B1B] hover:bg-[#F5EDD8]' : 'bg-white border-[#DCD8CF] text-[#6B6D74] hover:bg-[#FAF9F6]')"
             >
               {{ d }}
@@ -307,13 +307,13 @@ async function handleAssign() {
         <div>
           <div class="flex items-center justify-between mb-1.5">
             <label class="block text-xs font-bold text-[#6B6D74] uppercase tracking-wider flex items-center gap-1.5">
-              <Sparkles class="w-3.5 h-3.5 text-[#CEA549]" />
+              <Sparkles class="w-3.5 h-3.5 text-[#CEA746]" />
               Bloques Fijos de Pablo (75 min)
             </label>
             <button
               type="button"
               @click="isCustomTime = !isCustomTime"
-              class="text-[11px] text-[#CEA549] hover:underline font-semibold cursor-pointer"
+              class="text-[11px] text-[#CEA746] hover:underline font-semibold cursor-pointer"
             >
               {{ isCustomTime ? 'Volver a bloques fijos' : 'Editar horario libre' }}
             </button>
@@ -328,8 +328,8 @@ async function handleAssign() {
               @click="selectPreset(preset)"
               class="px-2.5 py-2 rounded-lg border text-xs font-bold text-left transition-all cursor-pointer flex flex-col justify-between"
               :class="isPresetSelected(preset)
-                ? 'bg-[#191A1D] text-[#CEA549] border-[#191A1D] shadow-xs'
-                : 'bg-[#FAF9F6] text-[#191A1D] border-[#E2DFD8] hover:border-[#CEA549]/70 hover:bg-white'"
+                ? 'bg-[#232321] text-[#CEA746] border-[#232321] shadow-xs'
+                : 'bg-[#FAF9F6] text-[#232321] border-[#E2DFD8] hover:border-[#CEA746]/70 hover:bg-white'"
             >
               <span>{{ preset.label }}</span>
               <span class="text-[10px] font-normal opacity-75 mt-0.5">
@@ -342,26 +342,26 @@ async function handleAssign() {
           <div v-else class="grid grid-cols-2 gap-4 p-3 bg-[#FAF9F6] border border-[#E2DFD8] rounded-xl">
             <div>
               <label class="block text-xs font-bold text-[#6B6D74] uppercase tracking-wider mb-1 flex items-center gap-1">
-                <Clock class="w-3 h-3 text-[#CEA549]" />
+                <Clock class="w-3 h-3 text-[#CEA746]" />
                 Hora de Inicio *
               </label>
               <input
                 v-model="startTime"
                 type="time"
                 @change="handleStartTimeChange"
-                class="w-full px-3 py-2 border border-[#DCD8CF] rounded-md text-sm font-bold text-[#191A1D] bg-white focus:outline-none focus:border-[#CEA549] focus:ring-1 focus:ring-[#CEA549]/30 transition-all"
+                class="w-full px-3 py-2 border border-[#DCD8CF] rounded-md text-sm font-bold text-[#232321] bg-white focus:outline-none focus:border-[#CEA746] focus:ring-1 focus:ring-[#CEA746]/30 transition-all"
                 required
               />
             </div>
             <div>
               <label class="block text-xs font-bold text-[#6B6D74] uppercase tracking-wider mb-1 flex items-center gap-1">
-                <Clock class="w-3 h-3 text-[#CEA549]" />
+                <Clock class="w-3 h-3 text-[#CEA746]" />
                 Hora de Término *
               </label>
               <input
                 v-model="endTime"
                 type="time"
-                class="w-full px-3 py-2 border border-[#DCD8CF] rounded-md text-sm font-bold text-[#191A1D] bg-white focus:outline-none focus:border-[#CEA549] focus:ring-1 focus:ring-[#CEA549]/30 transition-all"
+                class="w-full px-3 py-2 border border-[#DCD8CF] rounded-md text-sm font-bold text-[#232321] bg-white focus:outline-none focus:border-[#CEA746] focus:ring-1 focus:ring-[#CEA746]/30 transition-all"
                 required
               />
             </div>
@@ -369,8 +369,8 @@ async function handleAssign() {
 
           <!-- Live duration info -->
           <div class="mt-2 flex items-center justify-between text-xs text-[#6B6D74] bg-[#FAF9F6] px-3 py-1.5 rounded border border-[#ECE8E1]">
-            <span>Horario seleccionado: <strong class="text-[#191A1D]">{{ startTime }} a {{ endTime }}</strong></span>
-            <span class="font-bold text-[#191A1D]">
+            <span>Horario seleccionado: <strong class="text-[#232321]">{{ startTime }} a {{ endTime }}</strong></span>
+            <span class="font-bold text-[#232321]">
               {{ durationMinutes }} min
               <span v-if="durationMinutes === 75" class="text-[#8C6B1B] font-semibold text-[11px] ml-1">(Duración estándar)</span>
             </span>
@@ -381,7 +381,7 @@ async function handleAssign() {
         <div>
           <div class="flex items-center justify-between mb-1.5">
             <label class="block text-xs font-bold text-[#6B6D74] uppercase tracking-wider flex items-center gap-1.5">
-              <Users class="w-3.5 h-3.5 text-[#CEA549]" />
+              <Users class="w-3.5 h-3.5 text-[#CEA746]" />
               Alumnos Asignados (Máx. 3) *
             </label>
             <span
@@ -403,8 +403,8 @@ async function handleAssign() {
               @click="toggleStudent(student.id)"
               class="px-2.5 py-1.5 rounded-md text-xs font-medium flex items-center justify-between cursor-pointer transition-colors"
               :class="selectedStudentIds.includes(student.id)
-                ? 'bg-[#191A1D] text-[#CEA549] font-bold shadow-2xs'
-                : 'bg-white hover:bg-neutral-100 text-[#191A1D] border border-[#ECE8E1]'"
+                ? 'bg-[#232321] text-[#CEA746] font-bold shadow-2xs'
+                : 'bg-white hover:bg-neutral-100 text-[#232321] border border-[#ECE8E1]'"
             >
               <span>{{ student.fullName }}</span>
               <span class="text-[10px] opacity-75">
@@ -421,10 +421,10 @@ async function handleAssign() {
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <!-- Type selector -->
           <div class="p-3 bg-white border border-[#DCD8CF] rounded-lg">
-            <label class="block text-xs font-bold text-[#191A1D] mb-1.5">Tipo de Actividad</label>
+            <label class="block text-xs font-bold text-[#232321] mb-1.5">Tipo de Actividad</label>
             <select
               v-model="sessionType"
-              class="w-full px-2.5 py-1.5 text-xs border border-[#DCD8CF] rounded-md font-semibold text-[#191A1D] bg-[#FAF9F6] focus:outline-none focus:border-[#CEA549]"
+              class="w-full px-2.5 py-1.5 text-xs border border-[#DCD8CF] rounded-md font-semibold text-[#232321] bg-[#FAF9F6] focus:outline-none focus:border-[#CEA746]"
             >
               <option value="Sesión grupal">Sesión grupal (2-3 cupos)</option>
               <option value="Individual">Sesión individual (1 cupo)</option>
@@ -435,7 +435,7 @@ async function handleAssign() {
           <!-- Recurrence mode -->
           <div class="p-3 bg-white border border-[#DCD8CF] rounded-lg flex items-center justify-between">
             <div>
-              <span class="text-xs font-bold text-[#191A1D] block">Modalidad recurrente</span>
+              <span class="text-xs font-bold text-[#232321] block">Modalidad recurrente</span>
               <p class="text-[10px] text-[#8E9097]">Semanal automática</p>
             </div>
             <label class="relative inline-flex items-center cursor-pointer">
@@ -444,7 +444,7 @@ async function handleAssign() {
                 type="checkbox"
                 class="sr-only peer"
               />
-              <div class="w-9 h-5 bg-[#DCD8CF] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#CEA549]"></div>
+              <div class="w-9 h-5 bg-[#DCD8CF] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#CEA746]"></div>
             </label>
           </div>
         </div>
@@ -475,7 +475,7 @@ async function handleAssign() {
             v-model="notes"
             rows="2"
             placeholder="Enfoque de la sesión, adaptaciones específicas o recordatorios..."
-            class="w-full px-3 py-2 border border-[#DCD8CF] rounded-md text-xs text-[#191A1D] focus:outline-none focus:border-[#CEA549] focus:ring-1 focus:ring-[#CEA549]/30 transition-all"
+            class="w-full px-3 py-2 border border-[#DCD8CF] rounded-md text-xs text-[#232321] focus:outline-none focus:border-[#CEA746] focus:ring-1 focus:ring-[#CEA746]/30 transition-all"
           ></textarea>
         </div>
 
@@ -484,14 +484,14 @@ async function handleAssign() {
           <button
             type="button"
             @click="emit('close')"
-            class="px-4 py-2 border border-[#DCD8CF] rounded-md text-sm text-[#6B6D74] hover:bg-[#F5F3EE] hover:text-[#191A1D] font-medium transition-colors cursor-pointer"
+            class="px-4 py-2 border border-[#DCD8CF] rounded-md text-sm text-[#6B6D74] hover:bg-[#F5F3EE] hover:text-[#232321] font-medium transition-colors cursor-pointer"
           >
             Cancelar
           </button>
           <button
             type="submit"
             :disabled="isSubmitting || !validationCheck.valid"
-            class="px-5 py-2 bg-[#CEA549] hover:bg-[#BA923B] text-[#0B0B0D] rounded-md text-sm font-bold transition-all shadow-xs cursor-pointer disabled:opacity-50"
+            class="px-5 py-2 bg-[#CEA746] hover:bg-[#BA923B] text-[#0B0B0D] rounded-md text-sm font-bold transition-all shadow-xs cursor-pointer disabled:opacity-50"
           >
             {{ isSubmitting ? 'Guardando...' : (blockId ? 'Actualizar sesión' : '+ Programar sesión') }}
           </button>

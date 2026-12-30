@@ -226,9 +226,9 @@ async function handleSubmit() {
       <!-- Header -->
       <div class="px-6 py-4 border-b border-[#E2DFD8] bg-[#FAF9F6] flex items-center justify-between shrink-0">
         <div>
-          <h2 class="text-lg font-bold text-[#191A1D] flex items-center gap-2">
+          <h2 class="text-lg font-bold text-[#232321] flex items-center gap-2">
             <span>Registrar Alumno</span>
-            <span class="text-xs px-2 py-0.5 rounded bg-[#CEA549]/20 text-[#8C6B1B] font-semibold border border-[#CEA549]/30">
+            <span class="text-xs px-2 py-0.5 rounded bg-[#CEA746]/20 text-[#8C6B1B] font-semibold border border-[#CEA746]/30">
               INVERFIT
             </span>
           </h2>
@@ -237,7 +237,7 @@ async function handleSubmit() {
 
         <button
           @click="emit('close')"
-          class="text-[#8E9097] hover:text-[#191A1D] text-xl font-light w-8 h-8 rounded-full flex items-center justify-center hover:bg-[#F5F3EE] transition-colors cursor-pointer"
+          class="text-[#8E9097] hover:text-[#232321] text-xl font-light w-8 h-8 rounded-full flex items-center justify-center hover:bg-[#F5F3EE] transition-colors cursor-pointer"
         >
           ✕
         </button>
@@ -250,7 +250,7 @@ async function handleSubmit() {
             type="button"
             @click="registerMode = 'full'"
             class="py-2.5 px-3.5 text-xs font-bold border-b-2 transition-all flex items-center gap-1.5 cursor-pointer"
-            :class="registerMode === 'full' ? 'border-[#CEA549] text-[#191A1D]' : 'border-transparent text-[#6B6D74] hover:text-[#191A1D]'"
+            :class="registerMode === 'full' ? 'border-[#CEA746] text-[#232321]' : 'border-transparent text-[#6B6D74] hover:text-[#232321]'"
           >
             <ClipboardList class="w-4 h-4 text-[#8C6B1B]" />
             <span>Ficha Oficial Completa (20 preguntas)</span>
@@ -260,7 +260,7 @@ async function handleSubmit() {
             type="button"
             @click="registerMode = 'quick'"
             class="py-2.5 px-3.5 text-xs font-bold border-b-2 transition-all flex items-center gap-1.5 cursor-pointer"
-            :class="registerMode === 'quick' ? 'border-[#CEA549] text-[#191A1D]' : 'border-transparent text-[#6B6D74] hover:text-[#191A1D]'"
+            :class="registerMode === 'quick' ? 'border-[#CEA746] text-[#232321]' : 'border-transparent text-[#6B6D74] hover:text-[#232321]'"
           >
             <Zap class="w-4 h-4 text-[#8C6B1B]" />
             <span>Registro Rápido Express</span>
@@ -271,7 +271,7 @@ async function handleSubmit() {
         <button
           type="button"
           @click="copyOnboardingLink"
-          class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold text-[#8C6B1B] hover:text-[#614910] bg-[#FAF9F6] border border-[#E2DFD8] hover:border-[#CEA549] rounded-lg transition-colors cursor-pointer"
+          class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold text-[#8C6B1B] hover:text-[#614910] bg-[#FAF9F6] border border-[#E2DFD8] hover:border-[#CEA746] rounded-lg transition-colors cursor-pointer"
           title="Copiar enlace para enviar por WhatsApp al alumno"
         >
           <Check v-if="copiedOnboardingLink" class="w-3.5 h-3.5 text-[#137333]" />
@@ -290,13 +290,13 @@ async function handleSubmit() {
         <!-- Helper Callout if in Quick Mode -->
         <div v-if="registerMode === 'quick'" class="p-3 bg-[#FAF9F6] border border-[#E2DFD8] rounded-xl flex items-center justify-between gap-3 text-xs">
           <div>
-            <p class="font-bold text-[#191A1D]">¿El alumno prefiere completar sus datos desde su celular?</p>
+            <p class="font-bold text-[#232321]">¿El alumno prefiere completar sus datos desde su celular?</p>
             <p class="text-[#6B6D74]">Puedes enviarle el enlace oficial de auto-ingreso para que responda las 20 preguntas y firme.</p>
           </div>
           <button
             type="button"
             @click="copyOnboardingLink"
-            class="px-3 py-1.5 bg-[#CEA549] hover:bg-[#BA923B] text-black font-bold rounded-lg transition-colors shrink-0 flex items-center gap-1 cursor-pointer shadow-xs"
+            class="px-3 py-1.5 bg-[#CEA746] hover:bg-[#BA923B] text-black font-bold rounded-lg transition-colors shrink-0 flex items-center gap-1 cursor-pointer shadow-xs"
           >
             <Check v-if="copiedOnboardingLink" class="w-3.5 h-3.5 text-[#137333]" />
             <Share2 v-else class="w-3.5 h-3.5 text-black" />
@@ -307,26 +307,26 @@ async function handleSubmit() {
         <!-- MODE 1: REGISTRO RÁPIDO (EXPRESS) -->
         <div v-if="registerMode === 'quick'" class="space-y-4">
           <div>
-            <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1">
+            <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1">
               Nombre Completo *
             </label>
             <input
               v-model="fullName"
               type="text"
               placeholder="Ej. Nelson López Valenzuela"
-              class="w-full px-3.5 py-2.5 border border-[#DCD8CF] rounded-lg text-sm text-[#191A1D] focus:outline-none focus:border-[#CEA549] focus:ring-1 focus:ring-[#CEA549]/30 transition-all bg-[#FAF9F6]/50"
+              class="w-full px-3.5 py-2.5 border border-[#DCD8CF] rounded-lg text-sm text-[#232321] focus:outline-none focus:border-[#CEA746] focus:ring-1 focus:ring-[#CEA746]/30 transition-all bg-[#FAF9F6]/50"
               required
             />
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1">
+              <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1">
                 Frecuencia Semanal *
               </label>
               <select
                 v-model="frequency"
-                class="w-full px-3.5 py-2.5 border border-[#DCD8CF] rounded-lg text-sm text-[#191A1D] bg-white focus:outline-none focus:border-[#CEA549] transition-all"
+                class="w-full px-3.5 py-2.5 border border-[#DCD8CF] rounded-lg text-sm text-[#232321] bg-white focus:outline-none focus:border-[#CEA746] transition-all"
               >
                 <option value="1 vez/sem.">1 vez/sem.</option>
                 <option value="2 veces/sem.">2 veces/sem.</option>
@@ -336,12 +336,12 @@ async function handleSubmit() {
             </div>
 
             <div>
-              <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1">
+              <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1">
                 Estado Inicial
               </label>
               <select
                 v-model="membershipStatus"
-                class="w-full px-3.5 py-2.5 border border-[#DCD8CF] rounded-lg text-sm text-[#191A1D] bg-white focus:outline-none focus:border-[#CEA549] transition-all"
+                class="w-full px-3.5 py-2.5 border border-[#DCD8CF] rounded-lg text-sm text-[#232321] bg-white focus:outline-none focus:border-[#CEA746] transition-all"
               >
                 <option value="Activo">Activo</option>
                 <option value="Por revisar">Por revisar</option>
@@ -351,76 +351,76 @@ async function handleSubmit() {
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1">
+            <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1">
               Horario Fijo Sugerido
             </label>
             <input
               v-model="fixedSchedule"
               type="text"
               placeholder="Ej. Lun y Mié 08:00 (o por coordinar)"
-              class="w-full px-3.5 py-2.5 border border-[#DCD8CF] rounded-lg text-sm text-[#191A1D] focus:outline-none focus:border-[#CEA549] bg-[#FAF9F6]/50"
+              class="w-full px-3.5 py-2.5 border border-[#DCD8CF] rounded-lg text-sm text-[#232321] focus:outline-none focus:border-[#CEA746] bg-[#FAF9F6]/50"
             />
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1">
+              <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1">
                 Teléfono de Contacto
               </label>
               <input
                 v-model="phone"
                 type="text"
                 placeholder="+56 9 1234 5678"
-                class="w-full px-3.5 py-2.5 border border-[#DCD8CF] rounded-lg text-sm text-[#191A1D] focus:outline-none focus:border-[#CEA549] bg-[#FAF9F6]/50"
+                class="w-full px-3.5 py-2.5 border border-[#DCD8CF] rounded-lg text-sm text-[#232321] focus:outline-none focus:border-[#CEA746] bg-[#FAF9F6]/50"
               />
             </div>
 
             <div>
-              <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1">
+              <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1">
                 Correo Electrónico
               </label>
               <input
                 v-model="email"
                 type="email"
                 placeholder="alumno@ejemplo.cl"
-                class="w-full px-3.5 py-2.5 border border-[#DCD8CF] rounded-lg text-sm text-[#191A1D] focus:outline-none focus:border-[#CEA549] bg-[#FAF9F6]/50"
+                class="w-full px-3.5 py-2.5 border border-[#DCD8CF] rounded-lg text-sm text-[#232321] focus:outline-none focus:border-[#CEA746] bg-[#FAF9F6]/50"
               />
             </div>
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1">
+            <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1">
               Contacto de Emergencia
             </label>
             <input
               v-model="emergencyContact"
               type="text"
               placeholder="Nombre y teléfono de familiar o contacto"
-              class="w-full px-3.5 py-2.5 border border-[#DCD8CF] rounded-lg text-sm text-[#191A1D] focus:outline-none focus:border-[#CEA549] bg-[#FAF9F6]/50"
+              class="w-full px-3.5 py-2.5 border border-[#DCD8CF] rounded-lg text-sm text-[#232321] focus:outline-none focus:border-[#CEA746] bg-[#FAF9F6]/50"
             />
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1">
+            <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1">
               Condiciones de Salud o Lesiones
             </label>
             <textarea
               v-model="healthConditions"
               rows="2"
               placeholder="Antecedentes médicos relevantes, cirugías o dolores..."
-              class="w-full px-3.5 py-2.5 border border-[#DCD8CF] rounded-lg text-sm text-[#191A1D] focus:outline-none focus:border-[#CEA549] bg-[#FAF9F6]/50"
+              class="w-full px-3.5 py-2.5 border border-[#DCD8CF] rounded-lg text-sm text-[#232321] focus:outline-none focus:border-[#CEA746] bg-[#FAF9F6]/50"
             ></textarea>
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1">
+            <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1">
               Observaciones Adicionales
             </label>
             <textarea
               v-model="notes"
               rows="2"
               placeholder="Notas generales del entrenador..."
-              class="w-full px-3.5 py-2.5 border border-[#DCD8CF] rounded-lg text-sm text-[#191A1D] focus:outline-none focus:border-[#CEA549] bg-[#FAF9F6]/50"
+              class="w-full px-3.5 py-2.5 border border-[#DCD8CF] rounded-lg text-sm text-[#232321] focus:outline-none focus:border-[#CEA746] bg-[#FAF9F6]/50"
             ></textarea>
           </div>
         </div>
@@ -433,7 +433,7 @@ async function handleSubmit() {
               type="button"
               @click="activeFullTab = 'demographics'"
               class="py-2 px-2 rounded-lg font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
-              :class="activeFullTab === 'demographics' ? 'bg-[#CEA549] text-black shadow-xs' : 'text-[#6B6D74] hover:text-[#191A1D]'"
+              :class="activeFullTab === 'demographics' ? 'bg-[#CEA746] text-black shadow-xs' : 'text-[#6B6D74] hover:text-[#232321]'"
             >
               <User class="w-3.5 h-3.5" />
               <span>1. Demografía</span>
@@ -443,7 +443,7 @@ async function handleSubmit() {
               type="button"
               @click="activeFullTab = 'sports'"
               class="py-2 px-2 rounded-lg font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
-              :class="activeFullTab === 'sports' ? 'bg-[#CEA549] text-black shadow-xs' : 'text-[#6B6D74] hover:text-[#191A1D]'"
+              :class="activeFullTab === 'sports' ? 'bg-[#CEA746] text-black shadow-xs' : 'text-[#6B6D74] hover:text-[#232321]'"
             >
               <Activity class="w-3.5 h-3.5" />
               <span>2. Metas</span>
@@ -453,7 +453,7 @@ async function handleSubmit() {
               type="button"
               @click="activeFullTab = 'clinical'"
               class="py-2 px-2 rounded-lg font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
-              :class="activeFullTab === 'clinical' ? 'bg-[#CEA549] text-black shadow-xs' : 'text-[#6B6D74] hover:text-[#191A1D]'"
+              :class="activeFullTab === 'clinical' ? 'bg-[#CEA746] text-black shadow-xs' : 'text-[#6B6D74] hover:text-[#232321]'"
             >
               <Heart class="w-3.5 h-3.5" />
               <span>3. PAR-Q+</span>
@@ -464,89 +464,89 @@ async function handleSubmit() {
           <div v-if="activeFullTab === 'demographics'" class="space-y-4 animate-in fade-in duration-150">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div class="sm:col-span-2">
-                <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1">
+                <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1">
                   Nombre Completo *
                 </label>
                 <input
                   v-model="fullName"
                   type="text"
                   placeholder="Ej: Nelson López Valenzuela"
-                  class="w-full px-3.5 py-2 rounded-lg border border-[#DCD8CF] text-sm text-[#191A1D] focus:outline-none focus:border-[#CEA549] bg-[#FAF9F6]/50"
+                  class="w-full px-3.5 py-2 rounded-lg border border-[#DCD8CF] text-sm text-[#232321] focus:outline-none focus:border-[#CEA746] bg-[#FAF9F6]/50"
                   required
                 />
               </div>
 
               <div>
-                <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1">
+                <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1">
                   RUT *
                 </label>
                 <input
                   v-model="rut"
                   type="text"
                   placeholder="Ej: 19.876.543-2"
-                  class="w-full px-3.5 py-2 rounded-lg border border-[#DCD8CF] text-sm text-[#191A1D] focus:outline-none focus:border-[#CEA549] bg-[#FAF9F6]/50"
+                  class="w-full px-3.5 py-2 rounded-lg border border-[#DCD8CF] text-sm text-[#232321] focus:outline-none focus:border-[#CEA746] bg-[#FAF9F6]/50"
                   required
                 />
               </div>
 
               <div class="grid grid-cols-2 gap-2">
                 <div>
-                  <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1">
+                  <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1">
                     Nacimiento
                   </label>
                   <input
                     v-model="birthDate"
                     type="date"
                     @change="handleBirthDateChange"
-                    class="w-full px-2 py-2 rounded-lg border border-[#DCD8CF] text-xs text-[#191A1D] focus:outline-none focus:border-[#CEA549] bg-[#FAF9F6]/50"
+                    class="w-full px-2 py-2 rounded-lg border border-[#DCD8CF] text-xs text-[#232321] focus:outline-none focus:border-[#CEA746] bg-[#FAF9F6]/50"
                   />
                 </div>
                 <div>
-                  <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1">
+                  <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1">
                     Edad
                   </label>
                   <input
                     v-model="age"
                     type="number"
                     placeholder="Años"
-                    class="w-full px-2 py-2 rounded-lg border border-[#DCD8CF] text-sm text-[#191A1D] focus:outline-none focus:border-[#CEA549] bg-[#FAF9F6]/50"
+                    class="w-full px-2 py-2 rounded-lg border border-[#DCD8CF] text-sm text-[#232321] focus:outline-none focus:border-[#CEA746] bg-[#FAF9F6]/50"
                   />
                 </div>
               </div>
 
               <div>
-                <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1">
+                <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1">
                   Teléfono / WhatsApp *
                 </label>
                 <input
                   v-model="phone"
                   type="tel"
                   placeholder="+56 9 1234 5678"
-                  class="w-full px-3.5 py-2 rounded-lg border border-[#DCD8CF] text-sm text-[#191A1D] focus:outline-none focus:border-[#CEA549] bg-[#FAF9F6]/50"
+                  class="w-full px-3.5 py-2 rounded-lg border border-[#DCD8CF] text-sm text-[#232321] focus:outline-none focus:border-[#CEA746] bg-[#FAF9F6]/50"
                   required
                 />
               </div>
 
               <div>
-                <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1">
+                <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1">
                   Correo Electrónico *
                 </label>
                 <input
                   v-model="email"
                   type="email"
                   placeholder="alumno@inverfit.cl"
-                  class="w-full px-3.5 py-2 rounded-lg border border-[#DCD8CF] text-sm text-[#191A1D] focus:outline-none focus:border-[#CEA549] bg-[#FAF9F6]/50"
+                  class="w-full px-3.5 py-2 rounded-lg border border-[#DCD8CF] text-sm text-[#232321] focus:outline-none focus:border-[#CEA746] bg-[#FAF9F6]/50"
                   required
                 />
               </div>
 
               <div>
-                <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1">
+                <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1">
                   Género
                 </label>
                 <select
                   v-model="gender"
-                  class="w-full px-3.5 py-2 rounded-lg border border-[#DCD8CF] text-sm text-[#191A1D] bg-white focus:outline-none focus:border-[#CEA549]"
+                  class="w-full px-3.5 py-2 rounded-lg border border-[#DCD8CF] text-sm text-[#232321] bg-white focus:outline-none focus:border-[#CEA746]"
                 >
                   <option value="Femenino">Femenino</option>
                   <option value="Masculino">Masculino</option>
@@ -555,39 +555,39 @@ async function handleSubmit() {
               </div>
 
               <div>
-                <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1">
+                <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1">
                   Comuna
                 </label>
                 <input
                   v-model="comuna"
                   type="text"
                   placeholder="Ej: Concepción, San Pedro"
-                  class="w-full px-3.5 py-2 rounded-lg border border-[#DCD8CF] text-sm text-[#191A1D] focus:outline-none focus:border-[#CEA549] bg-[#FAF9F6]/50"
+                  class="w-full px-3.5 py-2 rounded-lg border border-[#DCD8CF] text-sm text-[#232321] focus:outline-none focus:border-[#CEA746] bg-[#FAF9F6]/50"
                 />
               </div>
 
               <div>
-                <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1">
+                <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1">
                   Ocupación
                 </label>
                 <input
                   v-model="occupation"
                   type="text"
                   placeholder="Ej: Ingeniero, Estudiante"
-                  class="w-full px-3.5 py-2 rounded-lg border border-[#DCD8CF] text-sm text-[#191A1D] focus:outline-none focus:border-[#CEA549] bg-[#FAF9F6]/50"
+                  class="w-full px-3.5 py-2 rounded-lg border border-[#DCD8CF] text-sm text-[#232321] focus:outline-none focus:border-[#CEA746] bg-[#FAF9F6]/50"
                 />
               </div>
 
               <div>
-                <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1">
+                <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1">
                   ¿Tiene hijos?
                 </label>
                 <div class="flex items-center gap-3 py-1">
                   <label class="flex items-center gap-1 text-xs cursor-pointer">
-                    <input type="radio" value="No" v-model="hasChildren" class="accent-[#CEA549]" /> No
+                    <input type="radio" value="No" v-model="hasChildren" class="accent-[#CEA746]" /> No
                   </label>
                   <label class="flex items-center gap-1 text-xs cursor-pointer">
-                    <input type="radio" value="Si" v-model="hasChildren" class="accent-[#CEA549]" /> Sí
+                    <input type="radio" value="Si" v-model="hasChildren" class="accent-[#CEA746]" /> Sí
                   </label>
                   <input
                     v-if="hasChildren === 'Si'"
@@ -600,14 +600,14 @@ async function handleSubmit() {
               </div>
 
               <div class="sm:col-span-2">
-                <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1">
+                <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1">
                   Contacto de Emergencia (Nombre, Parentesco y Teléfono) *
                 </label>
                 <input
                   v-model="emergencyContact"
                   type="text"
                   placeholder="Ej: Carmen Valenzuela (Madre) +56 9 8877 6655"
-                  class="w-full px-3.5 py-2 rounded-lg border border-[#DCD8CF] text-sm text-[#191A1D] focus:outline-none focus:border-[#CEA549] bg-[#FAF9F6]/50"
+                  class="w-full px-3.5 py-2 rounded-lg border border-[#DCD8CF] text-sm text-[#232321] focus:outline-none focus:border-[#CEA746] bg-[#FAF9F6]/50"
                   required
                 />
               </div>
@@ -617,7 +617,7 @@ async function handleSubmit() {
               <button
                 type="button"
                 @click="activeFullTab = 'sports'"
-                class="px-4 py-2 bg-[#FAF9F6] border border-[#DCD8CF] hover:border-[#CEA549] rounded-lg text-xs font-bold text-[#191A1D] cursor-pointer"
+                class="px-4 py-2 bg-[#FAF9F6] border border-[#DCD8CF] hover:border-[#CEA746] rounded-lg text-xs font-bold text-[#232321] cursor-pointer"
               >
                 Siguiente: Objetivos y Perfil →
               </button>
@@ -627,73 +627,73 @@ async function handleSubmit() {
           <!-- SUBTAB 2: PERFIL DEPORTIVO Y OBJETIVOS -->
           <div v-else-if="activeFullTab === 'sports'" class="space-y-4 animate-in fade-in duration-150">
             <div>
-              <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1.5">
+              <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1.5">
                 Objetivo Principal (Categoría Oficial INVERFIT) *
               </label>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 <div
                   @click="primaryGoal = 'Salud, funcionalidad y longevidad'"
-                  :class="primaryGoal === 'Salud, funcionalidad y longevidad' ? 'border-[#CEA549] bg-[#CEA549]/15 ring-1 ring-[#CEA549]' : 'border-[#E2DFD8] bg-white'"
+                  :class="primaryGoal === 'Salud, funcionalidad y longevidad' ? 'border-[#CEA746] bg-[#CEA746]/15 ring-1 ring-[#CEA746]' : 'border-[#E2DFD8] bg-white'"
                   class="p-3 rounded-lg border cursor-pointer text-xs space-y-1"
                 >
-                  <p class="font-bold text-[#191A1D]">Salud & Longevidad</p>
+                  <p class="font-bold text-[#232321]">Salud & Longevidad</p>
                   <p class="text-[11px] text-[#6B6D74]">Postura, articulaciones y vitalidad.</p>
                 </div>
 
                 <div
                   @click="primaryGoal = 'Estética'"
-                  :class="primaryGoal === 'Estética' ? 'border-[#CEA549] bg-[#CEA549]/15 ring-1 ring-[#CEA549]' : 'border-[#E2DFD8] bg-white'"
+                  :class="primaryGoal === 'Estética' ? 'border-[#CEA746] bg-[#CEA746]/15 ring-1 ring-[#CEA746]' : 'border-[#E2DFD8] bg-white'"
                   class="p-3 rounded-lg border cursor-pointer text-xs space-y-1"
                 >
-                  <p class="font-bold text-[#191A1D]">Estética & Hipertrofia</p>
+                  <p class="font-bold text-[#232321]">Estética & Hipertrofia</p>
                   <p class="text-[11px] text-[#6B6D74]">Recomposición y tonificación.</p>
                 </div>
 
                 <div
                   @click="primaryGoal = 'Rendimiento deportivo'"
-                  :class="primaryGoal === 'Rendimiento deportivo' ? 'border-[#CEA549] bg-[#CEA549]/15 ring-1 ring-[#CEA549]' : 'border-[#E2DFD8] bg-white'"
+                  :class="primaryGoal === 'Rendimiento deportivo' ? 'border-[#CEA746] bg-[#CEA746]/15 ring-1 ring-[#CEA746]' : 'border-[#E2DFD8] bg-white'"
                   class="p-3 rounded-lg border cursor-pointer text-xs space-y-1"
                 >
-                  <p class="font-bold text-[#191A1D]">Rendimiento Deportivo</p>
+                  <p class="font-bold text-[#232321]">Rendimiento Deportivo</p>
                   <p class="text-[11px] text-[#6B6D74]">Fuerza máxima y potencia atlética.</p>
                 </div>
               </div>
             </div>
 
             <div>
-              <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1">
+              <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1">
                 Detalle de Metas Declaradas
               </label>
               <textarea
                 v-model="goalDetails"
                 rows="2"
                 placeholder="Metas particulares que el alumno busca alcanzar..."
-                class="w-full px-3.5 py-2 rounded-lg border border-[#DCD8CF] text-sm text-[#191A1D] focus:outline-none focus:border-[#CEA549] bg-[#FAF9F6]/50"
+                class="w-full px-3.5 py-2 rounded-lg border border-[#DCD8CF] text-sm text-[#232321] focus:outline-none focus:border-[#CEA746] bg-[#FAF9F6]/50"
               ></textarea>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1">
+                <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1">
                   ¿Experiencia entrenando pesas?
                 </label>
                 <div class="flex items-center gap-4 py-2">
                   <label class="flex items-center gap-1.5 text-xs cursor-pointer">
-                    <input type="radio" value="Si" v-model="hasTrainedBefore" class="accent-[#CEA549]" /> Sí
+                    <input type="radio" value="Si" v-model="hasTrainedBefore" class="accent-[#CEA746]" /> Sí
                   </label>
                   <label class="flex items-center gap-1.5 text-xs cursor-pointer">
-                    <input type="radio" value="No" v-model="hasTrainedBefore" class="accent-[#CEA549]" /> No (Principiante)
+                    <input type="radio" value="No" v-model="hasTrainedBefore" class="accent-[#CEA746]" /> No (Principiante)
                   </label>
                 </div>
               </div>
 
               <div>
-                <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1">
+                <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1">
                   Tiempo de experiencia
                 </label>
                 <select
                   v-model="trainingExperience"
-                  class="w-full px-3.5 py-2 rounded-lg border border-[#DCD8CF] text-sm text-[#191A1D] bg-white focus:outline-none focus:border-[#CEA549]"
+                  class="w-full px-3.5 py-2 rounded-lg border border-[#DCD8CF] text-sm text-[#232321] bg-white focus:outline-none focus:border-[#CEA746]"
                 >
                   <option value="Sin experiencia previa">Sin experiencia previa</option>
                   <option value="1-6 meses">1 a 6 meses</option>
@@ -704,25 +704,25 @@ async function handleSubmit() {
             </div>
 
             <div>
-              <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1">
+              <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1">
                 Deportes o Actividad Física Practicada
               </label>
               <input
                 v-model="sportsPracticed"
                 type="text"
                 placeholder="Ej: Fútbol fin de semana, running, natación, artes marciales..."
-                class="w-full px-3.5 py-2 rounded-lg border border-[#DCD8CF] text-sm text-[#191A1D] focus:outline-none focus:border-[#CEA549] bg-[#FAF9F6]/50"
+                class="w-full px-3.5 py-2 rounded-lg border border-[#DCD8CF] text-sm text-[#232321] focus:outline-none focus:border-[#CEA746] bg-[#FAF9F6]/50"
               />
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1">
+                <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1">
                   Frecuencia Solicitada *
                 </label>
                 <select
                   v-model="frequency"
-                  class="w-full px-3.5 py-2 rounded-lg border border-[#DCD8CF] text-sm text-[#191A1D] bg-white focus:outline-none focus:border-[#CEA549]"
+                  class="w-full px-3.5 py-2 rounded-lg border border-[#DCD8CF] text-sm text-[#232321] bg-white focus:outline-none focus:border-[#CEA746]"
                 >
                   <option value="1 vez/sem.">1 vez/sem.</option>
                   <option value="2 veces/sem.">2 veces/sem.</option>
@@ -732,14 +732,14 @@ async function handleSubmit() {
               </div>
 
               <div>
-                <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1">
+                <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1">
                   Horario Fijo Acordado
                 </label>
                 <input
                   v-model="fixedSchedule"
                   type="text"
                   placeholder="Ej. Mar y Jue 08:00 (o por coordinar)"
-                  class="w-full px-3.5 py-2 rounded-lg border border-[#DCD8CF] text-sm text-[#191A1D] focus:outline-none focus:border-[#CEA549] bg-[#FAF9F6]/50"
+                  class="w-full px-3.5 py-2 rounded-lg border border-[#DCD8CF] text-sm text-[#232321] focus:outline-none focus:border-[#CEA746] bg-[#FAF9F6]/50"
                 />
               </div>
             </div>
@@ -755,7 +755,7 @@ async function handleSubmit() {
               <button
                 type="button"
                 @click="activeFullTab = 'clinical'"
-                class="px-4 py-2 bg-[#FAF9F6] border border-[#DCD8CF] hover:border-[#CEA549] rounded-lg text-xs font-bold text-[#191A1D] cursor-pointer"
+                class="px-4 py-2 bg-[#FAF9F6] border border-[#DCD8CF] hover:border-[#CEA746] rounded-lg text-xs font-bold text-[#232321] cursor-pointer"
               >
                 Siguiente: PAR-Q+ Clínico →
               </button>
@@ -765,68 +765,68 @@ async function handleSubmit() {
           <!-- SUBTAB 3: FICHA CLÍNICA PAR-Q+ Y CONSENTIMIENTO -->
           <div v-else-if="activeFullTab === 'clinical'" class="space-y-4 animate-in fade-in duration-150">
             <div>
-              <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1">
+              <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1">
                 ¿Enfermedades crónicas diagnosticadas?
               </label>
               <input
                 v-model="chronicDiseases"
                 type="text"
                 placeholder="Ej: Asma, hipertensión, diabetes, o Ninguna"
-                class="w-full px-3.5 py-2 rounded-lg border border-[#DCD8CF] text-sm text-[#191A1D] focus:outline-none focus:border-[#CEA549] bg-[#FAF9F6]/50"
+                class="w-full px-3.5 py-2 rounded-lg border border-[#DCD8CF] text-sm text-[#232321] focus:outline-none focus:border-[#CEA746] bg-[#FAF9F6]/50"
               />
             </div>
 
             <div>
-              <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1">
+              <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1">
                 Operaciones, Cirugías, Fracturas o Lesiones y Fechas
               </label>
               <textarea
                 v-model="surgeriesInjuries"
                 rows="2"
                 placeholder="Ej: Cirugía meniscos rodilla derecha 2021, fractura clavícula 2019..."
-                class="w-full px-3.5 py-2 rounded-lg border border-[#DCD8CF] text-sm text-[#191A1D] focus:outline-none focus:border-[#CEA549] bg-[#FAF9F6]/50"
+                class="w-full px-3.5 py-2 rounded-lg border border-[#DCD8CF] text-sm text-[#232321] focus:outline-none focus:border-[#CEA746] bg-[#FAF9F6]/50"
               ></textarea>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1">
+                <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1">
                   ¿Molestias o dolor físico actual?
                 </label>
                 <div class="flex items-center gap-4 py-1.5">
                   <label class="flex items-center gap-1.5 text-xs cursor-pointer">
-                    <input type="radio" value="No" v-model="injuriesPreventExercise" class="accent-[#CEA549]" /> No
+                    <input type="radio" value="No" v-model="injuriesPreventExercise" class="accent-[#CEA746]" /> No
                   </label>
                   <label class="flex items-center gap-1.5 text-xs cursor-pointer">
-                    <input type="radio" value="Si" v-model="injuriesPreventExercise" class="accent-[#CEA549]" /> Sí, presenta molestias
+                    <input type="radio" value="Si" v-model="injuriesPreventExercise" class="accent-[#CEA746]" /> Sí, presenta molestias
                   </label>
                 </div>
               </div>
 
               <div>
-                <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1">
+                <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1">
                   Dificultades para comenzar
                 </label>
                 <input
                   v-model="currentDifficulties"
                   type="text"
                   placeholder="Ej: Fatiga rápida, mareos, o Ninguna"
-                  class="w-full px-3.5 py-2 rounded-lg border border-[#DCD8CF] text-sm text-[#191A1D] focus:outline-none focus:border-[#CEA549] bg-[#FAF9F6]/50"
+                  class="w-full px-3.5 py-2 rounded-lg border border-[#DCD8CF] text-sm text-[#232321] focus:outline-none focus:border-[#CEA746] bg-[#FAF9F6]/50"
                 />
               </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1">
+                <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1">
                   ¿Antecedente COVID-19?
                 </label>
                 <div class="flex items-center gap-3 py-1.5">
                   <label class="flex items-center gap-1 text-xs cursor-pointer">
-                    <input type="radio" value="No" v-model="hadCovid" class="accent-[#CEA549]" /> No
+                    <input type="radio" value="No" v-model="hadCovid" class="accent-[#CEA746]" /> No
                   </label>
                   <label class="flex items-center gap-1 text-xs cursor-pointer">
-                    <input type="radio" value="Si" v-model="hadCovid" class="accent-[#CEA549]" /> Sí
+                    <input type="radio" value="Si" v-model="hadCovid" class="accent-[#CEA746]" /> Sí
                   </label>
                   <input
                     v-if="hadCovid === 'Si'"
@@ -839,14 +839,14 @@ async function handleSubmit() {
               </div>
 
               <div>
-                <label class="block text-xs font-bold text-[#191A1D] uppercase tracking-wider mb-1">
+                <label class="block text-xs font-bold text-[#232321] uppercase tracking-wider mb-1">
                   Hábitos de consumo frecuente
                 </label>
                 <input
                   v-model="frequentConsumption"
                   type="text"
                   placeholder="Ej: Café, tabaco ocasional, suplementos..."
-                  class="w-full px-3.5 py-2 rounded-lg border border-[#DCD8CF] text-sm text-[#191A1D] focus:outline-none focus:border-[#CEA549] bg-[#FAF9F6]/50"
+                  class="w-full px-3.5 py-2 rounded-lg border border-[#DCD8CF] text-sm text-[#232321] focus:outline-none focus:border-[#CEA746] bg-[#FAF9F6]/50"
                 />
               </div>
             </div>
@@ -854,14 +854,14 @@ async function handleSubmit() {
             <!-- Consentimiento Presencial Checkbox -->
             <div class="p-3.5 bg-[#FAF9F6] border border-[#E2DFD8] rounded-xl space-y-2">
               <div class="flex items-center gap-2">
-                <ShieldCheck class="w-4 h-4 text-[#CEA549]" />
-                <span class="text-xs font-bold text-[#191A1D]">Consentimiento Informado Presencial</span>
+                <ShieldCheck class="w-4 h-4 text-[#CEA746]" />
+                <span class="text-xs font-bold text-[#232321]">Consentimiento Informado Presencial</span>
               </div>
-              <label class="flex items-start gap-2.5 text-xs text-[#191A1D] font-medium cursor-pointer">
+              <label class="flex items-start gap-2.5 text-xs text-[#232321] font-medium cursor-pointer">
                 <input
                   type="checkbox"
                   v-model="consentAcceptedInPerson"
-                  class="w-4 h-4 mt-0.5 rounded border-[#DCD8CF] text-[#CEA549] focus:ring-[#CEA549] accent-[#CEA549]"
+                  class="w-4 h-4 mt-0.5 rounded border-[#DCD8CF] text-[#CEA746] focus:ring-[#CEA746] accent-[#CEA746]"
                 />
                 <span>
                   El alumno revisó y aceptó presencialmente las normas de INVERFIT (pagos del 1 al 5 de cada mes, bloques de 75 min) y dio fe de la veracidad de su información médica.
@@ -882,14 +882,14 @@ async function handleSubmit() {
             <button
               type="button"
               @click="emit('close')"
-              class="px-4 py-2 border border-[#DCD8CF] rounded-lg text-xs sm:text-sm text-[#6B6D74] hover:bg-[#F5F3EE] hover:text-[#191A1D] font-medium transition-colors cursor-pointer"
+              class="px-4 py-2 border border-[#DCD8CF] rounded-lg text-xs sm:text-sm text-[#6B6D74] hover:bg-[#F5F3EE] hover:text-[#232321] font-medium transition-colors cursor-pointer"
             >
               Cancelar
             </button>
             <button
               type="submit"
               :disabled="isSubmitting"
-              class="px-5 py-2 bg-[#CEA549] hover:bg-[#BA923B] text-[#0B0B0D] rounded-lg text-xs sm:text-sm font-bold transition-all shadow-xs cursor-pointer disabled:opacity-50 flex items-center gap-1.5"
+              class="px-5 py-2 bg-[#CEA746] hover:bg-[#BA923B] text-[#0B0B0D] rounded-lg text-xs sm:text-sm font-bold transition-all shadow-xs cursor-pointer disabled:opacity-50 flex items-center gap-1.5"
             >
               <span v-if="isSubmitting">Guardando...</span>
               <span v-else>+ Registrar Alumno</span>

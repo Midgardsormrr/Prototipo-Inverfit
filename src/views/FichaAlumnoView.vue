@@ -201,7 +201,7 @@ async function handleSendPaymentLink() {
 <template>
   <!-- Loading state -->
   <div v-if="loadingStudent && !student" class="flex flex-col items-center justify-center py-24 text-[#6B6D74] space-y-3">
-    <Loader2 class="w-8 h-8 animate-spin text-[#CEA549]" />
+    <Loader2 class="w-8 h-8 animate-spin text-[#CEA746]" />
     <p class="text-sm font-medium">Cargando ficha del alumno...</p>
   </div>
 
@@ -210,21 +210,21 @@ async function handleSendPaymentLink() {
     <div class="w-14 h-14 mx-auto rounded-full bg-rose-50 border border-rose-200 flex items-center justify-center text-rose-600">
       <AlertCircle class="w-7 h-7" />
     </div>
-    <h2 class="text-xl font-bold text-[#191A1D]">Alumno no encontrado</h2>
+    <h2 class="text-xl font-bold text-[#232321]">Alumno no encontrado</h2>
     <p class="text-sm text-[#6B6D74]">
       {{ loadError || 'No se encontró ningún alumno con el identificador solicitado o fue archivado.' }}
     </p>
     <div class="pt-2 flex items-center justify-center gap-3">
       <button
         @click="fetchStudentData"
-        class="px-4 py-2 bg-white border border-[#DCD8CF] hover:bg-[#FAF9F6] text-[#191A1D] rounded-md text-sm font-semibold transition-colors flex items-center gap-1.5 cursor-pointer shadow-2xs"
+        class="px-4 py-2 bg-white border border-[#DCD8CF] hover:bg-[#FAF9F6] text-[#232321] rounded-md text-sm font-semibold transition-colors flex items-center gap-1.5 cursor-pointer shadow-2xs"
       >
         <RefreshCw class="w-4 h-4 text-[#8C6B1B]" />
         Reintentar
       </button>
       <router-link
         to="/alumnos"
-        class="px-4 py-2 bg-[#CEA549] hover:bg-[#BA923B] text-[#0B0B0D] rounded-md text-sm font-bold transition-all flex items-center gap-1.5 shadow-xs"
+        class="px-4 py-2 bg-[#CEA746] hover:bg-[#BA923B] text-[#0B0B0D] rounded-md text-sm font-bold transition-all flex items-center gap-1.5 shadow-xs"
       >
         <ArrowLeft class="w-4 h-4" />
         Volver a Alumnos
@@ -241,17 +241,17 @@ async function handleSendPaymentLink() {
     <!-- Header matching wireframe 04 -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
       <div>
-        <h1 class="text-[26px] font-bold text-[#191A1D] tracking-tight">Ficha del alumno</h1>
+        <h1 class="text-[26px] font-bold text-[#232321] tracking-tight">Ficha del alumno</h1>
         <div class="flex items-center gap-2 text-[14px] text-[#6B6D74] mt-0.5">
           <router-link to="/alumnos" class="hover:underline text-[#8C6B1B] font-medium">Alumnos</router-link>
           <span>/</span>
-          <span class="text-[#191A1D] font-bold">Perfil</span>
+          <span class="text-[#232321] font-bold">Perfil</span>
         </div>
       </div>
 
       <button
         @click="currentTab = 'datos'; isEditing = !isEditing"
-        class="h-[38px] px-4 bg-white border border-[#DCD8CF] hover:bg-[#FAF9F6] text-[#191A1D] rounded-[6px] text-[13px] font-semibold transition-colors flex items-center justify-center gap-1.5 self-start sm:self-auto cursor-pointer shadow-2xs"
+        class="h-[38px] px-4 bg-white border border-[#DCD8CF] hover:bg-[#FAF9F6] text-[#232321] rounded-[6px] text-[13px] font-semibold transition-colors flex items-center justify-center gap-1.5 self-start sm:self-auto cursor-pointer shadow-2xs"
       >
         <Edit class="w-4 h-4 text-[#8C6B1B]" />
         {{ isEditing ? 'Ver perfil' : 'Editar información' }}
@@ -262,16 +262,16 @@ async function handleSendPaymentLink() {
     <div class="bg-white rounded-[10px] border border-[#E2DFD8] p-6 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-6">
       <div class="flex items-center gap-4">
         <!-- Avatar circle matching wireframe: [x=300, y=214] 'A' with brand styling -->
-        <div class="w-[56px] h-[56px] rounded-full bg-[#191A1D] border border-[#CEA549]/50 flex items-center justify-center text-[22px] font-bold text-[#CEA549] shadow-xs">
+        <div class="w-[56px] h-[56px] rounded-full bg-[#232321] border border-[#CEA746]/50 flex items-center justify-center text-[22px] font-bold text-[#CEA746] shadow-xs">
           {{ student.fullName.charAt(0) }}
         </div>
 
         <div>
-          <h2 class="text-[19px] font-bold text-[#191A1D] leading-tight">
+          <h2 class="text-[19px] font-bold text-[#232321] leading-tight">
             {{ student.fullName }}
           </h2>
           <p class="text-[13px] text-[#6B6D74] mt-1">
-            Membresía: <strong class="text-[#191A1D]">Plan {{ student.frequency }}</strong>
+            Membresía: <strong class="text-[#232321]">Plan {{ student.frequency }}</strong>
           </p>
           <div class="mt-2 flex items-center gap-2">
             <span
@@ -291,7 +291,7 @@ async function handleSendPaymentLink() {
       <div class="flex flex-wrap items-center gap-3">
         <button
           @click="handleSendPaymentLink"
-          class="h-[40px] px-5 bg-[#CEA549] hover:bg-[#BA923B] text-[#0B0B0D] rounded-[6px] text-[14px] font-bold transition-all flex items-center gap-2 cursor-pointer shadow-xs hover:shadow"
+          class="h-[40px] px-5 bg-[#CEA746] hover:bg-[#BA923B] text-[#0B0B0D] rounded-[6px] text-[14px] font-bold transition-all flex items-center gap-2 cursor-pointer shadow-xs hover:shadow"
         >
           <Send class="w-4 h-4" />
           Enviar enlace de pago
@@ -319,7 +319,7 @@ async function handleSendPaymentLink() {
       <button
         @click="currentTab = 'resumen'"
         class="py-3 px-4 text-[13px] font-bold border-b-2 transition-colors cursor-pointer whitespace-nowrap"
-        :class="currentTab === 'resumen' ? 'border-[#CEA549] text-[#191A1D]' : 'border-transparent text-[#6B6D74] hover:text-[#191A1D]'"
+        :class="currentTab === 'resumen' ? 'border-[#CEA746] text-[#232321]' : 'border-transparent text-[#6B6D74] hover:text-[#232321]'"
       >
         Resumen
       </button>
@@ -327,7 +327,7 @@ async function handleSendPaymentLink() {
       <button
         @click="currentTab = 'datos'"
         class="py-3 px-4 text-[13px] font-bold border-b-2 transition-colors cursor-pointer whitespace-nowrap"
-        :class="currentTab === 'datos' ? 'border-[#CEA549] text-[#191A1D]' : 'border-transparent text-[#6B6D74] hover:text-[#191A1D]'"
+        :class="currentTab === 'datos' ? 'border-[#CEA746] text-[#232321]' : 'border-transparent text-[#6B6D74] hover:text-[#232321]'"
       >
         Datos personales
       </button>
@@ -335,10 +335,10 @@ async function handleSendPaymentLink() {
       <button
         @click="currentTab = 'pagos'"
         class="py-3 px-4 text-[13px] font-bold border-b-2 transition-colors cursor-pointer whitespace-nowrap flex items-center gap-1.5"
-        :class="currentTab === 'pagos' ? 'border-[#CEA549] text-[#191A1D]' : 'border-transparent text-[#6B6D74] hover:text-[#191A1D]'"
+        :class="currentTab === 'pagos' ? 'border-[#CEA746] text-[#232321]' : 'border-transparent text-[#6B6D74] hover:text-[#232321]'"
       >
         Pagos
-        <span class="px-1.5 py-0.2 rounded-full bg-[#FAF9F6] border border-[#E2DFD8] text-[#191A1D] text-[10px] font-bold">
+        <span class="px-1.5 py-0.2 rounded-full bg-[#FAF9F6] border border-[#E2DFD8] text-[#232321] text-[10px] font-bold">
           {{ studentPayments.length }}
         </span>
       </button>
@@ -346,20 +346,20 @@ async function handleSendPaymentLink() {
       <button
         @click="openEvaluation('')"
         class="py-3 px-4 text-[13px] font-bold border-b-2 transition-colors cursor-pointer whitespace-nowrap flex items-center gap-1.5"
-        :class="currentTab === 'evaluaciones' ? 'border-[#CEA549] text-[#191A1D]' : 'border-transparent text-[#6B6D74] hover:text-[#191A1D]'"
+        :class="currentTab === 'evaluaciones' ? 'border-[#CEA746] text-[#232321]' : 'border-transparent text-[#6B6D74] hover:text-[#232321]'"
       >
         Evaluaciones
-        <span class="px-1.5 py-0.2 rounded-full bg-[#FAF9F6] border border-[#E2DFD8] text-[#191A1D] text-[10px] font-bold">
+        <span class="px-1.5 py-0.2 rounded-full bg-[#FAF9F6] border border-[#E2DFD8] text-[#232321] text-[10px] font-bold">
           {{ studentEvaluations.length }}
         </span>
       </button>
 
       <button @click="currentTab = 'evolucion'" class="py-3 px-4 text-[13px] font-bold border-b-2 cursor-pointer"
-        :class="currentTab === 'evolucion' ? 'border-[#CEA549]' : 'border-transparent text-[#6B6D74]'">Evolución</button>
+        :class="currentTab === 'evolucion' ? 'border-[#CEA746]' : 'border-transparent text-[#6B6D74]'">Evolución</button>
       <button
         @click="currentTab = 'contrato'"
         class="py-3 px-4 text-[13px] font-bold border-b-2 transition-colors cursor-pointer whitespace-nowrap"
-        :class="currentTab === 'contrato' ? 'border-[#CEA549] text-[#191A1D]' : 'border-transparent text-[#6B6D74] hover:text-[#191A1D]'"
+        :class="currentTab === 'contrato' ? 'border-[#CEA746] text-[#232321]' : 'border-transparent text-[#6B6D74] hover:text-[#232321]'"
       >
         Contrato
       </button>
@@ -369,27 +369,27 @@ async function handleSendPaymentLink() {
     <div v-if="currentTab === 'resumen'" class="grid grid-cols-1 md:grid-cols-2 gap-6">
       <!-- Card 1: Datos y plan -->
       <div class="bg-white rounded-[10px] border border-[#E2DFD8] p-6 shadow-2xs space-y-4">
-        <h3 class="text-[16px] font-bold text-[#191A1D]">Datos y plan</h3>
+        <h3 class="text-[16px] font-bold text-[#232321]">Datos y plan</h3>
 
         <div class="divide-y divide-[#ECE8E1] text-sm">
           <div class="py-2.5 flex items-center justify-between">
             <span class="text-[12px] text-[#6B6D74]">Frecuencia acordada</span>
-            <span class="text-[13px] text-[#191A1D] font-bold">{{ student.frequency }}</span>
+            <span class="text-[13px] text-[#232321] font-bold">{{ student.frequency }}</span>
           </div>
 
           <div class="py-2.5 flex items-center justify-between">
             <span class="text-[12px] text-[#6B6D74]">Horario asignado (Agenda)</span>
-            <span class="text-[13px] text-[#191A1D] font-semibold">{{ studentAssignedSchedule }}</span>
+            <span class="text-[13px] text-[#232321] font-semibold">{{ studentAssignedSchedule }}</span>
           </div>
 
           <div class="py-2.5 flex items-center justify-between">
             <span class="text-[12px] text-[#6B6D74]">Teléfono</span>
-            <span class="text-[13px] text-[#191A1D] font-medium">{{ student.phone || 'No registrado' }}</span>
+            <span class="text-[13px] text-[#232321] font-medium">{{ student.phone || 'No registrado' }}</span>
           </div>
 
           <div class="py-2.5 flex items-center justify-between">
             <span class="text-[12px] text-[#6B6D74]">Correo electrónico</span>
-            <span class="text-[13px] text-[#191A1D] font-medium">{{ student.email || 'No registrado' }}</span>
+            <span class="text-[13px] text-[#232321] font-medium">{{ student.email || 'No registrado' }}</span>
           </div>
         </div>
 
@@ -406,7 +406,7 @@ async function handleSendPaymentLink() {
       <!-- Card 2: Contrato y consentimiento -->
       <div class="bg-white rounded-[10px] border border-[#E2DFD8] p-6 shadow-2xs space-y-4 flex flex-col justify-between">
         <div>
-          <h3 class="text-[16px] font-bold text-[#191A1D]">Contrato y consentimiento</h3>
+          <h3 class="text-[16px] font-bold text-[#232321]">Contrato y consentimiento</h3>
 
           <div class="divide-y divide-[#ECE8E1] text-sm mt-4">
             <div class="py-2.5 flex items-center justify-between">
@@ -421,12 +421,12 @@ async function handleSendPaymentLink() {
 
             <div class="py-2.5 flex items-center justify-between">
               <span class="text-[12px] text-[#6B6D74]">Versión de términos</span>
-              <span class="text-[13px] text-[#191A1D] font-semibold">{{ studentContract?.termsVersion || 'v1.0 (2026)' }}</span>
+              <span class="text-[13px] text-[#232321] font-semibold">{{ studentContract?.termsVersion || 'v1.0 (2026)' }}</span>
             </div>
 
             <div class="py-2.5 flex items-center justify-between">
               <span class="text-[12px] text-[#6B6D74]">Documento firmado</span>
-              <span class="text-[13px] text-[#191A1D] font-semibold">
+              <span class="text-[13px] text-[#232321] font-semibold">
                 {{ studentContract?.status === 'Aceptado' ? 'Firma registrada ✓' : 'Pendiente de firma' }}
               </span>
             </div>
@@ -436,7 +436,7 @@ async function handleSendPaymentLink() {
         <div class="pt-2">
           <button
             @click="currentTab = 'contrato'"
-            class="h-[36px] px-4 bg-white border border-[#DCD8CF] hover:bg-[#FAF9F6] rounded-[6px] text-[13px] font-semibold text-[#191A1D] transition-colors cursor-pointer w-full text-center"
+            class="h-[36px] px-4 bg-white border border-[#DCD8CF] hover:bg-[#FAF9F6] rounded-[6px] text-[13px] font-semibold text-[#232321] transition-colors cursor-pointer w-full text-center"
           >
             Ver / gestionar contrato
           </button>
@@ -446,7 +446,7 @@ async function handleSendPaymentLink() {
       <!-- Card 3: Últimos pagos -->
       <div class="bg-white rounded-[10px] border border-[#E2DFD8] p-6 shadow-2xs space-y-4 flex flex-col justify-between">
         <div>
-          <h3 class="text-[16px] font-bold text-[#191A1D]">Últimos pagos</h3>
+          <h3 class="text-[16px] font-bold text-[#232321]">Últimos pagos</h3>
 
           <div v-if="studentPayments.length === 0" class="py-6 text-[13px] text-[#6B6D74]">
             No hay pagos registrados para este alumno.
@@ -459,7 +459,7 @@ async function handleSendPaymentLink() {
               class="py-2.5 flex items-center justify-between text-xs"
             >
               <div>
-                <p class="font-bold text-[#191A1D]">{{ p.paymentMethod }} · {{ p.dueDate }}</p>
+                <p class="font-bold text-[#232321]">{{ p.paymentMethod }} · {{ p.dueDate }}</p>
                 <p class="text-[#6B6D74] text-[11px]">{{ p.notes || 'Pago de membresía' }}</p>
               </div>
               <span
@@ -475,13 +475,13 @@ async function handleSendPaymentLink() {
         <div class="pt-2 flex items-center gap-3">
           <button
             @click="currentTab = 'pagos'"
-            class="h-[36px] px-4 bg-white border border-[#DCD8CF] hover:bg-[#FAF9F6] rounded-[6px] text-[13px] font-semibold text-[#191A1D] transition-colors cursor-pointer"
+            class="h-[36px] px-4 bg-white border border-[#DCD8CF] hover:bg-[#FAF9F6] rounded-[6px] text-[13px] font-semibold text-[#232321] transition-colors cursor-pointer"
           >
             Ir a pagos
           </button>
           <button
             @click="showPaymentModal = true"
-            class="h-[36px] px-3.5 bg-[#CEA549] text-[#0B0B0D] rounded-[6px] text-[12px] font-bold hover:bg-[#BA923B] transition-colors cursor-pointer shadow-xs"
+            class="h-[36px] px-3.5 bg-[#CEA746] text-[#0B0B0D] rounded-[6px] text-[12px] font-bold hover:bg-[#BA923B] transition-colors cursor-pointer shadow-xs"
           >
             + Registrar pago
           </button>
@@ -491,7 +491,7 @@ async function handleSendPaymentLink() {
       <!-- Card 4: Evaluaciones y resultados -->
       <div class="bg-white rounded-[10px] border border-[#E2DFD8] p-6 shadow-2xs space-y-4 flex flex-col justify-between">
         <div>
-          <h3 class="text-[16px] font-bold text-[#191A1D]">Evaluaciones y resultados</h3>
+          <h3 class="text-[16px] font-bold text-[#232321]">Evaluaciones y resultados</h3>
 
           <div v-if="studentEvaluations.length === 0" class="py-6 text-[13px] text-[#6B6D74]">
             Aún no se ha registrado la evaluación física para este alumno.
@@ -504,10 +504,10 @@ async function handleSendPaymentLink() {
               class="py-2.5 flex items-center justify-between text-xs"
             >
               <div>
-                <p class="font-bold text-[#191A1D]">{{ ev.type }} · {{ ev.date }}</p>
+                <p class="font-bold text-[#232321]">{{ ev.type }} · {{ ev.date }}</p>
                 <p class="text-[#6B6D74] text-[11px] truncate max-w-[200px]">{{ ev.observations || 'Sin observaciones' }}</p>
               </div>
-              <span class="px-2 py-0.5 rounded bg-[#FAF9F6] border border-[#E2DFD8] text-[#191A1D] font-semibold text-[11px]">
+              <span class="px-2 py-0.5 rounded bg-[#FAF9F6] border border-[#E2DFD8] text-[#232321] font-semibold text-[11px]">
                 {{ ev.status }}
               </span>
             </div>
@@ -517,7 +517,7 @@ async function handleSendPaymentLink() {
         <div class="pt-2">
           <button
             @click="openEvaluation('')"
-            class="h-[38px] px-4 bg-[#CEA549] hover:bg-[#BA923B] text-[#0B0B0D] rounded-[6px] text-[13px] font-bold transition-all cursor-pointer shadow-xs flex items-center justify-center gap-2 w-full sm:w-auto"
+            class="h-[38px] px-4 bg-[#CEA746] hover:bg-[#BA923B] text-[#0B0B0D] rounded-[6px] text-[13px] font-bold transition-all cursor-pointer shadow-xs flex items-center justify-center gap-2 w-full sm:w-auto"
           >
             <Activity class="w-4 h-4" />
             <span>Abrir evaluación científica →</span>
@@ -529,8 +529,8 @@ async function handleSendPaymentLink() {
       <div v-if="student.onboarding" class="md:col-span-2 bg-white rounded-[10px] border border-[#E2DFD8] p-6 shadow-2xs space-y-4">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
-            <Activity class="w-5 h-5 text-[#CEA549]" />
-            <h3 class="text-[16px] font-bold text-[#191A1D]">Perfil Deportivo y Metas (Ficha de Ingreso)</h3>
+            <Activity class="w-5 h-5 text-[#CEA746]" />
+            <h3 class="text-[16px] font-bold text-[#232321]">Perfil Deportivo y Metas (Ficha de Ingreso)</h3>
           </div>
           <span
             v-if="student.onboarding?.consentAccepted"
@@ -543,22 +543,22 @@ async function handleSendPaymentLink() {
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
           <div class="p-3 bg-[#FAF9F6] rounded-lg border border-[#ECE8E1]">
             <span class="text-[#6B6D74] uppercase text-[10px] font-bold block mb-1">Objetivo Principal</span>
-            <span class="font-bold text-[#191A1D] text-sm">{{ student.onboarding.primaryGoal || 'Salud y Longevidad' }}</span>
+            <span class="font-bold text-[#232321] text-sm">{{ student.onboarding.primaryGoal || 'Salud y Longevidad' }}</span>
           </div>
 
           <div class="p-3 bg-[#FAF9F6] rounded-lg border border-[#ECE8E1]">
             <span class="text-[#6B6D74] uppercase text-[10px] font-bold block mb-1">Experiencia en Pesas</span>
-            <span class="font-bold text-[#191A1D] text-sm">{{ student.onboarding.trainingExperience || 'Sin especificar' }}</span>
+            <span class="font-bold text-[#232321] text-sm">{{ student.onboarding.trainingExperience || 'Sin especificar' }}</span>
           </div>
 
           <div class="p-3 bg-[#FAF9F6] rounded-lg border border-[#ECE8E1]">
             <span class="text-[#6B6D74] uppercase text-[10px] font-bold block mb-1">Deportes Practicados</span>
-            <span class="font-bold text-[#191A1D] text-sm">{{ student.onboarding.sportsPracticed || 'Ninguno informado' }}</span>
+            <span class="font-bold text-[#232321] text-sm">{{ student.onboarding.sportsPracticed || 'Ninguno informado' }}</span>
           </div>
 
           <div v-if="student.onboarding.goalDetails" class="sm:col-span-3 p-3 bg-[#FAF9F6] rounded-lg border border-[#ECE8E1]">
             <span class="text-[#6B6D74] uppercase text-[10px] font-bold block mb-1">Detalle de Metas Declaradas por el Alumno</span>
-            <p class="text-[#191A1D] text-xs leading-relaxed italic">"{{ student.onboarding.goalDetails }}"</p>
+            <p class="text-[#232321] text-xs leading-relaxed italic">"{{ student.onboarding.goalDetails }}"</p>
           </div>
         </div>
       </div>
@@ -568,13 +568,13 @@ async function handleSendPaymentLink() {
     <div v-else-if="currentTab === 'datos'" class="bg-white rounded-[10px] border border-[#E2DFD8] p-6 shadow-2xs">
       <div class="flex items-center justify-between mb-4 border-b pb-3 border-[#ECE8E1]">
         <div>
-          <h3 class="text-[16px] font-bold text-[#191A1D]">Datos Personales y Membresía</h3>
+          <h3 class="text-[16px] font-bold text-[#232321]">Datos Personales y Membresía</h3>
           <p class="text-xs text-[#6B6D74]">Consulta y modifica los datos de contacto y condiciones del alumno.</p>
         </div>
         <button
           v-if="!isEditing"
           @click="isEditing = true"
-          class="px-3.5 py-1.5 border border-[#DCD8CF] rounded text-xs font-bold text-[#191A1D] hover:bg-[#FAF9F6] cursor-pointer"
+          class="px-3.5 py-1.5 border border-[#DCD8CF] rounded text-xs font-bold text-[#232321] hover:bg-[#FAF9F6] cursor-pointer"
         >
           Editar
         </button>
@@ -588,7 +588,7 @@ async function handleSendPaymentLink() {
               v-model="editForm.fullName"
               type="text"
               :disabled="!isEditing"
-              class="w-full px-3 py-2 border border-[#DCD8CF] rounded-md text-sm text-[#191A1D] focus:outline-none focus:border-[#CEA549] focus:ring-1 focus:ring-[#CEA549]/30 disabled:bg-[#FAF9F6] disabled:border-[#ECE8E1]"
+              class="w-full px-3 py-2 border border-[#DCD8CF] rounded-md text-sm text-[#232321] focus:outline-none focus:border-[#CEA746] focus:ring-1 focus:ring-[#CEA746]/30 disabled:bg-[#FAF9F6] disabled:border-[#ECE8E1]"
             />
           </div>
 
@@ -597,7 +597,7 @@ async function handleSendPaymentLink() {
             <select
               v-model="editForm.frequency"
               :disabled="!isEditing"
-              class="w-full px-3 py-2 border border-[#DCD8CF] rounded-md text-sm text-[#191A1D] bg-white focus:outline-none focus:border-[#CEA549] focus:ring-1 focus:ring-[#CEA549]/30 disabled:bg-[#FAF9F6] disabled:border-[#ECE8E1]"
+              class="w-full px-3 py-2 border border-[#DCD8CF] rounded-md text-sm text-[#232321] bg-white focus:outline-none focus:border-[#CEA746] focus:ring-1 focus:ring-[#CEA746]/30 disabled:bg-[#FAF9F6] disabled:border-[#ECE8E1]"
             >
               <option value="1 vez/sem.">1 vez/sem.</option>
               <option value="2 veces/sem.">2 veces/sem.</option>
@@ -612,7 +612,7 @@ async function handleSendPaymentLink() {
               v-model="editForm.fixedSchedule"
               type="text"
               :disabled="!isEditing"
-              class="w-full px-3 py-2 border border-[#DCD8CF] rounded-md text-sm text-[#191A1D] focus:outline-none focus:border-[#CEA549] focus:ring-1 focus:ring-[#CEA549]/30 disabled:bg-[#FAF9F6] disabled:border-[#ECE8E1]"
+              class="w-full px-3 py-2 border border-[#DCD8CF] rounded-md text-sm text-[#232321] focus:outline-none focus:border-[#CEA746] focus:ring-1 focus:ring-[#CEA746]/30 disabled:bg-[#FAF9F6] disabled:border-[#ECE8E1]"
             />
           </div>
 
@@ -621,7 +621,7 @@ async function handleSendPaymentLink() {
             <select
               v-model="editForm.membershipStatus"
               :disabled="!isEditing"
-              class="w-full px-3 py-2 border border-[#DCD8CF] rounded-md text-sm text-[#191A1D] bg-white focus:outline-none focus:border-[#CEA549] focus:ring-1 focus:ring-[#CEA549]/30 disabled:bg-[#FAF9F6] disabled:border-[#ECE8E1]"
+              class="w-full px-3 py-2 border border-[#DCD8CF] rounded-md text-sm text-[#232321] bg-white focus:outline-none focus:border-[#CEA746] focus:ring-1 focus:ring-[#CEA746]/30 disabled:bg-[#FAF9F6] disabled:border-[#ECE8E1]"
             >
               <option value="Activo">Activo</option>
               <option value="Por revisar">Por revisar</option>
@@ -635,7 +635,7 @@ async function handleSendPaymentLink() {
               v-model="editForm.phone"
               type="text"
               :disabled="!isEditing"
-              class="w-full px-3 py-2 border border-[#DCD8CF] rounded-md text-sm text-[#191A1D] focus:outline-none focus:border-[#CEA549] focus:ring-1 focus:ring-[#CEA549]/30 disabled:bg-[#FAF9F6] disabled:border-[#ECE8E1]"
+              class="w-full px-3 py-2 border border-[#DCD8CF] rounded-md text-sm text-[#232321] focus:outline-none focus:border-[#CEA746] focus:ring-1 focus:ring-[#CEA746]/30 disabled:bg-[#FAF9F6] disabled:border-[#ECE8E1]"
             />
           </div>
 
@@ -645,7 +645,7 @@ async function handleSendPaymentLink() {
               v-model="editForm.email"
               type="email"
               :disabled="!isEditing"
-              class="w-full px-3 py-2 border border-[#DCD8CF] rounded-md text-sm text-[#191A1D] focus:outline-none focus:border-[#CEA549] focus:ring-1 focus:ring-[#CEA549]/30 disabled:bg-[#FAF9F6] disabled:border-[#ECE8E1]"
+              class="w-full px-3 py-2 border border-[#DCD8CF] rounded-md text-sm text-[#232321] focus:outline-none focus:border-[#CEA746] focus:ring-1 focus:ring-[#CEA746]/30 disabled:bg-[#FAF9F6] disabled:border-[#ECE8E1]"
             />
           </div>
         </div>
@@ -656,7 +656,7 @@ async function handleSendPaymentLink() {
             v-model="editForm.emergencyContact"
             type="text"
             :disabled="!isEditing"
-            class="w-full px-3 py-2 border border-[#DCD8CF] rounded-md text-sm text-[#191A1D] focus:outline-none focus:border-[#CEA549] focus:ring-1 focus:ring-[#CEA549]/30 disabled:bg-[#FAF9F6] disabled:border-[#ECE8E1]"
+            class="w-full px-3 py-2 border border-[#DCD8CF] rounded-md text-sm text-[#232321] focus:outline-none focus:border-[#CEA746] focus:ring-1 focus:ring-[#CEA746]/30 disabled:bg-[#FAF9F6] disabled:border-[#ECE8E1]"
           />
         </div>
 
@@ -666,7 +666,7 @@ async function handleSendPaymentLink() {
             v-model="editForm.healthConditions"
             rows="2"
             :disabled="!isEditing"
-            class="w-full px-3 py-2 border border-[#DCD8CF] rounded-md text-sm text-[#191A1D] focus:outline-none focus:border-[#CEA549] focus:ring-1 focus:ring-[#CEA549]/30 disabled:bg-[#FAF9F6] disabled:border-[#ECE8E1]"
+            class="w-full px-3 py-2 border border-[#DCD8CF] rounded-md text-sm text-[#232321] focus:outline-none focus:border-[#CEA746] focus:ring-1 focus:ring-[#CEA746]/30 disabled:bg-[#FAF9F6] disabled:border-[#ECE8E1]"
           ></textarea>
         </div>
 
@@ -676,7 +676,7 @@ async function handleSendPaymentLink() {
             v-model="editForm.notes"
             rows="2"
             :disabled="!isEditing"
-            class="w-full px-3 py-2 border border-[#DCD8CF] rounded-md text-sm text-[#191A1D] focus:outline-none focus:border-[#CEA549] focus:ring-1 focus:ring-[#CEA549]/30 disabled:bg-[#FAF9F6] disabled:border-[#ECE8E1]"
+            class="w-full px-3 py-2 border border-[#DCD8CF] rounded-md text-sm text-[#232321] focus:outline-none focus:border-[#CEA746] focus:ring-1 focus:ring-[#CEA746]/30 disabled:bg-[#FAF9F6] disabled:border-[#ECE8E1]"
           ></textarea>
         </div>
 
@@ -701,7 +701,7 @@ async function handleSendPaymentLink() {
           <button
             type="submit"
             :disabled="isSaving"
-            class="px-5 py-2 bg-[#CEA549] text-[#0B0B0D] rounded-md text-sm font-bold hover:bg-[#BA923B] transition-colors cursor-pointer shadow-xs disabled:opacity-50 flex items-center gap-1.5"
+            class="px-5 py-2 bg-[#CEA746] text-[#0B0B0D] rounded-md text-sm font-bold hover:bg-[#BA923B] transition-colors cursor-pointer shadow-xs disabled:opacity-50 flex items-center gap-1.5"
           >
             <Loader2 v-if="isSaving" class="w-4 h-4 animate-spin" />
             {{ isSaving ? 'Guardando...' : 'Guardar cambios' }}
@@ -714,8 +714,8 @@ async function handleSendPaymentLink() {
       <div v-if="student.onboarding" class="mt-8 pt-6 border-t border-[#ECE8E1] space-y-6">
         <div class="flex items-center justify-between">
           <div>
-            <h4 class="text-[15px] font-bold text-[#191A1D] flex items-center gap-2">
-              <FileCheck2 class="w-4 h-4 text-[#CEA549]" />
+            <h4 class="text-[15px] font-bold text-[#232321] flex items-center gap-2">
+              <FileCheck2 class="w-4 h-4 text-[#CEA746]" />
               Expediente Oficial de Ingreso (20 Preguntas)
             </h4>
             <p class="text-xs text-[#6B6D74] mt-0.5">
@@ -733,27 +733,27 @@ async function handleSendPaymentLink() {
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
             <div class="p-2.5 bg-[#FAF9F6] rounded border border-[#ECE8E1]">
               <span class="text-[#8E9097] text-[10px] uppercase font-bold block">RUT</span>
-              <span class="font-bold text-[#191A1D]">{{ student.onboarding.rut || 'No informado' }}</span>
+              <span class="font-bold text-[#232321]">{{ student.onboarding.rut || 'No informado' }}</span>
             </div>
             <div class="p-2.5 bg-[#FAF9F6] rounded border border-[#ECE8E1]">
               <span class="text-[#8E9097] text-[10px] uppercase font-bold block">Nacimiento / Edad</span>
-              <span class="font-bold text-[#191A1D]">{{ student.onboarding.birthDate || '—' }} ({{ student.onboarding.age || '—' }} años)</span>
+              <span class="font-bold text-[#232321]">{{ student.onboarding.birthDate || '—' }} ({{ student.onboarding.age || '—' }} años)</span>
             </div>
             <div class="p-2.5 bg-[#FAF9F6] rounded border border-[#ECE8E1]">
               <span class="text-[#8E9097] text-[10px] uppercase font-bold block">Género</span>
-              <span class="font-bold text-[#191A1D]">{{ student.onboarding.gender || 'No informado' }}</span>
+              <span class="font-bold text-[#232321]">{{ student.onboarding.gender || 'No informado' }}</span>
             </div>
             <div class="p-2.5 bg-[#FAF9F6] rounded border border-[#ECE8E1]">
               <span class="text-[#8E9097] text-[10px] uppercase font-bold block">Comuna</span>
-              <span class="font-bold text-[#191A1D]">{{ student.onboarding.comuna || 'No informada' }}</span>
+              <span class="font-bold text-[#232321]">{{ student.onboarding.comuna || 'No informada' }}</span>
             </div>
             <div class="p-2.5 bg-[#FAF9F6] rounded border border-[#ECE8E1]">
               <span class="text-[#8E9097] text-[10px] uppercase font-bold block">Ocupación</span>
-              <span class="font-bold text-[#191A1D]">{{ student.onboarding.occupation || 'No informada' }}</span>
+              <span class="font-bold text-[#232321]">{{ student.onboarding.occupation || 'No informada' }}</span>
             </div>
             <div class="p-2.5 bg-[#FAF9F6] rounded border border-[#ECE8E1]">
               <span class="text-[#8E9097] text-[10px] uppercase font-bold block">¿Hijos?</span>
-              <span class="font-bold text-[#191A1D]">{{ student.onboarding.hasChildren === 'Si' ? `Sí (${student.onboarding.childrenCount || 1})` : 'No' }}</span>
+              <span class="font-bold text-[#232321]">{{ student.onboarding.hasChildren === 'Si' ? `Sí (${student.onboarding.childrenCount || 1})` : 'No' }}</span>
             </div>
           </div>
         </div>
@@ -768,34 +768,34 @@ async function handleSendPaymentLink() {
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div class="p-3 bg-[#FAF9F6] rounded border border-[#ECE8E1]">
               <span class="text-[#8E9097] text-[10px] uppercase font-bold block mb-0.5">Enfermedades Crónicas</span>
-              <span class="font-medium text-[#191A1D]">{{ student.onboarding.chronicDiseases || 'Ninguna' }}</span>
+              <span class="font-medium text-[#232321]">{{ student.onboarding.chronicDiseases || 'Ninguna' }}</span>
             </div>
 
             <div class="p-3 bg-[#FAF9F6] rounded border border-[#ECE8E1]">
               <span class="text-[#8E9097] text-[10px] uppercase font-bold block mb-0.5">Operaciones / Lesiones y Fechas</span>
-              <span class="font-medium text-[#191A1D]">{{ student.onboarding.surgeriesInjuries || 'Ninguna' }}</span>
+              <span class="font-medium text-[#232321]">{{ student.onboarding.surgeriesInjuries || 'Ninguna' }}</span>
             </div>
 
             <div class="p-3 bg-[#FAF9F6] rounded border border-[#ECE8E1]">
               <span class="text-[#8E9097] text-[10px] uppercase font-bold block mb-0.5">¿Molestias o dolor actual?</span>
-              <span class="font-medium text-[#191A1D]">{{ student.onboarding.injuriesPreventExercise === 'Si' ? 'Sí, presenta dolor/limitación' : 'No' }}</span>
+              <span class="font-medium text-[#232321]">{{ student.onboarding.injuriesPreventExercise === 'Si' ? 'Sí, presenta dolor/limitación' : 'No' }}</span>
             </div>
 
             <div class="p-3 bg-[#FAF9F6] rounded border border-[#ECE8E1]">
               <span class="text-[#8E9097] text-[10px] uppercase font-bold block mb-0.5">Dificultades para comenzar</span>
-              <span class="font-medium text-[#191A1D]">{{ student.onboarding.currentDifficulties || 'Ninguna' }}</span>
+              <span class="font-medium text-[#232321]">{{ student.onboarding.currentDifficulties || 'Ninguna' }}</span>
             </div>
 
             <div class="p-3 bg-[#FAF9F6] rounded border border-[#ECE8E1]">
               <span class="text-[#8E9097] text-[10px] uppercase font-bold block mb-0.5">Antecedente COVID-19 & Secuelas</span>
-              <span class="font-medium text-[#191A1D]">
+              <span class="font-medium text-[#232321]">
                 {{ student.onboarding.hadCovid === 'Si' ? `Sí (Secuelas: ${student.onboarding.covidSequelae || 'Ninguna'})` : 'No' }}
               </span>
             </div>
 
             <div class="p-3 bg-[#FAF9F6] rounded border border-[#ECE8E1]">
               <span class="text-[#8E9097] text-[10px] uppercase font-bold block mb-0.5">Consumo frecuente / Hábitos</span>
-              <span class="font-medium text-[#191A1D]">{{ student.onboarding.frequentConsumption || 'Ninguno informado' }}</span>
+              <span class="font-medium text-[#232321]">{{ student.onboarding.frequentConsumption || 'Ninguno informado' }}</span>
             </div>
           </div>
         </div>
@@ -807,12 +807,12 @@ async function handleSendPaymentLink() {
       <div class="bg-white rounded-[10px] border border-[#E2DFD8] p-6 shadow-2xs">
         <div class="flex items-center justify-between mb-4">
           <div>
-            <h3 class="text-[16px] font-bold text-[#191A1D]">Historial de Pagos</h3>
+            <h3 class="text-[16px] font-bold text-[#232321]">Historial de Pagos</h3>
             <p class="text-xs text-[#6B6D74]">Control de membresías y emisión simulada de comprobantes.</p>
           </div>
           <button
             @click="showPaymentModal = true"
-            class="px-4 py-2 bg-[#CEA549] text-[#0B0B0D] text-xs font-bold rounded hover:bg-[#BA923B] transition-colors cursor-pointer shadow-xs"
+            class="px-4 py-2 bg-[#CEA746] text-[#0B0B0D] text-xs font-bold rounded hover:bg-[#BA923B] transition-colors cursor-pointer shadow-xs"
           >
             + Registrar pago
           </button>
@@ -830,7 +830,7 @@ async function handleSendPaymentLink() {
           >
             <div>
               <div class="flex items-center gap-2">
-                <span class="font-bold text-sm text-[#191A1D]">{{ p.planName }} ({{ p.frequency }})</span>
+                <span class="font-bold text-sm text-[#232321]">{{ p.planName }} ({{ p.frequency }})</span>
                 <span
                   class="px-2 py-0.5 rounded text-[11px] font-semibold"
                   :class="p.status === 'Pagado' ? 'bg-[#E6F4EA] text-[#137333]' : 'bg-[#FEF7E0] text-[#B06000]'"
@@ -849,7 +849,7 @@ async function handleSendPaymentLink() {
             <div class="flex items-center gap-2">
               <button
                 @click="handleSendPaymentLink"
-                class="px-3 py-1.5 text-xs border border-[#DCD8CF] rounded font-semibold text-[#191A1D] hover:bg-white cursor-pointer"
+                class="px-3 py-1.5 text-xs border border-[#DCD8CF] rounded font-semibold text-[#232321] hover:bg-white cursor-pointer"
               >
                 Enviar enlace
               </button>
@@ -875,7 +875,7 @@ async function handleSendPaymentLink() {
     <div v-else-if="currentTab === 'contrato'" class="bg-white rounded-[10px] border border-[#E2DFD8] p-6 shadow-2xs space-y-4">
       <div class="flex items-center justify-between border-b pb-3 border-[#ECE8E1]">
         <div>
-          <h3 class="text-[16px] font-bold text-[#191A1D]">Contrato y Términos y Condiciones</h3>
+          <h3 class="text-[16px] font-bold text-[#232321]">Contrato y Términos y Condiciones</h3>
           <p class="text-xs text-[#6B6D74]">Estado de consentimiento informado y aceptación de servicios.</p>
         </div>
         <router-link class="text-xs font-bold text-[#805D0E] underline" :to="{path:'/contratos',query:{alumno:student.fullName}}">Consultar documentos y firmas</router-link>
@@ -884,26 +884,26 @@ async function handleSendPaymentLink() {
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 bg-[#FAF9F6] rounded-lg border border-[#E2DFD8] text-xs">
         <div>
           <span class="text-[#6B6D74]">Estado de Aceptación:</span>
-          <p class="font-bold text-[#191A1D] text-sm mt-0.5">{{ studentContract?.status || 'Pendiente' }}</p>
+          <p class="font-bold text-[#232321] text-sm mt-0.5">{{ studentContract?.status || 'Pendiente' }}</p>
         </div>
         <div>
           <span class="text-[#6B6D74]">Versión de Términos:</span>
-          <p class="font-bold text-[#191A1D] text-sm mt-0.5">{{ studentContract?.termsVersion || 'v1.0 (2026)' }}</p>
+          <p class="font-bold text-[#232321] text-sm mt-0.5">{{ studentContract?.termsVersion || 'v1.0 (2026)' }}</p>
         </div>
         <div>
           <span class="text-[#6B6D74]">Copia de Respaldo:</span>
-          <p class="font-bold text-[#191A1D] text-sm mt-0.5">
+          <p class="font-bold text-[#232321] text-sm mt-0.5">
             {{ studentContract?.signedCopyAvailable ? 'Disponible (Digital)' : 'Pendiente' }}
           </p>
         </div>
       </div>
 
       <!-- Digital Signature Box if signed via Public Onboarding -->
-      <div v-if="student.onboarding?.digitalSignature" class="p-5 bg-white rounded-xl border-2 border-[#CEA549]/40 shadow-xs space-y-3">
+      <div v-if="student.onboarding?.digitalSignature" class="p-5 bg-white rounded-xl border-2 border-[#CEA746]/40 shadow-xs space-y-3">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
-            <ShieldCheck class="w-5 h-5 text-[#CEA549]" />
-            <h4 class="text-sm font-bold text-[#191A1D]">Firma original de ingreso</h4>
+            <ShieldCheck class="w-5 h-5 text-[#CEA746]" />
+            <h4 class="text-sm font-bold text-[#232321]">Firma original de ingreso</h4>
           </div>
           <span class="px-2.5 py-0.5 rounded text-[11px] font-bold bg-[#E6F4EA] text-[#137333] border border-[#137333]/20 flex items-center gap-1">
             <Check class="w-3.5 h-3.5" /> Registro de ingreso
@@ -920,11 +920,11 @@ async function handleSendPaymentLink() {
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#6B6D74] pt-1">
           <p>
-            <strong class="text-[#191A1D]">Fecha y hora de firma:</strong>
+            <strong class="text-[#232321]">Fecha y hora de firma:</strong>
             {{ student.onboarding.consentTimestamp }}
           </p>
           <p>
-            <strong class="text-[#191A1D]">Versión de términos:</strong>
+            <strong class="text-[#232321]">Versión de términos:</strong>
             {{ student.onboarding.termsVersion || 'v1.0 (Oficial Pablo)' }}
           </p>
         </div>

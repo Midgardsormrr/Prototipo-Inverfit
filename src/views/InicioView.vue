@@ -345,7 +345,7 @@ async function copyPublicOnboardingLink() {
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
       <div>
         <div class="flex items-center gap-2">
-          <h1 class="text-[28px] font-bold text-[#191A1D] tracking-tight">Panel de Control</h1>
+          <h1 class="text-[28px] font-bold text-[#232321] tracking-tight">Panel de Control</h1>
           <span class="px-2.5 py-0.5 rounded-full bg-[#FAF9F6] border border-[#E2DFD8] text-[11px] font-bold text-[#8C6B1B]">
             Coach Pablo · v1.1
           </span>
@@ -359,7 +359,7 @@ async function copyPublicOnboardingLink() {
       <div class="flex items-center gap-2.5 flex-wrap">
         <button
           @click="copyPublicOnboardingLink"
-          class="h-[40px] px-3.5 bg-white border border-[#DCD8CF] hover:border-[#CEA549] text-[#191A1D] rounded-[6px] text-[13px] font-semibold transition-all flex items-center gap-2 cursor-pointer shadow-2xs hover:bg-[#FAF9F6]"
+          class="h-[40px] px-3.5 bg-white border border-[#DCD8CF] hover:border-[#CEA746] text-[#232321] rounded-[6px] text-[13px] font-semibold transition-all flex items-center gap-2 cursor-pointer shadow-2xs hover:bg-[#FAF9F6]"
           title="Copiar mensaje con link de onboarding y firma digital para WhatsApp"
         >
           <component :is="copiedOnboardingLink ? Check : Share2" class="w-4 h-4" :class="copiedOnboardingLink ? 'text-[#137333]' : 'text-[#8C6B1B]'" />
@@ -368,7 +368,7 @@ async function copyPublicOnboardingLink() {
 
         <button
           @click="showRegisterModal = true"
-          class="h-[40px] px-5 bg-[#CEA549] hover:bg-[#BA923B] text-[#0B0B0D] rounded-[6px] text-[14px] font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-xs hover:shadow"
+          class="h-[40px] px-5 bg-[#CEA746] hover:bg-[#BA923B] text-[#0B0B0D] rounded-[6px] text-[14px] font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-xs hover:shadow"
         >
           <Plus class="w-4 h-4 stroke-[3]" />
           <span>Registrar alumno</span>
@@ -381,17 +381,17 @@ async function copyPublicOnboardingLink() {
       <!-- Card 1: Alumnos Activos -->
       <div
         @click="router.push('/alumnos')"
-        class="relative bg-white rounded-[10px] border border-[#E2DFD8] p-5 flex flex-col justify-between shadow-2xs hover:border-[#CEA549]/60 hover:shadow-sm transition-all group overflow-hidden cursor-pointer"
+        class="relative bg-white rounded-[10px] border border-[#E2DFD8] p-5 flex flex-col justify-between shadow-2xs hover:border-[#CEA746]/60 hover:shadow-sm transition-all group overflow-hidden cursor-pointer"
       >
-        <div class="absolute top-0 left-0 right-0 h-[3px] bg-transparent group-hover:bg-[#CEA549] transition-colors"></div>
+        <div class="absolute top-0 left-0 right-0 h-[3px] bg-transparent group-hover:bg-[#CEA746] transition-colors"></div>
         <div class="flex items-center justify-between">
           <span class="text-[13px] font-semibold text-[#6B6D74]">Alumnos activos</span>
-          <div class="w-8 h-8 rounded-lg bg-[#FAF9F6] border border-[#E2DFD8] flex items-center justify-center text-[#8C6B1B] group-hover:bg-[#CEA549] group-hover:text-black transition-colors">
+          <div class="w-8 h-8 rounded-lg bg-[#FAF9F6] border border-[#E2DFD8] flex items-center justify-center text-[#8C6B1B] group-hover:bg-[#CEA746] group-hover:text-black transition-colors">
             <Users class="w-4 h-4" />
           </div>
         </div>
         <div class="my-2">
-          <span class="text-[32px] font-bold text-[#191A1D] leading-tight">
+          <span class="text-[32px] font-bold text-[#232321] leading-tight">
             {{ gymStore.activeStudentsCount }}
           </span>
           <span class="text-xs text-[#8E9097] ml-2 font-medium">alumnos registrados</span>
@@ -404,9 +404,9 @@ async function copyPublicOnboardingLink() {
       <!-- Card 2: Recaudación Ciclo 1 al 5 -->
       <div
         @click="router.push('/membresias-pagos')"
-        class="relative bg-white rounded-[10px] border border-[#E2DFD8] p-5 flex flex-col justify-between shadow-2xs hover:border-[#CEA549]/60 hover:shadow-sm transition-all group overflow-hidden cursor-pointer"
+        class="relative bg-white rounded-[10px] border border-[#E2DFD8] p-5 flex flex-col justify-between shadow-2xs hover:border-[#CEA746]/60 hover:shadow-sm transition-all group overflow-hidden cursor-pointer"
       >
-        <div class="absolute top-0 left-0 right-0 h-[3px] bg-transparent group-hover:bg-[#CEA549] transition-colors"></div>
+        <div class="absolute top-0 left-0 right-0 h-[3px] bg-transparent group-hover:bg-[#CEA746] transition-colors"></div>
         <div class="flex items-center justify-between">
           <span class="text-[13px] font-semibold text-[#6B6D74]">Recaudado ciclo 1 al 5</span>
           <div class="w-8 h-8 rounded-lg bg-[#FAF9F6] border border-[#E2DFD8] flex items-center justify-center text-[#137333] group-hover:bg-[#137333] group-hover:text-white transition-colors">
@@ -429,17 +429,17 @@ async function copyPublicOnboardingLink() {
       <!-- Card 3: Sesiones y Ocupación Hoy -->
       <div
         @click="router.push('/agenda')"
-        class="relative bg-white rounded-[10px] border border-[#E2DFD8] p-5 flex flex-col justify-between shadow-2xs hover:border-[#CEA549]/60 hover:shadow-sm transition-all group overflow-hidden cursor-pointer"
+        class="relative bg-white rounded-[10px] border border-[#E2DFD8] p-5 flex flex-col justify-between shadow-2xs hover:border-[#CEA746]/60 hover:shadow-sm transition-all group overflow-hidden cursor-pointer"
       >
-        <div class="absolute top-0 left-0 right-0 h-[3px] bg-transparent group-hover:bg-[#CEA549] transition-colors"></div>
+        <div class="absolute top-0 left-0 right-0 h-[3px] bg-transparent group-hover:bg-[#CEA746] transition-colors"></div>
         <div class="flex items-center justify-between">
           <span class="text-[13px] font-semibold text-[#6B6D74]">Ocupación de hoy ({{ todayDayName }})</span>
-          <div class="w-8 h-8 rounded-lg bg-[#FAF9F6] border border-[#E2DFD8] flex items-center justify-center text-[#8C6B1B] group-hover:bg-[#CEA549] group-hover:text-black transition-colors">
+          <div class="w-8 h-8 rounded-lg bg-[#FAF9F6] border border-[#E2DFD8] flex items-center justify-center text-[#8C6B1B] group-hover:bg-[#CEA746] group-hover:text-black transition-colors">
             <Calendar class="w-4 h-4" />
           </div>
         </div>
         <div class="my-2">
-          <span class="text-[32px] font-bold text-[#191A1D] leading-tight">
+          <span class="text-[32px] font-bold text-[#232321] leading-tight">
             {{ todayOccupiedCupos }} / {{ todayTotalCupos }}
           </span>
           <span class="text-xs text-[#8E9097] ml-2 font-medium">cupos ocupados</span>
@@ -455,17 +455,17 @@ async function copyPublicOnboardingLink() {
       <!-- Card 4: Consentimientos & Firmas -->
       <div
         @click="router.push('/contratos')"
-        class="relative bg-white rounded-[10px] border border-[#E2DFD8] p-5 flex flex-col justify-between shadow-2xs hover:border-[#CEA549]/60 hover:shadow-sm transition-all group overflow-hidden cursor-pointer"
+        class="relative bg-white rounded-[10px] border border-[#E2DFD8] p-5 flex flex-col justify-between shadow-2xs hover:border-[#CEA746]/60 hover:shadow-sm transition-all group overflow-hidden cursor-pointer"
       >
-        <div class="absolute top-0 left-0 right-0 h-[3px] bg-transparent group-hover:bg-[#CEA549] transition-colors"></div>
+        <div class="absolute top-0 left-0 right-0 h-[3px] bg-transparent group-hover:bg-[#CEA746] transition-colors"></div>
         <div class="flex items-center justify-between">
           <span class="text-[13px] font-semibold text-[#6B6D74]">Consentimientos legales</span>
-          <div class="w-8 h-8 rounded-lg bg-[#FAF9F6] border border-[#E2DFD8] flex items-center justify-center text-[#8C6B1B] group-hover:bg-[#CEA549] group-hover:text-black transition-colors">
+          <div class="w-8 h-8 rounded-lg bg-[#FAF9F6] border border-[#E2DFD8] flex items-center justify-center text-[#8C6B1B] group-hover:bg-[#CEA746] group-hover:text-black transition-colors">
             <ShieldCheck class="w-4 h-4" />
           </div>
         </div>
         <div class="my-2">
-          <span class="text-[32px] font-bold text-[#191A1D] leading-tight">
+          <span class="text-[32px] font-bold text-[#232321] leading-tight">
             {{ gymStore.acceptedContractsCount }}
           </span>
           <span class="text-xs text-[#137333] font-bold ml-2">vigentes</span>
@@ -487,7 +487,7 @@ async function copyPublicOnboardingLink() {
           <div class="flex items-center justify-between mb-4">
             <div>
               <div class="flex items-center gap-2">
-                <h2 class="text-[18px] font-bold text-[#191A1D]">
+                <h2 class="text-[18px] font-bold text-[#232321]">
                   Agenda de hoy · {{ todayDayName }} {{ todayInfo.dayNumber }} {{ todayInfo.monthLabel }}
                 </h2>
                 <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-[#FAF9F6] border border-[#E2DFD8] text-[#8C6B1B]">
@@ -512,7 +512,7 @@ async function copyPublicOnboardingLink() {
             <div class="w-10 h-10 rounded-full bg-[#E2DFD8]/60 flex items-center justify-center mx-auto mb-2 text-[#6B6D74]">
               <Clock class="w-5 h-5 text-[#8C6B1B]" />
             </div>
-            <h3 class="text-[14px] font-bold text-[#191A1D]">Gimnasio Cerrado (Domingo)</h3>
+            <h3 class="text-[14px] font-bold text-[#232321]">Gimnasio Cerrado (Domingo)</h3>
             <p class="text-[12px] text-[#6B6D74] mt-0.5">Día oficial de descanso semanal del Coach Pablo. Los entrenamientos se reanudan el Lunes a las 06:30 hrs.</p>
           </div>
 
@@ -521,18 +521,18 @@ async function copyPublicOnboardingLink() {
             <div
               v-for="slot in todayOccupiedSlots"
               :key="slot.id"
-              class="p-4 rounded-[8px] border border-[#E2DFD8] hover:border-[#CEA549]/60 hover:bg-[#FAF9F6] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 transition-all group bg-white cursor-pointer"
+              class="p-4 rounded-[8px] border border-[#E2DFD8] hover:border-[#CEA746]/60 hover:bg-[#FAF9F6] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 transition-all group bg-white cursor-pointer"
               @click="openOccupiedSlot(slot)"
             >
               <div class="flex items-center gap-4">
                 <!-- Time Badge -->
-                <div class="w-[72px] text-center py-2 px-1 bg-[#191A1D] rounded-[6px] border border-[#CEA549]/40 text-[12px] font-bold text-[#CEA549] shrink-0">
+                <div class="w-[72px] text-center py-2 px-1 bg-[#232321] rounded-[6px] border border-[#CEA746]/40 text-[12px] font-bold text-[#CEA746] shrink-0">
                   {{ slot.startTime }}
                 </div>
 
                 <div>
                   <div class="flex items-center gap-2 flex-wrap">
-                    <p class="text-[14px] font-bold text-[#191A1D] group-hover:text-black">
+                    <p class="text-[14px] font-bold text-[#232321] group-hover:text-black">
                       {{ slot.isEvaluation ? 'Evaluación física' : 'Bloque de entrenamiento' }}
                     </p>
 
@@ -550,7 +550,7 @@ async function copyPublicOnboardingLink() {
                     <span
                       v-for="name in slot.studentNames"
                       :key="name"
-                      class="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#F5F3EE] border border-[#E2DFD8] text-[#191A1D]"
+                      class="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#F5F3EE] border border-[#E2DFD8] text-[#232321]"
                     >
                       {{ name }}
                     </span>
@@ -565,10 +565,10 @@ async function copyPublicOnboardingLink() {
                     v-for="i in 3"
                     :key="i"
                     class="w-2.5 h-2.5 rounded-full transition-colors"
-                    :class="i <= slot.cuposCount ? 'bg-[#CEA549]' : 'bg-[#E2DFD8]'"
+                    :class="i <= slot.cuposCount ? 'bg-[#CEA746]' : 'bg-[#E2DFD8]'"
                   ></span>
                 </div>
-                <ChevronRight class="w-4 h-4 text-[#8E9097] group-hover:text-[#CEA549] transition-colors" />
+                <ChevronRight class="w-4 h-4 text-[#8E9097] group-hover:text-[#CEA746] transition-colors" />
               </div>
             </div>
 
@@ -593,7 +593,7 @@ async function copyPublicOnboardingLink() {
               <div class="w-10 h-10 rounded-full bg-[#E2DFD8]/50 flex items-center justify-center mx-auto mb-2 text-[#8C6B1B]">
                 <Calendar class="w-5 h-5" />
               </div>
-              <h3 class="text-[15px] font-bold text-[#191A1D]">
+              <h3 class="text-[15px] font-bold text-[#232321]">
                 Sin sesiones agendadas para hoy ({{ todayDayName }} {{ todayInfo.dayNumber }} {{ todayInfo.monthLabel }})
               </h3>
               <p class="text-[12px] text-[#6B6D74] mt-1 max-w-md mx-auto leading-relaxed">
@@ -602,14 +602,14 @@ async function copyPublicOnboardingLink() {
               <div class="mt-3.5 flex items-center justify-center gap-2.5 flex-wrap">
                 <button
                   @click="openAssignForToday"
-                  class="h-[34px] px-3.5 rounded-[6px] bg-[#CEA549] hover:bg-[#BA923B] text-[#0B0B0D] font-bold text-[12px] flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
+                  class="h-[34px] px-3.5 rounded-[6px] bg-[#CEA746] hover:bg-[#BA923B] text-[#0B0B0D] font-bold text-[12px] flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
                 >
                   <Plus class="w-3.5 h-3.5 stroke-[3]" />
                   <span>Asignar alumno a bloque hoy</span>
                 </button>
                 <button
                   @click="router.push('/agenda')"
-                  class="h-[34px] px-3 rounded-[6px] bg-white border border-[#DCD8CF] hover:border-[#CEA549] text-[#191A1D] font-semibold text-[12px] transition-colors cursor-pointer"
+                  class="h-[34px] px-3 rounded-[6px] bg-white border border-[#DCD8CF] hover:border-[#CEA746] text-[#232321] font-semibold text-[12px] transition-colors cursor-pointer"
                 >
                   Ver agenda semanal completa
                 </button>
@@ -632,13 +632,13 @@ async function copyPublicOnboardingLink() {
                   v-for="slot in todaySlots"
                   :key="slot.id"
                   @click="openAssignForSlot(slot)"
-                  class="p-2.5 rounded-[6px] border border-[#E2DFD8] hover:border-[#CEA549] hover:bg-[#FAF9F6] bg-white flex items-center justify-between transition-colors cursor-pointer group"
+                  class="p-2.5 rounded-[6px] border border-[#E2DFD8] hover:border-[#CEA746] hover:bg-[#FAF9F6] bg-white flex items-center justify-between transition-colors cursor-pointer group"
                 >
                   <div class="flex items-center gap-2">
-                    <span class="px-2 py-0.5 rounded bg-[#191A1D] text-[#CEA549] font-mono text-[11px] font-bold">
+                    <span class="px-2 py-0.5 rounded bg-[#232321] text-[#CEA746] font-mono text-[11px] font-bold">
                       {{ slot.startTime }}
                     </span>
-                    <span class="text-[12px] text-[#6B6D74] group-hover:text-[#191A1D] font-medium">
+                    <span class="text-[12px] text-[#6B6D74] group-hover:text-[#232321] font-medium">
                       {{ slot.startTime }} – {{ slot.endTime }}
                     </span>
                   </div>
@@ -667,7 +667,7 @@ async function copyPublicOnboardingLink() {
         <div>
           <div class="flex items-center justify-between mb-4">
             <div>
-              <h2 class="text-[18px] font-bold text-[#191A1D]">Recaudación SumUp</h2>
+              <h2 class="text-[18px] font-bold text-[#232321]">Recaudación SumUp</h2>
               <p class="text-[13px] text-[#6B6D74] mt-0.5">Ciclo oficial del 1 al 5 · $45.000 mensual</p>
             </div>
             <button
@@ -679,11 +679,11 @@ async function copyPublicOnboardingLink() {
           </div>
 
           <!-- Permanent SumUp Link Card -->
-          <div class="p-4 rounded-[8px] bg-[#191A1D] text-white border border-[#CEA549]/40 mb-4 space-y-3 shadow-xs">
+          <div class="p-4 rounded-[8px] bg-[#232321] text-white border border-[#CEA746]/40 mb-4 space-y-3 shadow-xs">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2">
-                <CreditCard class="w-4 h-4 text-[#CEA549]" />
-                <span class="text-xs font-bold uppercase tracking-wider text-[#CEA549]">Link Permanente SumUp</span>
+                <CreditCard class="w-4 h-4 text-[#CEA746]" />
+                <span class="text-xs font-bold uppercase tracking-wider text-[#CEA746]">Link Permanente SumUp</span>
               </div>
               <button
                 @click="showConfigureSumupModal = true"
@@ -699,7 +699,7 @@ async function copyPublicOnboardingLink() {
               </span>
               <button
                 @click="copyPermanentSumupLink"
-                class="px-2.5 py-1 rounded bg-[#CEA549] hover:bg-[#BA923B] text-black font-bold text-[11px] transition-colors shrink-0 flex items-center gap-1 cursor-pointer"
+                class="px-2.5 py-1 rounded bg-[#CEA746] hover:bg-[#BA923B] text-black font-bold text-[11px] transition-colors shrink-0 flex items-center gap-1 cursor-pointer"
               >
                 <component :is="copiedSumupLink ? Check : Copy" class="w-3.5 h-3.5" />
                 <span>{{ copiedSumupLink ? '¡Listo!' : 'Copiar' }}</span>
@@ -754,7 +754,7 @@ async function copyPublicOnboardingLink() {
             <div class="flex items-center gap-2">
               <ClipboardCheck class="w-5 h-5 text-[#8C6B1B]" />
               <div>
-                <h2 class="text-[17px] font-bold text-[#191A1D]">Evaluaciones & Baremos M-F</h2>
+                <h2 class="text-[17px] font-bold text-[#232321]">Evaluaciones & Baremos M-F</h2>
                 <p class="text-[12px] text-[#6B6D74]">Últimos registros de dinamometría y signos vitales</p>
               </div>
             </div>
@@ -771,15 +771,15 @@ async function copyPublicOnboardingLink() {
             <div
               v-for="ev in latestEvaluations"
               :key="ev.id"
-              class="p-3.5 rounded-[8px] border border-[#E2DFD8] hover:border-[#CEA549]/60 hover:bg-[#FAF9F6] transition-all flex items-center justify-between cursor-pointer group"
+              class="p-3.5 rounded-[8px] border border-[#E2DFD8] hover:border-[#CEA746]/60 hover:bg-[#FAF9F6] transition-all flex items-center justify-between cursor-pointer group"
               @click="router.push('/evaluaciones')"
             >
               <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-full bg-[#191A1D] text-[#CEA549] border border-[#CEA549]/40 flex items-center justify-center text-xs font-bold shrink-0">
+                <div class="w-9 h-9 rounded-full bg-[#232321] text-[#CEA746] border border-[#CEA746]/40 flex items-center justify-center text-xs font-bold shrink-0">
                   {{ ev.studentName.charAt(0) }}
                 </div>
                 <div>
-                  <p class="text-[13px] font-bold text-[#191A1D] group-hover:text-black">{{ ev.studentName }}</p>
+                  <p class="text-[13px] font-bold text-[#232321] group-hover:text-black">{{ ev.studentName }}</p>
                   <p class="text-[11px] text-[#8E9097]">
                     Fecha: {{ ev.date }} · {{ ev.type }}
                   </p>
@@ -817,7 +817,7 @@ async function copyPublicOnboardingLink() {
             <div class="flex items-center gap-2">
               <ShieldCheck class="w-5 h-5 text-[#8C6B1B]" />
               <div>
-                <h2 class="text-[17px] font-bold text-[#191A1D]">Consentimientos & Firmas</h2>
+                <h2 class="text-[17px] font-bold text-[#232321]">Consentimientos & Firmas</h2>
                 <p class="text-[12px] text-[#6B6D74]">Respaldo legal y reglamento interno v1.0</p>
               </div>
             </div>
@@ -834,16 +834,16 @@ async function copyPublicOnboardingLink() {
             <div
               v-for="contract in latestContracts"
               :key="contract.id"
-              class="p-3.5 rounded-[8px] border border-[#E2DFD8] hover:border-[#CEA549]/60 hover:bg-[#FAF9F6] transition-all flex items-center justify-between cursor-pointer group"
+              class="p-3.5 rounded-[8px] border border-[#E2DFD8] hover:border-[#CEA746]/60 hover:bg-[#FAF9F6] transition-all flex items-center justify-between cursor-pointer group"
               @click="router.push('/contratos')"
             >
               <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-full bg-[#191A1D] text-[#CEA549] border border-[#CEA549]/40 flex items-center justify-center text-xs font-bold shrink-0">
+                <div class="w-9 h-9 rounded-full bg-[#232321] text-[#CEA746] border border-[#CEA746]/40 flex items-center justify-center text-xs font-bold shrink-0">
                   {{ contract.studentName.charAt(0) }}
                 </div>
                 <div>
                   <div class="flex items-center gap-1.5">
-                    <p class="text-[13px] font-bold text-[#191A1D] group-hover:text-black">{{ contract.studentName }}</p>
+                    <p class="text-[13px] font-bold text-[#232321] group-hover:text-black">{{ contract.studentName }}</p>
                     <span
                       v-if="getStudent(contract.studentId)?.onboarding?.digitalSignature"
                       class="px-1.5 py-0.2 rounded text-[10px] font-bold bg-[#E6F4EA] text-[#137333]"
@@ -889,14 +889,14 @@ async function copyPublicOnboardingLink() {
     <div class="bg-white rounded-[10px] border border-[#E2DFD8] p-5 shadow-2xs">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h3 class="text-[14px] font-bold text-[#191A1D]">Accesos directos del sistema</h3>
+          <h3 class="text-[14px] font-bold text-[#232321]">Accesos directos del sistema</h3>
           <p class="text-[12px] text-[#6B6D74]">Navegación rápida a los módulos de Coach Pablo</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5">
           <button
             @click="router.push('/agenda')"
-            class="h-[38px] px-3.5 bg-white border border-[#DCD8CF] rounded-[6px] text-[13px] font-semibold text-[#191A1D] hover:bg-[#FAF9F6] hover:border-[#CEA549] transition-all flex items-center gap-2 cursor-pointer shadow-2xs"
+            class="h-[38px] px-3.5 bg-white border border-[#DCD8CF] rounded-[6px] text-[13px] font-semibold text-[#232321] hover:bg-[#FAF9F6] hover:border-[#CEA746] transition-all flex items-center gap-2 cursor-pointer shadow-2xs"
           >
             <Calendar class="w-4 h-4 text-[#8C6B1B]" />
             <span>Agenda 75 min</span>
@@ -904,7 +904,7 @@ async function copyPublicOnboardingLink() {
 
           <button
             @click="router.push('/alumnos')"
-            class="h-[38px] px-3.5 bg-white border border-[#DCD8CF] rounded-[6px] text-[13px] font-semibold text-[#191A1D] hover:bg-[#FAF9F6] hover:border-[#CEA549] transition-all flex items-center gap-2 cursor-pointer shadow-2xs"
+            class="h-[38px] px-3.5 bg-white border border-[#DCD8CF] rounded-[6px] text-[13px] font-semibold text-[#232321] hover:bg-[#FAF9F6] hover:border-[#CEA746] transition-all flex items-center gap-2 cursor-pointer shadow-2xs"
           >
             <Users class="w-4 h-4 text-[#8C6B1B]" />
             <span>Alumnos</span>
@@ -912,7 +912,7 @@ async function copyPublicOnboardingLink() {
 
           <button
             @click="router.push('/membresias-pagos')"
-            class="h-[38px] px-3.5 bg-white border border-[#DCD8CF] rounded-[6px] text-[13px] font-semibold text-[#191A1D] hover:bg-[#FAF9F6] hover:border-[#CEA549] transition-all flex items-center gap-2 cursor-pointer shadow-2xs"
+            class="h-[38px] px-3.5 bg-white border border-[#DCD8CF] rounded-[6px] text-[13px] font-semibold text-[#232321] hover:bg-[#FAF9F6] hover:border-[#CEA746] transition-all flex items-center gap-2 cursor-pointer shadow-2xs"
           >
             <CreditCard class="w-4 h-4 text-[#8C6B1B]" />
             <span>Cobranza SumUp</span>
@@ -920,7 +920,7 @@ async function copyPublicOnboardingLink() {
 
           <button
             @click="router.push('/evaluaciones')"
-            class="h-[38px] px-3.5 bg-white border border-[#DCD8CF] rounded-[6px] text-[13px] font-semibold text-[#191A1D] hover:bg-[#FAF9F6] hover:border-[#CEA549] transition-all flex items-center gap-2 cursor-pointer shadow-2xs"
+            class="h-[38px] px-3.5 bg-white border border-[#DCD8CF] rounded-[6px] text-[13px] font-semibold text-[#232321] hover:bg-[#FAF9F6] hover:border-[#CEA746] transition-all flex items-center gap-2 cursor-pointer shadow-2xs"
           >
             <ClipboardCheck class="w-4 h-4 text-[#8C6B1B]" />
             <span>Evaluaciones</span>
@@ -928,7 +928,7 @@ async function copyPublicOnboardingLink() {
 
           <button
             @click="router.push('/contratos')"
-            class="h-[38px] px-3.5 bg-white border border-[#DCD8CF] rounded-[6px] text-[13px] font-semibold text-[#191A1D] hover:bg-[#FAF9F6] hover:border-[#CEA549] transition-all flex items-center gap-2 cursor-pointer shadow-2xs"
+            class="h-[38px] px-3.5 bg-white border border-[#DCD8CF] rounded-[6px] text-[13px] font-semibold text-[#232321] hover:bg-[#FAF9F6] hover:border-[#CEA746] transition-all flex items-center gap-2 cursor-pointer shadow-2xs"
           >
             <FileText class="w-4 h-4 text-[#8C6B1B]" />
             <span>Contratos</span>

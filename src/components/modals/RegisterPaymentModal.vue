@@ -130,15 +130,15 @@ async function handleSubmit() {
       <!-- Header -->
       <div class="px-6 py-4 border-b border-[#E2DFD8] flex items-center justify-between bg-[#FAF9F6]">
         <div>
-          <span class="text-[10px] font-bold uppercase tracking-wider text-[#CEA549] bg-[#191A1D] px-2 py-0.5 rounded">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-[#CEA746] bg-[#232321] px-2 py-0.5 rounded">
             Recaudación INVERFIT
           </span>
-          <h2 class="text-lg font-bold text-[#191A1D] mt-1">Registrar Pago & Comprobante</h2>
+          <h2 class="text-lg font-bold text-[#232321] mt-1">Registrar Pago & Comprobante</h2>
           <p class="text-xs text-[#6B6D74] mt-0.5">Control de ingresos, adjunto de voucher SumUp y activación de membresía.</p>
         </div>
         <button
           @click="emit('close')"
-          class="text-[#8E9097] hover:text-[#191A1D] text-xl font-light w-8 h-8 rounded-full flex items-center justify-center hover:bg-[#F5F3EE] transition-colors cursor-pointer"
+          class="text-[#8E9097] hover:text-[#232321] text-xl font-light w-8 h-8 rounded-full flex items-center justify-center hover:bg-[#F5F3EE] transition-colors cursor-pointer"
         >
           ✕
         </button>
@@ -157,7 +157,7 @@ async function handleSubmit() {
           </label>
           <select
             v-model="selectedStudentId"
-            class="w-full px-3 py-2 border border-[#DCD8CF] rounded-md text-sm text-[#191A1D] bg-white focus:outline-none focus:border-[#CEA549] focus:ring-1 focus:ring-[#CEA549]/30 transition-all"
+            class="w-full px-3 py-2 border border-[#DCD8CF] rounded-md text-sm text-[#232321] bg-white focus:outline-none focus:border-[#CEA746] focus:ring-1 focus:ring-[#CEA746]/30 transition-all"
             required
           >
             <option value="" disabled>Selecciona un alumno...</option>
@@ -175,11 +175,11 @@ async function handleSubmit() {
         <div v-if="selectedStudent" class="p-3 bg-[#FAF9F6] border border-[#E2DFD8] rounded-md text-xs space-y-1">
           <div class="flex justify-between">
             <span class="text-[#6B6D74]">Membresía Única:</span>
-            <span class="font-bold text-[#191A1D]">Membresía Mensual</span>
+            <span class="font-bold text-[#232321]">Membresía Mensual</span>
           </div>
           <div class="flex justify-between">
             <span class="text-[#6B6D74]">Modalidad de Cobro:</span>
-            <span class="font-semibold text-[#191A1D]">Pago Mensual (del 1 al 5)</span>
+            <span class="font-semibold text-[#232321]">Pago Mensual (del 1 al 5)</span>
           </div>
           <div class="flex justify-between">
             <span class="text-[#6B6D74]">Estado actual:</span>
@@ -200,7 +200,7 @@ async function handleSubmit() {
             </label>
             <select
               v-model="paymentMethod"
-              class="w-full px-3 py-2 border border-[#DCD8CF] rounded-md text-sm text-[#191A1D] bg-white focus:outline-none focus:border-[#CEA549] focus:ring-1 focus:ring-[#CEA549]/30 transition-all"
+              class="w-full px-3 py-2 border border-[#DCD8CF] rounded-md text-sm text-[#232321] bg-white focus:outline-none focus:border-[#CEA746] focus:ring-1 focus:ring-[#CEA746]/30 transition-all"
             >
               <option v-for="m in paymentMethods" :key="m" :value="m">{{ m }}</option>
             </select>
@@ -213,7 +213,7 @@ async function handleSubmit() {
             <input
               v-model="paymentDate"
               type="date"
-              class="w-full px-3 py-2 border border-[#DCD8CF] rounded-md text-sm text-[#191A1D] bg-white focus:outline-none focus:border-[#CEA549] focus:ring-1 focus:ring-[#CEA549]/30 transition-all"
+              class="w-full px-3 py-2 border border-[#DCD8CF] rounded-md text-sm text-[#232321] bg-white focus:outline-none focus:border-[#CEA746] focus:ring-1 focus:ring-[#CEA746]/30 transition-all"
               required
             />
           </div>
@@ -233,7 +233,7 @@ async function handleSubmit() {
             v-model.number="amount"
             type="number"
             placeholder="45000"
-            class="w-full px-3 py-2 border border-[#DCD8CF] rounded-md text-sm text-[#191A1D] font-bold focus:outline-none focus:border-[#CEA549] focus:ring-1 focus:ring-[#CEA549]/30 transition-all"
+            class="w-full px-3 py-2 border border-[#DCD8CF] rounded-md text-sm text-[#232321] font-bold focus:outline-none focus:border-[#CEA746] focus:ring-1 focus:ring-[#CEA746]/30 transition-all"
           />
         </div>
 
@@ -247,7 +247,7 @@ async function handleSubmit() {
               v-model="transactionReference"
               type="text"
               placeholder="Ej. SUM-849102 o TRF-8829"
-              class="w-full px-3 py-2 border border-[#DCD8CF] rounded-md text-xs text-[#191A1D] font-mono focus:outline-none focus:border-[#CEA549]"
+              class="w-full px-3 py-2 border border-[#DCD8CF] rounded-md text-xs text-[#232321] font-mono focus:outline-none focus:border-[#CEA746]"
             />
           </div>
 
@@ -259,7 +259,7 @@ async function handleSubmit() {
               v-model="notes"
               type="text"
               placeholder="Ej. Comprobante recibido por WhatsApp..."
-              class="w-full px-3 py-2 border border-[#DCD8CF] rounded-md text-xs text-[#191A1D] focus:outline-none focus:border-[#CEA549]"
+              class="w-full px-3 py-2 border border-[#DCD8CF] rounded-md text-xs text-[#232321] focus:outline-none focus:border-[#CEA746]"
             />
           </div>
         </div>
@@ -273,11 +273,11 @@ async function handleSubmit() {
           <!-- Dropzone para adjuntar archivo -->
           <div
             v-if="!voucherUrl"
-            class="border-2 border-dashed border-[#DCD8CF] hover:border-[#CEA549] rounded-lg p-4 text-center bg-[#FAF9F6] transition-colors cursor-pointer"
+            class="border-2 border-dashed border-[#DCD8CF] hover:border-[#CEA746] rounded-lg p-4 text-center bg-[#FAF9F6] transition-colors cursor-pointer"
             @click="fileInputRef?.click()"
           >
             <Upload class="w-5 h-5 mx-auto text-[#8C6B1B] mb-1" />
-            <p class="text-xs font-bold text-[#191A1D]">Subir captura o foto del voucher de SumUp</p>
+            <p class="text-xs font-bold text-[#232321]">Subir captura o foto del voucher de SumUp</p>
             <p class="text-[11px] text-[#8E9097] mt-0.5">Formatos: PNG, JPG o PDF de SumUp o transferencia</p>
             <input
               ref="fileInputRef"
@@ -297,9 +297,9 @@ async function handleSubmit() {
                 class="w-12 h-12 object-cover rounded border border-[#DCD8CF] shrink-0"
                 alt="Vista previa voucher"
               />
-              <FileText v-else class="w-8 h-8 text-[#CEA549] shrink-0" />
+              <FileText v-else class="w-8 h-8 text-[#CEA746] shrink-0" />
               <div class="truncate">
-                <span class="text-xs font-bold text-[#191A1D] block truncate">{{ voucherFileName }}</span>
+                <span class="text-xs font-bold text-[#232321] block truncate">{{ voucherFileName }}</span>
                 <span class="text-[11px] text-emerald-700 font-semibold flex items-center gap-1">
                   <Check class="w-3 h-3" /> Voucher adjuntado con éxito
                 </span>
@@ -316,7 +316,7 @@ async function handleSubmit() {
         </div>
 
         <div class="p-3 bg-[#FAF9F6] rounded-md text-xs text-[#6B6D74] border border-[#E2DFD8]">
-          <strong class="text-[#191A1D]">Registro Contable:</strong> Al guardar el pago, se confirma la membresía del alumno para el ciclo activo, se guarda el voucher de SumUp y queda disponible el comprobante oficial.
+          <strong class="text-[#232321]">Registro Contable:</strong> Al guardar el pago, se confirma la membresía del alumno para el ciclo activo, se guarda el voucher de SumUp y queda disponible el comprobante oficial.
         </div>
 
         <!-- Footer -->
@@ -324,14 +324,14 @@ async function handleSubmit() {
           <button
             type="button"
             @click="emit('close')"
-            class="px-4 py-2 border border-[#DCD8CF] rounded-md text-xs text-[#6B6D74] hover:bg-[#F5F3EE] hover:text-[#191A1D] font-medium transition-colors cursor-pointer"
+            class="px-4 py-2 border border-[#DCD8CF] rounded-md text-xs text-[#6B6D74] hover:bg-[#F5F3EE] hover:text-[#232321] font-medium transition-colors cursor-pointer"
           >
             Cancelar
           </button>
           <button
             type="submit"
             :disabled="isSubmitting"
-            class="px-5 py-2 bg-[#CEA549] hover:bg-[#BA923B] text-[#0B0B0D] rounded-md text-xs font-bold transition-colors shadow-xs cursor-pointer disabled:opacity-50 flex items-center gap-1.5"
+            class="px-5 py-2 bg-[#CEA746] hover:bg-[#BA923B] text-[#0B0B0D] rounded-md text-xs font-bold transition-colors shadow-xs cursor-pointer disabled:opacity-50 flex items-center gap-1.5"
           >
             <Check class="w-4 h-4" />
             {{ isSubmitting ? 'Guardando...' : 'Registrar Pago & Voucher' }}

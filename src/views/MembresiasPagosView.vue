@@ -110,7 +110,7 @@ function goToStudent(studentId: string) {
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
       <div>
         <div class="flex items-center gap-3">
-          <h1 class="text-[26px] font-bold text-[#191A1D] tracking-tight">Membresías y Pagos</h1>
+          <h1 class="text-[26px] font-bold text-[#232321] tracking-tight">Membresías y Pagos</h1>
           <span
             class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border tracking-wide"
             :class="gymStore.paymentsDataSource === 'api' ? 'bg-[#E6F4EA] text-[#137333] border-[#137333]/30' : 'bg-[#F1EFEA] text-[#6B6D74] border-[#DCD8CF]'"
@@ -126,7 +126,7 @@ function goToStudent(studentId: string) {
       <div class="flex items-center gap-2.5 self-start sm:self-auto flex-wrap">
         <button
           @click="showSumupConfigModal = true"
-          class="h-[40px] px-3.5 bg-white border border-[#DCD8CF] hover:border-[#CEA549] rounded-[6px] text-[13px] font-bold text-[#191A1D] flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs"
+          class="h-[40px] px-3.5 bg-white border border-[#DCD8CF] hover:border-[#CEA746] rounded-[6px] text-[13px] font-bold text-[#232321] flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs"
           title="Configurar Link Permanente SumUp"
         >
           <CreditCard class="w-3.5 h-3.5 text-[#8C6B1B]" />
@@ -135,7 +135,7 @@ function goToStudent(studentId: string) {
 
         <button
           @click="gymStore.loadPayments()"
-          class="h-[40px] px-3.5 bg-white border border-[#DCD8CF] hover:border-[#CEA549] rounded-[6px] text-[13px] font-bold text-[#191A1D] flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs"
+          class="h-[40px] px-3.5 bg-white border border-[#DCD8CF] hover:border-[#CEA746] rounded-[6px] text-[13px] font-bold text-[#232321] flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs"
           title="Recargar pagos"
         >
           <RefreshCw class="w-3.5 h-3.5" :class="{ 'animate-spin': gymStore.loadingPayments }" />
@@ -144,7 +144,7 @@ function goToStudent(studentId: string) {
 
         <button
           @click="showRegisterModal = true"
-          class="h-[40px] px-5 bg-[#CEA549] hover:bg-[#BA923B] text-[#0B0B0D] rounded-[6px] text-[14px] font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-xs hover:shadow"
+          class="h-[40px] px-5 bg-[#CEA746] hover:bg-[#BA923B] text-[#0B0B0D] rounded-[6px] text-[14px] font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-xs hover:shadow"
         >
           + Registrar pago
         </button>
@@ -171,30 +171,30 @@ function goToStudent(studentId: string) {
     <!-- 4 KPI Summary Cards -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       <!-- Card 1 -->
-      <div class="relative bg-white rounded-[10px] border border-[#E2DFD8] p-4 flex flex-col justify-between shadow-2xs hover:border-[#CEA549]/60 transition-all group overflow-hidden">
-        <div class="absolute top-0 left-0 right-0 h-[3px] bg-transparent group-hover:bg-[#CEA549] transition-colors"></div>
+      <div class="relative bg-white rounded-[10px] border border-[#E2DFD8] p-4 flex flex-col justify-between shadow-2xs hover:border-[#CEA746]/60 transition-all group overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-[3px] bg-transparent group-hover:bg-[#CEA746] transition-colors"></div>
         <span class="text-[13px] font-semibold text-[#6B6D74]">Período 1 al 5</span>
-        <span class="text-[30px] font-bold text-[#191A1D] leading-tight my-1">
+        <span class="text-[30px] font-bold text-[#232321] leading-tight my-1">
           {{ pendingPaymentsList.length }}
         </span>
         <span class="text-[12px] text-[#8E9097]">Ventana oficial de cobro</span>
       </div>
 
       <!-- Card 2 -->
-      <div class="relative bg-white rounded-[10px] border border-[#E2DFD8] p-4 flex flex-col justify-between shadow-2xs hover:border-[#CEA549]/60 transition-all group overflow-hidden">
-        <div class="absolute top-0 left-0 right-0 h-[3px] bg-transparent group-hover:bg-[#CEA549] transition-colors"></div>
+      <div class="relative bg-white rounded-[10px] border border-[#E2DFD8] p-4 flex flex-col justify-between shadow-2xs hover:border-[#CEA746]/60 transition-all group overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-[3px] bg-transparent group-hover:bg-[#CEA746] transition-colors"></div>
         <span class="text-[13px] font-semibold text-[#6B6D74]">Pagos pendientes</span>
-        <span class="text-[30px] font-bold text-[#191A1D] leading-tight my-1">
+        <span class="text-[30px] font-bold text-[#232321] leading-tight my-1">
           {{ gymStore.pendingPaymentsCount }}
         </span>
         <span class="text-[12px] text-[#8E9097]">Sin registrar este ciclo</span>
       </div>
 
       <!-- Card 3 -->
-      <div class="relative bg-white rounded-[10px] border border-[#E2DFD8] p-4 flex flex-col justify-between shadow-2xs hover:border-[#CEA549]/60 transition-all group overflow-hidden">
-        <div class="absolute top-0 left-0 right-0 h-[3px] bg-transparent group-hover:bg-[#CEA549] transition-colors"></div>
+      <div class="relative bg-white rounded-[10px] border border-[#E2DFD8] p-4 flex flex-col justify-between shadow-2xs hover:border-[#CEA746]/60 transition-all group overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-[3px] bg-transparent group-hover:bg-[#CEA746] transition-colors"></div>
         <span class="text-[13px] font-semibold text-[#6B6D74]">Pagos al día</span>
-        <span class="text-[30px] font-bold text-[#191A1D] leading-tight my-1">
+        <span class="text-[30px] font-bold text-[#232321] leading-tight my-1">
           {{ gymStore.paidPaymentsCount }}
         </span>
         <span class="text-[12px] text-[#8E9097]">Membresías activas</span>
@@ -205,7 +205,7 @@ function goToStudent(studentId: string) {
         <span class="text-[13px] font-semibold text-[#6B6D74]">Avisos Masivos</span>
         <button
           @click="handleSendRemindersBatch"
-          class="h-[36px] w-full px-3 bg-[#FAF9F6] border border-[#DCD8CF] hover:bg-[#F5F3EE] hover:border-[#CEA549]/60 rounded-[6px] text-[13px] font-bold text-[#191A1D] transition-colors flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
+          class="h-[36px] w-full px-3 bg-[#FAF9F6] border border-[#DCD8CF] hover:bg-[#F5F3EE] hover:border-[#CEA746]/60 rounded-[6px] text-[13px] font-bold text-[#232321] transition-colors flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
         >
           <Mail class="w-3.5 h-3.5 text-[#8C6B1B]" />
           Avisos del 1 al 5
@@ -221,12 +221,12 @@ function goToStudent(studentId: string) {
           v-model="searchName"
           type="text"
           placeholder="⌕  Buscar alumno..."
-          class="w-full h-[40px] px-3.5 bg-[#FAF9F6] border border-[#DCD8CF] rounded-[6px] text-[13px] text-[#191A1D] placeholder-[#8E9097] focus:outline-none focus:border-[#CEA549] focus:bg-white focus:ring-1 focus:ring-[#CEA549]/30 transition-all"
+          class="w-full h-[40px] px-3.5 bg-[#FAF9F6] border border-[#DCD8CF] rounded-[6px] text-[13px] text-[#232321] placeholder-[#8E9097] focus:outline-none focus:border-[#CEA746] focus:bg-white focus:ring-1 focus:ring-[#CEA746]/30 transition-all"
         />
         <button
           v-if="searchName"
           @click="searchName = ''"
-          class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-[#8E9097] hover:text-[#191A1D]"
+          class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-[#8E9097] hover:text-[#232321]"
         >
           ✕
         </button>
@@ -236,7 +236,7 @@ function goToStudent(studentId: string) {
         <!-- Filtrar dropdown -->
         <select
           v-model="filterStatus"
-          class="h-[40px] px-3 bg-[#FAF9F6] border border-[#DCD8CF] rounded-[6px] text-[13px] font-semibold text-[#191A1D] hover:bg-white focus:outline-none focus:border-[#CEA549] focus:ring-1 focus:ring-[#CEA549]/30 transition-all cursor-pointer"
+          class="h-[40px] px-3 bg-[#FAF9F6] border border-[#DCD8CF] rounded-[6px] text-[13px] font-semibold text-[#232321] hover:bg-white focus:outline-none focus:border-[#CEA746] focus:ring-1 focus:ring-[#CEA746]/30 transition-all cursor-pointer"
         >
           <option value="">Filtrar: Todos los estados</option>
           <option value="Pagado">Pagado</option>
@@ -246,7 +246,7 @@ function goToStudent(studentId: string) {
         <!-- Exportar button -->
         <button
           @click="exportCSV"
-          class="h-[40px] px-4 bg-white border border-[#DCD8CF] rounded-[6px] text-[13px] font-bold text-[#191A1D] hover:bg-[#FAF9F6] hover:border-[#CEA549]/60 transition-colors flex items-center gap-1.5 cursor-pointer shadow-2xs"
+          class="h-[40px] px-4 bg-white border border-[#DCD8CF] rounded-[6px] text-[13px] font-bold text-[#232321] hover:bg-[#FAF9F6] hover:border-[#CEA746]/60 transition-colors flex items-center gap-1.5 cursor-pointer shadow-2xs"
         >
           <Download class="w-4 h-4 text-[#8C6B1B]" />
           Exportar
@@ -285,7 +285,7 @@ function goToStudent(studentId: string) {
             <tr v-if="gymStore.loadingPayments">
               <td colspan="6" class="py-12 text-center text-sm text-[#8E9097]">
                 <div class="flex items-center justify-center gap-2">
-                  <RefreshCw class="w-4 h-4 animate-spin text-[#CEA549]" />
+                  <RefreshCw class="w-4 h-4 animate-spin text-[#CEA746]" />
                   <span>Cargando registros de pagos...</span>
                 </div>
               </td>
@@ -305,13 +305,13 @@ function goToStudent(studentId: string) {
               @click="goToStudent(payment.studentId)"
             >
               <!-- Alumno -->
-              <td class="py-4 px-6 text-[13px] font-medium text-[#191A1D]">
+              <td class="py-4 px-6 text-[13px] font-medium text-[#232321]">
                 <div class="flex items-center gap-3">
-                  <div class="w-8 h-8 rounded-full bg-[#191A1D] text-[#CEA549] border border-[#CEA549]/40 flex items-center justify-center text-[12px] font-bold">
+                  <div class="w-8 h-8 rounded-full bg-[#232321] text-[#CEA746] border border-[#CEA746]/40 flex items-center justify-center text-[12px] font-bold">
                     {{ payment.studentName.charAt(0) }}
                   </div>
                   <div>
-                    <span class="group-hover:text-black font-bold text-[#191A1D]">{{ payment.studentName }}</span>
+                    <span class="group-hover:text-black font-bold text-[#232321]">{{ payment.studentName }}</span>
                     <p class="text-[11px] text-[#8E9097] leading-none mt-0.5 flex items-center gap-1.5 flex-wrap">
                       <span>{{ payment.paymentMethod }}</span>
                       <span>·</span>
@@ -327,7 +327,7 @@ function goToStudent(studentId: string) {
               <!-- Membresía (Única mensual + frecuencia) -->
               <td class="py-4 px-6 text-[13px]">
                 <div class="flex flex-col">
-                  <span class="font-bold text-[#191A1D] text-[13px]">Membresía Mensual</span>
+                  <span class="font-bold text-[#232321] text-[13px]">Membresía Mensual</span>
                   <span class="text-[11px] text-[#8E9097]">{{ payment.frequency }}</span>
                 </div>
               </td>
@@ -335,13 +335,13 @@ function goToStudent(studentId: string) {
               <!-- Período de Cobro (1 al 5) con icono estilizado y whitespace-nowrap -->
               <td class="py-4 px-6 text-[13px] text-[#4A4C52]">
                 <div class="flex items-center gap-1.5 whitespace-nowrap">
-                  <Calendar class="w-4 h-4 text-[#CEA549] shrink-0" />
-                  <span class="font-medium text-[#191A1D]">{{ payment.dueDate || '1 al 5 de cada mes' }}</span>
+                  <Calendar class="w-4 h-4 text-[#CEA746] shrink-0" />
+                  <span class="font-medium text-[#232321]">{{ payment.dueDate || '1 al 5 de cada mes' }}</span>
                 </div>
               </td>
 
               <!-- Monto -->
-              <td class="py-4 px-6 text-[13px] font-semibold text-[#191A1D]">
+              <td class="py-4 px-6 text-[13px] font-semibold text-[#232321]">
                 {{ payment.amount ? `$${payment.amount.toLocaleString('es-CL')}` : 'Por definir' }}
               </td>
 
@@ -362,7 +362,7 @@ function goToStudent(studentId: string) {
                   <template v-if="payment.status === 'Pendiente'">
                     <button
                       @click="handleSendLink(payment)"
-                      class="px-2.5 py-1 text-xs border border-[#CEA549] bg-[#CEA549]/15 hover:bg-[#CEA549]/25 text-[#191A1D] rounded font-bold transition-colors cursor-pointer flex items-center gap-1 shadow-2xs"
+                      class="px-2.5 py-1 text-xs border border-[#CEA746] bg-[#CEA746]/15 hover:bg-[#CEA746]/25 text-[#232321] rounded font-bold transition-colors cursor-pointer flex items-center gap-1 shadow-2xs"
                       title="Copiar o enviar el enlace permanente de SumUp"
                     >
                       <CreditCard class="w-3.5 h-3.5 text-[#8C6B1B]" />
@@ -371,7 +371,7 @@ function goToStudent(studentId: string) {
 
                     <button
                       @click="handleSendReminder(payment)"
-                      class="px-2.5 py-1 text-xs border border-[#DCD8CF] hover:border-[#CEA549] bg-white hover:bg-[#FAF9F6] text-[#191A1D] rounded font-bold transition-colors cursor-pointer flex items-center gap-1 shadow-2xs"
+                      class="px-2.5 py-1 text-xs border border-[#DCD8CF] hover:border-[#CEA746] bg-white hover:bg-[#FAF9F6] text-[#232321] rounded font-bold transition-colors cursor-pointer flex items-center gap-1 shadow-2xs"
                       title="Enviar aviso individual de cobro al correo del alumno"
                     >
                       <Mail class="w-3.5 h-3.5 text-[#8C6B1B]" />
@@ -383,7 +383,7 @@ function goToStudent(studentId: string) {
                   <template v-if="payment.status === 'Pagado'">
                     <button
                       @click="handleSendReceipt(payment)"
-                      class="px-2.5 py-1 text-xs border border-[#DCD8CF] hover:border-emerald-600/50 bg-white hover:bg-[#FAF9F6] rounded font-bold text-[#191A1D] transition-colors cursor-pointer flex items-center gap-1 shadow-2xs"
+                      class="px-2.5 py-1 text-xs border border-[#DCD8CF] hover:border-emerald-600/50 bg-white hover:bg-[#FAF9F6] rounded font-bold text-[#232321] transition-colors cursor-pointer flex items-center gap-1 shadow-2xs"
                       title="Ver y enviar comprobante de pago"
                     >
                       <FileCheck class="w-3.5 h-3.5 text-emerald-700" />
@@ -409,26 +409,26 @@ function goToStudent(studentId: string) {
     <div class="bg-white rounded-[10px] border border-[#E2DFD8] p-6 shadow-2xs space-y-4">
       <div class="flex items-center justify-between border-b border-[#ECE8E1] pb-3">
         <div class="flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-[#CEA549]"></span>
-          <h3 class="text-sm font-bold text-[#191A1D] uppercase tracking-wide">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#CEA746]"></span>
+          <h3 class="text-sm font-bold text-[#232321] uppercase tracking-wide">
             Política Oficial de Membresía & Recaudación INVERFIT
           </h3>
         </div>
-        <span class="text-xs font-bold text-[#CEA549] bg-[#191A1D] px-2.5 py-0.5 rounded">
+        <span class="text-xs font-bold text-[#CEA746] bg-[#232321] px-2.5 py-0.5 rounded">
           Coach Pablo
         </span>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
         <div class="p-3 bg-[#FAF9F6] rounded-lg border border-[#E2DFD8] space-y-1">
-          <span class="font-bold text-[#191A1D] block">1. Membresía Única Mensual</span>
+          <span class="font-bold text-[#232321] block">1. Membresía Única Mensual</span>
           <p class="text-[#6B6D74] leading-relaxed">
             En INVERFIT existe una sola membresía mensual enfocada en entrenamiento de fuerza y longevidad, tarificada exclusivamente según la frecuencia semanal acordada (1, 2, 3 o 4 veces por semana).
           </p>
         </div>
 
         <div class="p-3 bg-[#FAF9F6] rounded-lg border border-[#E2DFD8] space-y-1">
-          <span class="font-bold text-[#191A1D] block">2. Ventana de Pago del 1 al 5</span>
+          <span class="font-bold text-[#232321] block">2. Ventana de Pago del 1 al 5</span>
           <p class="text-[#6B6D74] leading-relaxed">
             La recaudación oficial se realiza puntualmente entre los días 1 y 5 de cada mes calendario para confirmar y reservar los bloques fijos de entrenamiento del alumno en la agenda.
           </p>
@@ -437,7 +437,7 @@ function goToStudent(studentId: string) {
         <!-- Columna 3 con acceso directo al Link Permanente -->
         <div class="p-3 bg-[#FAF9F6] rounded-lg border border-[#E2DFD8] space-y-1.5">
           <div class="flex items-center justify-between">
-            <span class="font-bold text-[#191A1D] block">3. Pasarela SumUp & Avisos</span>
+            <span class="font-bold text-[#232321] block">3. Pasarela SumUp & Avisos</span>
             <button
               @click="showSumupConfigModal = true"
               type="button"
@@ -449,7 +449,7 @@ function goToStudent(studentId: string) {
           </div>
           <p class="text-[#6B6D74] leading-relaxed">
             Link permanente activo:
-            <code class="font-mono text-[#191A1D] font-bold block truncate mt-0.5">{{ gymStore.sumupPermanentLink }}</code>
+            <code class="font-mono text-[#232321] font-bold block truncate mt-0.5">{{ gymStore.sumupPermanentLink }}</code>
           </p>
           <p class="text-[11px] text-[#8E9097] leading-relaxed">
             Este enlace oficial se inserta automáticamente en todos los correos de cobro y recordatorios de WhatsApp.

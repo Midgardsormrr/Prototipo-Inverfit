@@ -775,11 +775,11 @@ async function downloadPdf() {
 </script>
 
 <template>
-  <div class="bg-white rounded-[10px] border border-[#E2DFD8] shadow-2xs overflow-hidden text-[#191A1D]">
+  <div class="bg-white rounded-[10px] border border-[#E2DFD8] shadow-2xs overflow-hidden text-[#232321]">
     <!-- ==================================================================== -->
     <!-- 1. INVERFIT BRAND HEADER (Official Graphite Charcoal & Gold Accent)  -->
     <!-- ==================================================================== -->
-    <div class="bg-[#191A1D] text-white px-5 py-4 border-b-2 border-[#CEA549]">
+    <div class="bg-[#232321] text-white px-5 py-4 border-b-2 border-[#CEA746]">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <!-- Official Imagotype Logo & Title -->
         <div class="space-y-1.5">
@@ -790,7 +790,7 @@ async function downloadPdf() {
               alt="INVERFIT"
               class="h-7 w-auto object-contain select-none"
             />
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-[#24262B] border border-[#CEA549]/40 text-[#CEA549] tracking-wider uppercase">
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-[#24262B] border border-[#CEA746]/40 text-[#CEA746] tracking-wider uppercase">
               FICHA DE INGRESO & EVALUACIÓN CIENTÍFICA
             </span>
           </div>
@@ -807,13 +807,13 @@ async function downloadPdf() {
         <div class="flex flex-wrap items-center gap-2 self-start md:self-auto">
           <!-- Student Switcher Dropdown (when not fixed) -->
           <div v-if="!props.studentId" class="flex items-center bg-[#24262B] border border-[#3A3D46] rounded-md px-2.5 py-1.5">
-            <User class="w-3.5 h-3.5 text-[#CEA549] mr-2" />
+            <User class="w-3.5 h-3.5 text-[#CEA746] mr-2" />
             <select
               v-model="currentStudentId" :disabled="isSaving"
               class="bg-transparent text-xs text-white font-semibold focus:outline-none cursor-pointer pr-2"
             >
               <option value="" disabled>Seleccionar alumno</option>
-              <option v-for="st in gymStore.students" :key="st.id" :value="st.id" class="bg-[#191A1D] text-white">
+              <option v-for="st in gymStore.students" :key="st.id" :value="st.id" class="bg-[#232321] text-white">
                 {{ st.fullName }} ({{ st.frequency }})
               </option>
             </select>
@@ -822,7 +822,7 @@ async function downloadPdf() {
           <button
             @click="handleClearForm" :disabled="isSaving"
             title="Limpiar campos para ingresar una nueva evaluación en blanco"
-            class="h-[34px] px-3 bg-[#24262B] hover:bg-[#2D3037] text-[#CEA549] border border-[#3A3D46] rounded text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors"
+            class="h-[34px] px-3 bg-[#24262B] hover:bg-[#2D3037] text-[#CEA746] border border-[#3A3D46] rounded text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors"
           >
             <FilePlus2 class="w-3.5 h-3.5" />
             <span>Nueva evaluación</span>
@@ -850,7 +850,7 @@ async function downloadPdf() {
           <button
             @click="handleSaveWorkbook"
             :disabled="locked || !currentStudent"
-            class="h-[34px] px-4 bg-[#CEA549] hover:bg-[#BA923B] text-[#0B0B0D] rounded text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-xs transition-all disabled:opacity-50"
+            class="h-[34px] px-4 bg-[#CEA746] hover:bg-[#BA923B] text-[#0B0B0D] rounded text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-xs transition-all disabled:opacity-50"
           >
             <Save class="w-3.5 h-3.5" />
             <span>{{ isSaving ? 'Guardando...' : historical ? 'Solo lectura' : selected ? 'Guardar corrección' : 'Guardar evaluación' }}</span>
@@ -859,7 +859,7 @@ async function downloadPdf() {
       </div>
 
       <div v-if="currentStudent" class="mt-4 flex flex-wrap items-center gap-3 text-xs">
-        <label for="record-version" class="text-[#CEA549] font-semibold">Historial de evaluaciones</label>
+        <label for="record-version" class="text-[#CEA746] font-semibold">Historial de evaluaciones</label>
         <select id="record-version" class="rounded bg-[#303239] px-3 py-2 max-w-full" :disabled="isSaving"
           :value="selectedKey" @change="loadExistingOrBaselineData(versions.find(v => v.key === ($event.target as HTMLSelectElement).value)?.entry)">
           <option value="">Nueva evaluación</option>
@@ -881,7 +881,7 @@ async function downloadPdf() {
             Protocolo:
             <select
               v-model="selectedProtocol" :disabled="locked"
-              class="bg-[#24262B] text-[#CEA549] font-bold border border-[#3A3D46] rounded px-1.5 py-0.5 ml-1 text-[11px]"
+              class="bg-[#24262B] text-[#CEA746] font-bold border border-[#3A3D46] rounded px-1.5 py-0.5 ml-1 text-[11px]"
             >
               <option value="clinico_deportivo">Clínico-Deportivo (Encoder/Bosco)</option>
               <option value="adulto_mayor">Adulto Mayor (Senior SPPB)</option>
@@ -899,7 +899,7 @@ async function downloadPdf() {
     <!-- ==================================================================== -->
     <!-- 2. BALANCED SHEET TABS BAR (All 7 Sheets Fit Cleanly - No Cut Off!)  -->
     <!-- ==================================================================== -->
-    <div class="bg-[#24262B] border-b border-[#191A1D] p-1.5">
+    <div class="bg-[#24262B] border-b border-[#232321] p-1.5">
       <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-1">
         <button
           v-for="tab in sheetTabs"
@@ -908,13 +908,13 @@ async function downloadPdf() {
           :title="tab.fullName"
           class="group flex items-center justify-center gap-1.5 px-2 py-2 text-xs font-semibold rounded-md transition-all cursor-pointer text-center"
           :class="activeTab === tab.id
-            ? 'bg-white text-[#191A1D] font-bold shadow-xs border-b-2 border-[#CEA549]'
-            : 'text-[#8E9097] hover:text-white hover:bg-[#191A1D]/80 border-b-2 border-transparent'"
+            ? 'bg-white text-[#232321] font-bold shadow-xs border-b-2 border-[#CEA746]'
+            : 'text-[#8E9097] hover:text-white hover:bg-[#232321]/80 border-b-2 border-transparent'"
         >
           <component
             :is="tab.icon"
             class="w-3.5 h-3.5 flex-shrink-0"
-            :class="activeTab === tab.id ? 'text-[#CEA549]' : 'text-[#8E9097] group-hover:text-white'"
+            :class="activeTab === tab.id ? 'text-[#CEA746]' : 'text-[#8E9097] group-hover:text-white'"
           />
           <span class="truncate">{{ tab.shortName }}</span>
         </button>
@@ -930,19 +930,19 @@ async function downloadPdf() {
       <!-- ------------------------------------------------------------------ -->
       <div v-if="exporting || activeTab === 0" v-show="activeTab === 0" class="space-y-6">
         <!-- Sub-Banner -->
-        <div class="bg-[#191A1D] text-white p-3 rounded-t-md border-l-4 border-[#CEA549] flex items-center justify-between">
+        <div class="bg-[#232321] text-white p-3 rounded-t-md border-l-4 border-[#CEA746] flex items-center justify-between">
           <div>
             <h3 class="font-bold text-sm tracking-wide">INVERFIT | FICHA DE EVALUACIÓN CLÍNICO-DEPORTIVA</h3>
             <p class="text-[11px] text-[#8E9097]">CENTRO DE ENTRENAMIENTO — PROTOCOLO FISIOLÓGICO & SIGNOS VITALES</p>
           </div>
-          <div class="hidden sm:block text-right text-[11px] text-[#CEA549] font-mono">
+          <div class="hidden sm:block text-right text-[11px] text-[#CEA746] font-mono">
             CONFIDENCIAL · COACH PABLO
           </div>
         </div>
 
         <!-- Section 1: DATOS DEL EVALUADO Y SELECCIÓN DE GÉNERO -->
         <div class="bg-white border border-[#E2DFD8] rounded-b-md shadow-2xs overflow-hidden">
-          <div class="bg-[#24262B] text-white px-4 py-2 text-xs font-bold tracking-wider uppercase border-l-2 border-[#CEA549]">
+          <div class="bg-[#24262B] text-white px-4 py-2 text-xs font-bold tracking-wider uppercase border-l-2 border-[#CEA746]">
             1. DATOS DEL EVALUADO Y SELECCIÓN DE GÉNERO
           </div>
 
@@ -952,7 +952,7 @@ async function downloadPdf() {
               <input
                 :value="selected?.studentName || currentStudent?.fullName || 'Seleccione alumno'"
                 readonly
-                class="w-full h-8 px-2.5 bg-[#FAF9F6] border border-[#DCD8CF] rounded font-bold text-[#191A1D] cursor-not-allowed"
+                class="w-full h-8 px-2.5 bg-[#FAF9F6] border border-[#DCD8CF] rounded font-bold text-[#232321] cursor-not-allowed"
               />
             </div>
 
@@ -961,7 +961,7 @@ async function downloadPdf() {
               <input
                 :value="selected?.workbookData?.age ?? studentAge"
                 readonly
-                class="w-full h-8 px-2.5 bg-[#FAF9F6] border border-[#DCD8CF] rounded font-bold text-[#191A1D] cursor-not-allowed"
+                class="w-full h-8 px-2.5 bg-[#FAF9F6] border border-[#DCD8CF] rounded font-bold text-[#232321] cursor-not-allowed"
               />
             </div>
 
@@ -970,7 +970,7 @@ async function downloadPdf() {
               <input
                 v-model="evalDate"
                 type="date"
-                class="w-full h-8 px-2.5 bg-white border border-[#DCD8CF] rounded font-semibold text-[#191A1D] focus:border-[#CEA549] focus:outline-none"
+                class="w-full h-8 px-2.5 bg-white border border-[#DCD8CF] rounded font-semibold text-[#232321] focus:border-[#CEA746] focus:outline-none"
               />
             </div>
 
@@ -978,7 +978,7 @@ async function downloadPdf() {
               <label class="block text-[#6B6D74] font-bold uppercase text-[10px] mb-1">Sexo (M/F):</label>
               <select
                 v-model="studentCustomGender"
-                class="w-full h-8 px-2.5 bg-white border border-[#DCD8CF] rounded font-bold text-[#191A1D] focus:border-[#CEA549] focus:outline-none cursor-pointer"
+                class="w-full h-8 px-2.5 bg-white border border-[#DCD8CF] rounded font-bold text-[#232321] focus:border-[#CEA746] focus:outline-none cursor-pointer"
               >
                 <option value="M">Masculino (M)</option>
                 <option value="F">Femenino (F)</option>
@@ -989,7 +989,7 @@ async function downloadPdf() {
               <label class="block text-[#6B6D74] font-bold uppercase text-[10px] mb-1">Evaluador Responsable:</label>
               <input
                 v-model="evalResponsible"
-                class="w-full h-8 px-2.5 bg-white border border-[#DCD8CF] rounded font-semibold text-[#191A1D] focus:border-[#CEA549] focus:outline-none"
+                class="w-full h-8 px-2.5 bg-white border border-[#DCD8CF] rounded font-semibold text-[#232321] focus:border-[#CEA746] focus:outline-none"
               />
             </div>
 
@@ -997,7 +997,7 @@ async function downloadPdf() {
               <label class="block text-[#6B6D74] font-bold uppercase text-[10px] mb-1">Nivel de Actividad:</label>
               <select
                 v-model="activityLevel"
-                class="w-full h-8 px-2.5 bg-white border border-[#DCD8CF] rounded font-semibold text-[#191A1D] focus:border-[#CEA549] focus:outline-none cursor-pointer"
+                class="w-full h-8 px-2.5 bg-white border border-[#DCD8CF] rounded font-semibold text-[#232321] focus:border-[#CEA746] focus:outline-none cursor-pointer"
               >
                 <option value="Sedentario (0-1 día/sem)">Sedentario (0-1 día/sem)</option>
                 <option value="Moderada (2-3 días/sem)">Moderada (2-3 días/sem)</option>
@@ -1010,15 +1010,15 @@ async function downloadPdf() {
 
         <!-- Section 2: SIGNOS VITALES Y ANTROPOMETRÍA CLÍNICA -->
         <div class="bg-white border border-[#E2DFD8] rounded-md shadow-2xs overflow-hidden">
-          <div class="bg-[#191A1D] text-white px-4 py-2 text-xs font-bold tracking-wider uppercase flex items-center justify-between border-l-4 border-[#CEA549]">
+          <div class="bg-[#232321] text-white px-4 py-2 text-xs font-bold tracking-wider uppercase flex items-center justify-between border-l-4 border-[#CEA746]">
             <span>2. SIGNOS VITALES Y ANTROPOMETRÍA CLÍNICA</span>
-            <span class="text-[10px] text-[#CEA549] font-mono">CÁLCULO AUTOMÁTICO (IMC Y ALERTAS CLÍNICAS)</span>
+            <span class="text-[10px] text-[#CEA746] font-mono">CÁLCULO AUTOMÁTICO (IMC Y ALERTAS CLÍNICAS)</span>
           </div>
 
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs border-collapse min-w-[760px]">
               <thead>
-                <tr class="bg-[#24262B] text-white border-b border-[#191A1D]">
+                <tr class="bg-[#24262B] text-white border-b border-[#232321]">
                   <th class="py-2.5 px-3 font-bold border-r border-[#34373F] w-[240px]">Parámetro Evaluado</th>
                   <th class="py-2.5 px-3 font-bold border-r border-[#34373F] text-center w-[110px]">Valor Medido</th>
                   <th class="py-2.5 px-3 font-bold border-r border-[#34373F] text-center w-[60px]">Unidad</th>
@@ -1031,9 +1031,9 @@ async function downloadPdf() {
               <tbody class="divide-y divide-[#E2DFD8]">
                 <!-- 1. SpO2 -->
                 <tr class="hover:bg-slate-50 transition-colors">
-                  <td class="py-2 px-3 font-semibold text-[#191A1D] border-r border-[#ECE8E1]">Saturación de Oxígeno (SpO2)</td>
+                  <td class="py-2 px-3 font-semibold text-[#232321] border-r border-[#ECE8E1]">Saturación de Oxígeno (SpO2)</td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-center">
-                    <input v-model.number="spo2" type="number" placeholder="Ej. 98" class="w-16 h-7 text-center font-bold border border-[#CBD5E1] rounded focus:border-[#CEA549] focus:outline-none text-xs" />
+                    <input v-model.number="spo2" type="number" placeholder="Ej. 98" class="w-16 h-7 text-center font-bold border border-[#CBD5E1] rounded focus:border-[#CEA746] focus:outline-none text-xs" />
                   </td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-center text-slate-500 font-mono">%</td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-slate-600 font-mono">95% - 100% (OMS)</td>
@@ -1047,9 +1047,9 @@ async function downloadPdf() {
 
                 <!-- 2. PAS -->
                 <tr class="hover:bg-slate-50 transition-colors">
-                  <td class="py-2 px-3 font-semibold text-[#191A1D] border-r border-[#ECE8E1]">Presión Arterial Sistólica (PAS)</td>
+                  <td class="py-2 px-3 font-semibold text-[#232321] border-r border-[#ECE8E1]">Presión Arterial Sistólica (PAS)</td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-center">
-                    <input v-model.number="pas" type="number" placeholder="Ej. 120" class="w-16 h-7 text-center font-bold border border-[#CBD5E1] rounded focus:border-[#CEA549] focus:outline-none text-xs" />
+                    <input v-model.number="pas" type="number" placeholder="Ej. 120" class="w-16 h-7 text-center font-bold border border-[#CBD5E1] rounded focus:border-[#CEA746] focus:outline-none text-xs" />
                   </td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-center text-slate-500 font-mono">mmHg</td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-slate-600 font-mono">&lt; 120 mmHg (AHA / ACC 2017)</td>
@@ -1063,9 +1063,9 @@ async function downloadPdf() {
 
                 <!-- 3. PAD -->
                 <tr class="hover:bg-slate-50 transition-colors">
-                  <td class="py-2 px-3 font-semibold text-[#191A1D] border-r border-[#ECE8E1]">Presión Arterial Diastólica (PAD)</td>
+                  <td class="py-2 px-3 font-semibold text-[#232321] border-r border-[#ECE8E1]">Presión Arterial Diastólica (PAD)</td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-center">
-                    <input v-model.number="pad" type="number" placeholder="Ej. 80" class="w-16 h-7 text-center font-bold border border-[#CBD5E1] rounded focus:border-[#CEA549] focus:outline-none text-xs" />
+                    <input v-model.number="pad" type="number" placeholder="Ej. 80" class="w-16 h-7 text-center font-bold border border-[#CBD5E1] rounded focus:border-[#CEA746] focus:outline-none text-xs" />
                   </td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-center text-slate-500 font-mono">mmHg</td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-slate-600 font-mono">&lt; 80 mmHg (AHA / ACC 2017)</td>
@@ -1079,9 +1079,9 @@ async function downloadPdf() {
 
                 <!-- 4. FC Reposo -->
                 <tr class="hover:bg-slate-50 transition-colors">
-                  <td class="py-2 px-3 font-semibold text-[#191A1D] border-r border-[#ECE8E1]">Frecuencia Cardíaca en Reposo</td>
+                  <td class="py-2 px-3 font-semibold text-[#232321] border-r border-[#ECE8E1]">Frecuencia Cardíaca en Reposo</td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-center">
-                    <input v-model.number="fcReposo" type="number" placeholder="Ej. 68" class="w-16 h-7 text-center font-bold border border-[#CBD5E1] rounded focus:border-[#CEA549] focus:outline-none text-xs" />
+                    <input v-model.number="fcReposo" type="number" placeholder="Ej. 68" class="w-16 h-7 text-center font-bold border border-[#CBD5E1] rounded focus:border-[#CEA746] focus:outline-none text-xs" />
                   </td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-center text-slate-500 font-mono">lpm</td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-slate-600 font-mono">60 - 100 lpm (ACSM)</td>
@@ -1095,9 +1095,9 @@ async function downloadPdf() {
 
                 <!-- 5. Peso Corporal -->
                 <tr class="hover:bg-slate-50 transition-colors">
-                  <td class="py-2 px-3 font-semibold text-[#191A1D] border-r border-[#ECE8E1]">Peso Corporal</td>
+                  <td class="py-2 px-3 font-semibold text-[#232321] border-r border-[#ECE8E1]">Peso Corporal</td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-center">
-                    <input v-model.number="pesoKg" type="number" step="0.1" placeholder="Ej. 70.0" class="w-16 h-7 text-center font-bold border border-[#CBD5E1] rounded focus:border-[#CEA549] focus:outline-none text-xs" />
+                    <input v-model.number="pesoKg" type="number" step="0.1" placeholder="Ej. 70.0" class="w-16 h-7 text-center font-bold border border-[#CBD5E1] rounded focus:border-[#CEA746] focus:outline-none text-xs" />
                   </td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-center text-slate-500 font-mono">kg</td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-slate-500">Registro Directo</td>
@@ -1107,9 +1107,9 @@ async function downloadPdf() {
 
                 <!-- 6. Estatura / Talla -->
                 <tr class="hover:bg-slate-50 transition-colors">
-                  <td class="py-2 px-3 font-semibold text-[#191A1D] border-r border-[#ECE8E1]">Estatura / Talla</td>
+                  <td class="py-2 px-3 font-semibold text-[#232321] border-r border-[#ECE8E1]">Estatura / Talla</td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-center">
-                    <input v-model.number="tallaM" type="number" step="0.01" placeholder="Ej. 1.75" class="w-16 h-7 text-center font-bold border border-[#CBD5E1] rounded focus:border-[#CEA549] focus:outline-none text-xs" />
+                    <input v-model.number="tallaM" type="number" step="0.01" placeholder="Ej. 1.75" class="w-16 h-7 text-center font-bold border border-[#CBD5E1] rounded focus:border-[#CEA746] focus:outline-none text-xs" />
                   </td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-center text-slate-500 font-mono">m</td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-slate-500">Registro Directo</td>
@@ -1119,10 +1119,10 @@ async function downloadPdf() {
 
                 <!-- 7. IMC (YELLOW FORMULA CELL #FFFF99) -->
                 <tr class="bg-amber-50/50 hover:bg-amber-100/60 transition-colors">
-                  <td class="py-2 px-3 font-bold text-[#191A1D] border-r border-[#ECE8E1]">
+                  <td class="py-2 px-3 font-bold text-[#232321] border-r border-[#ECE8E1]">
                     Índice de Masa Corporal (IMC)
                   </td>
-                  <td class="py-2 px-3 border-r border-[#ECE8E1] text-center bg-[#FFFF99] font-black text-[#191A1D] border border-amber-300">
+                  <td class="py-2 px-3 border-r border-[#ECE8E1] text-center bg-[#FFFF99] font-black text-[#232321] border border-amber-300">
                     {{ imcValor > 0 ? imcValor : '—' }}
                   </td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-center text-slate-600 font-mono">kg/m²</td>
@@ -1137,9 +1137,9 @@ async function downloadPdf() {
 
                 <!-- 8. Porcentaje Grasa Corporal -->
                 <tr class="hover:bg-slate-50 transition-colors">
-                  <td class="py-2 px-3 font-semibold text-[#191A1D] border-r border-[#ECE8E1]">Porcentaje Grasa Corporal</td>
+                  <td class="py-2 px-3 font-semibold text-[#232321] border-r border-[#ECE8E1]">Porcentaje Grasa Corporal</td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-center">
-                    <input v-model.number="grasaPct" type="number" step="0.1" placeholder="Ej. 18.0" class="w-16 h-7 text-center font-bold border border-[#CBD5E1] rounded focus:border-[#CEA549] focus:outline-none text-xs" />
+                    <input v-model.number="grasaPct" type="number" step="0.1" placeholder="Ej. 18.0" class="w-16 h-7 text-center font-bold border border-[#CBD5E1] rounded focus:border-[#CEA746] focus:outline-none text-xs" />
                   </td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-center text-slate-500 font-mono">%</td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-slate-600 font-mono">H: 11-21% / M: 15-24% (ACSM)</td>
@@ -1153,9 +1153,9 @@ async function downloadPdf() {
 
                 <!-- 9. Masa Muscular Estimada -->
                 <tr class="hover:bg-slate-50 transition-colors">
-                  <td class="py-2 px-3 font-semibold text-[#191A1D] border-r border-[#ECE8E1]">Masa Muscular Estimada</td>
+                  <td class="py-2 px-3 font-semibold text-[#232321] border-r border-[#ECE8E1]">Masa Muscular Estimada</td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-center">
-                    <input v-model.number="masaMuscularKg" type="number" step="0.1" placeholder="Ej. 32.0" class="w-16 h-7 text-center font-bold border border-[#CBD5E1] rounded focus:border-[#CEA549] focus:outline-none text-xs" />
+                    <input v-model.number="masaMuscularKg" type="number" step="0.1" placeholder="Ej. 32.0" class="w-16 h-7 text-center font-bold border border-[#CBD5E1] rounded focus:border-[#CEA746] focus:outline-none text-xs" />
                   </td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-center text-slate-500 font-mono">kg</td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-slate-600">Referencia Individual Bioimpedancia</td>
@@ -1165,9 +1165,9 @@ async function downloadPdf() {
 
                 <!-- 10. Fuerza Prensil - Derecha -->
                 <tr class="hover:bg-slate-50 transition-colors">
-                  <td class="py-2 px-3 font-semibold text-[#191A1D] border-r border-[#ECE8E1]">Fuerza Prensil - Derecha</td>
+                  <td class="py-2 px-3 font-semibold text-[#232321] border-r border-[#ECE8E1]">Fuerza Prensil - Derecha</td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-center">
-                    <input v-model.number="gripDerKg" type="number" step="0.5" placeholder="Ej. 45" class="w-16 h-7 text-center font-bold border border-[#CBD5E1] rounded focus:border-[#CEA549] focus:outline-none text-xs" />
+                    <input v-model.number="gripDerKg" type="number" step="0.5" placeholder="Ej. 45" class="w-16 h-7 text-center font-bold border border-[#CBD5E1] rounded focus:border-[#CEA746] focus:outline-none text-xs" />
                   </td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-center text-slate-500 font-mono">kg</td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-slate-600 font-mono">H: &gt;30 kg / M: &gt;20 kg (EWGSOP2)</td>
@@ -1181,9 +1181,9 @@ async function downloadPdf() {
 
                 <!-- 11. Fuerza Prensil - Izquierda -->
                 <tr class="hover:bg-slate-50 transition-colors">
-                  <td class="py-2 px-3 font-semibold text-[#191A1D] border-r border-[#ECE8E1]">Fuerza Prensil - Izquierda</td>
+                  <td class="py-2 px-3 font-semibold text-[#232321] border-r border-[#ECE8E1]">Fuerza Prensil - Izquierda</td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-center">
-                    <input v-model.number="gripIzqKg" type="number" step="0.5" placeholder="Ej. 42" class="w-16 h-7 text-center font-bold border border-[#CBD5E1] rounded focus:border-[#CEA549] focus:outline-none text-xs" />
+                    <input v-model.number="gripIzqKg" type="number" step="0.5" placeholder="Ej. 42" class="w-16 h-7 text-center font-bold border border-[#CBD5E1] rounded focus:border-[#CEA746] focus:outline-none text-xs" />
                   </td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-center text-slate-500 font-mono">kg</td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-slate-600 font-mono">H: &gt;30 kg / M: &gt;20 kg (EWGSOP2)</td>
@@ -1197,10 +1197,10 @@ async function downloadPdf() {
 
                 <!-- 12. Asimetría Fuerza Prensil (%) (YELLOW FORMULA CELL #FFFF99) -->
                 <tr class="bg-amber-50/50 hover:bg-amber-100/60 transition-colors">
-                  <td class="py-2 px-3 font-bold text-[#191A1D] border-r border-[#ECE8E1]">
+                  <td class="py-2 px-3 font-bold text-[#232321] border-r border-[#ECE8E1]">
                     Asimetría Fuerza Prensil (%)
                   </td>
-                  <td class="py-2 px-3 border-r border-[#ECE8E1] text-center bg-[#FFFF99] font-black text-[#191A1D] border border-amber-300">
+                  <td class="py-2 px-3 border-r border-[#ECE8E1] text-center bg-[#FFFF99] font-black text-[#232321] border border-amber-300">
                     {{ gripAsimetriaPct > 0 ? gripAsimetriaPct + '%' : '—' }}
                   </td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-center text-slate-600 font-mono">%</td>
@@ -1222,7 +1222,7 @@ async function downloadPdf() {
       <!-- SHEET 1: 2. ROM y Patrones                                         -->
       <!-- ------------------------------------------------------------------ -->
       <div v-if="exporting || activeTab === 1" v-show="activeTab === 1" class="space-y-6">
-        <div class="bg-[#191A1D] text-white p-3 rounded-t-md border-l-4 border-[#CEA549]">
+        <div class="bg-[#232321] text-white p-3 rounded-t-md border-l-4 border-[#CEA746]">
           <h3 class="font-bold text-sm tracking-wide">INVERFIT | ANÁLISIS ARTICULAR, ROM Y PATRONES BÁSICOS</h3>
           <p class="text-[11px] text-[#8E9097]">VALORACIÓN CUALITATIVA Y GONIOMÉTRICA DE MOVILIDAD Y ESTABILIDAD</p>
         </div>
@@ -1231,7 +1231,7 @@ async function downloadPdf() {
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs border-collapse min-w-[760px]">
               <thead>
-                <tr class="bg-[#24262B] text-white border-b border-[#191A1D]">
+                <tr class="bg-[#24262B] text-white border-b border-[#232321]">
                   <th class="py-2.5 px-3 font-bold border-r border-[#34373F] w-[240px]">Test / Patrón Evaluado</th>
                   <th class="py-2.5 px-3 font-bold border-r border-[#34373F] text-center w-[120px]">Izquierda</th>
                   <th class="py-2.5 px-3 font-bold border-r border-[#34373F] text-center w-[120px]">Derecha</th>
@@ -1243,7 +1243,7 @@ async function downloadPdf() {
 
               <tbody class="divide-y divide-[#ECE8E1]">
                 <tr class="hover:bg-slate-50">
-                  <td class="py-2.5 px-3 font-bold text-[#191A1D] border-r border-[#ECE8E1]">Dorsiflexión de Tobillo (Knee to Wall)</td>
+                  <td class="py-2.5 px-3 font-bold text-[#232321] border-r border-[#ECE8E1]">Dorsiflexión de Tobillo (Knee to Wall)</td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-center">
                     <input v-model="romKneeToWallIzq" placeholder="Ej. 12 cm" class="w-20 h-7 text-center font-semibold border border-[#CBD5E1] rounded text-xs" />
                   </td>
@@ -1256,7 +1256,7 @@ async function downloadPdf() {
                 </tr>
 
                 <tr class="hover:bg-slate-50">
-                  <td class="py-2.5 px-3 font-bold text-[#191A1D] border-r border-[#ECE8E1]">Flexión de Cadera (ASLR)</td>
+                  <td class="py-2.5 px-3 font-bold text-[#232321] border-r border-[#ECE8E1]">Flexión de Cadera (ASLR)</td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-center">
                     <input v-model="romAslrIzq" placeholder="Ej. 75º" class="w-20 h-7 text-center font-semibold border border-[#CBD5E1] rounded text-xs" />
                   </td>
@@ -1269,7 +1269,7 @@ async function downloadPdf() {
                 </tr>
 
                 <tr class="hover:bg-slate-50">
-                  <td class="py-2.5 px-3 font-bold text-[#191A1D] border-r border-[#ECE8E1]">Overhead Squat (Sentadilla)</td>
+                  <td class="py-2.5 px-3 font-bold text-[#232321] border-r border-[#ECE8E1]">Overhead Squat (Sentadilla)</td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-center">
                     <input v-model="romSquatIzq" placeholder="Limpio" class="w-24 h-7 text-center font-semibold border border-[#CBD5E1] rounded text-xs" />
                   </td>
@@ -1282,7 +1282,7 @@ async function downloadPdf() {
                 </tr>
 
                 <tr class="hover:bg-slate-50">
-                  <td class="py-2.5 px-3 font-bold text-[#191A1D] border-r border-[#ECE8E1]">Lunge Unipodal (Zancada)</td>
+                  <td class="py-2.5 px-3 font-bold text-[#232321] border-r border-[#ECE8E1]">Lunge Unipodal (Zancada)</td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-center">
                     <input v-model="romLungeIzq" class="w-24 h-7 text-center font-semibold border border-[#CBD5E1] rounded text-xs" />
                   </td>
@@ -1295,7 +1295,7 @@ async function downloadPdf() {
                 </tr>
 
                 <tr class="hover:bg-slate-50">
-                  <td class="py-2.5 px-3 font-bold text-[#191A1D] border-r border-[#ECE8E1]">Hip Hinge (Bisagra de Cadera)</td>
+                  <td class="py-2.5 px-3 font-bold text-[#232321] border-r border-[#ECE8E1]">Hip Hinge (Bisagra de Cadera)</td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-center">
                     <input v-model="romHingeIzq" placeholder="Excelente" class="w-24 h-7 text-center font-semibold border border-[#CBD5E1] rounded text-xs" />
                   </td>
@@ -1312,7 +1312,7 @@ async function downloadPdf() {
 
           <div class="p-3 bg-[#FAF9F6] border-t border-[#ECE8E1]">
             <label class="block text-[11px] font-bold text-[#6B6D74] uppercase mb-1">Observaciones Biomecánicas Globales:</label>
-            <input v-model="romObs" class="w-full h-8 px-3 text-xs bg-white border border-[#CBD5E1] rounded focus:border-[#CEA549] focus:outline-none" />
+            <input v-model="romObs" class="w-full h-8 px-3 text-xs bg-white border border-[#CBD5E1] rounded focus:border-[#CEA746] focus:outline-none" />
           </div>
         </div>
       </div>
@@ -1321,17 +1321,17 @@ async function downloadPdf() {
       <!-- SHEET 2: 3. Fuerza Isométrica (FIM)                                -->
       <!-- ------------------------------------------------------------------ -->
       <div v-if="exporting || activeTab === 2" v-show="activeTab === 2" class="space-y-6">
-        <div class="bg-[#191A1D] text-white p-3 rounded-t-md border-l-4 border-[#CEA549]">
+        <div class="bg-[#232321] text-white p-3 rounded-t-md border-l-4 border-[#CEA746]">
           <h3 class="font-bold text-sm tracking-wide">INVERFIT | FUERZA ISOMÉTRICA MÁXIMA (FIM) & ASIMETRÍAS NEUROMUSCULARES</h3>
           <p class="text-[11px] text-[#8E9097]">CENTRO DE ENTRENAMIENTO — IMTP, LEG EXTENSION, LEG CURL Y ABDUCCIÓN DE CADERA</p>
-          <p class="text-[10px] text-[#CEA549] mt-0.5 font-medium">REFERENCIA CIENTÍFICA: VALD Performance, Stone et al., McMaster University (Baremos M-F)</p>
+          <p class="text-[10px] text-[#CEA746] mt-0.5 font-medium">REFERENCIA CIENTÍFICA: VALD Performance, Stone et al., McMaster University (Baremos M-F)</p>
         </div>
 
         <div class="bg-white border border-[#E2DFD8] rounded-b-md shadow-2xs overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs border-collapse min-w-[760px]">
               <thead>
-                <tr class="bg-[#24262B] text-white border-b border-[#191A1D]">
+                <tr class="bg-[#24262B] text-white border-b border-[#232321]">
                   <th class="py-2.5 px-3 font-bold border-r border-[#34373F] w-[240px]">Test Neuromuscular Isométrico</th>
                   <th class="py-2.5 px-3 font-bold border-r border-[#34373F] text-center w-[110px]">Izquierda (N)</th>
                   <th class="py-2.5 px-3 font-bold border-r border-[#34373F] text-center w-[110px]">Derecha (N)</th>
@@ -1344,7 +1344,7 @@ async function downloadPdf() {
 
               <tbody class="divide-y divide-[#ECE8E1]">
                 <tr class="hover:bg-slate-50">
-                  <td class="py-2.5 px-3 font-bold text-[#191A1D] border-r border-[#ECE8E1]">IMTP (Isometric Mid-Thigh Pull)</td>
+                  <td class="py-2.5 px-3 font-bold text-[#232321] border-r border-[#ECE8E1]">IMTP (Isometric Mid-Thigh Pull)</td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-center">
                     <input v-model.number="fimImtpIzq" type="number" class="w-18 h-7 text-center font-bold border border-[#CBD5E1] rounded text-xs" />
                   </td>
@@ -1366,7 +1366,7 @@ async function downloadPdf() {
                 </tr>
 
                 <tr class="hover:bg-slate-50">
-                  <td class="py-2.5 px-3 font-bold text-[#191A1D] border-r border-[#ECE8E1]">Leg Extension (Cuádriceps)</td>
+                  <td class="py-2.5 px-3 font-bold text-[#232321] border-r border-[#ECE8E1]">Leg Extension (Cuádriceps)</td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-center">
                     <input v-model.number="fimLegExtIzq" type="number" class="w-18 h-7 text-center font-bold border border-[#CBD5E1] rounded text-xs" />
                   </td>
@@ -1388,7 +1388,7 @@ async function downloadPdf() {
                 </tr>
 
                 <tr class="hover:bg-slate-50">
-                  <td class="py-2.5 px-3 font-bold text-[#191A1D] border-r border-[#ECE8E1]">Leg Curl (Isquiosurales)</td>
+                  <td class="py-2.5 px-3 font-bold text-[#232321] border-r border-[#ECE8E1]">Leg Curl (Isquiosurales)</td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-center">
                     <input v-model.number="fimLegCurlIzq" type="number" class="w-18 h-7 text-center font-bold border border-[#CBD5E1] rounded text-xs" />
                   </td>
@@ -1410,7 +1410,7 @@ async function downloadPdf() {
                 </tr>
 
                 <tr class="hover:bg-slate-50">
-                  <td class="py-2.5 px-3 font-bold text-[#191A1D] border-r border-[#ECE8E1]">Abducción de Cadera (Glúteo Medio)</td>
+                  <td class="py-2.5 px-3 font-bold text-[#232321] border-r border-[#ECE8E1]">Abducción de Cadera (Glúteo Medio)</td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-center">
                     <input v-model.number="fimHipAbdIzq" type="number" class="w-18 h-7 text-center font-bold border border-[#CBD5E1] rounded text-xs" />
                   </td>
@@ -1437,12 +1437,12 @@ async function downloadPdf() {
 
         <!-- Reference Table Below -->
         <div class="bg-white border border-[#E2DFD8] rounded-md shadow-2xs overflow-hidden">
-          <div class="bg-[#191A1D] text-white px-4 py-2 text-xs font-bold tracking-wider border-l-4 border-[#CEA549]">
+          <div class="bg-[#232321] text-white px-4 py-2 text-xs font-bold tracking-wider border-l-4 border-[#CEA746]">
             BAREMOS DE REFERENCIA CIENTÍFICA — FUERZA ISOMÉTRICA (VALD PERFORMANCE)
           </div>
           <table class="w-full text-left text-xs border-collapse">
             <thead>
-              <tr class="bg-slate-100 text-[#191A1D] border-b border-slate-200 font-bold">
+              <tr class="bg-slate-100 text-[#232321] border-b border-slate-200 font-bold">
                 <th class="py-2 px-3 border-r border-slate-200">Test / Parámetro FIM</th>
                 <th class="py-2 px-3 border-r border-slate-200">Bajo Promedio</th>
                 <th class="py-2 px-3 border-r border-slate-200">Norma / Saludable</th>
@@ -1490,7 +1490,7 @@ async function downloadPdf() {
       <div v-if="exporting || activeTab === 3" v-show="activeTab === 3" class="space-y-6">
         <!-- Older Adults SPPB -->
         <div v-if="selectedProtocol === 'adulto_mayor'" class="space-y-4">
-          <div class="bg-[#191A1D] text-white p-3 rounded-t-md border-l-4 border-[#CEA549]">
+          <div class="bg-[#232321] text-white p-3 rounded-t-md border-l-4 border-[#CEA746]">
             <h3 class="font-bold text-sm tracking-wide">INVERFIT | BATERÍA ADULTO MAYOR (SENIOR FITNESS TEST / SPPB)</h3>
             <p class="text-[11px] text-[#8E9097]">VALORACIÓN FUNCIONAL, PREVENCIÓN DE CAÍDAS Y RIESGO DE SARCOPENIA (RIKLI & JONES / GURALNIK)</p>
           </div>
@@ -1508,7 +1508,7 @@ async function downloadPdf() {
               </thead>
               <tbody class="divide-y divide-[#ECE8E1]">
                 <tr>
-                  <td class="py-2.5 px-3 font-bold text-[#191A1D] border-r border-[#ECE8E1]">5-STS (Sentarse y Levantarse 5x de la Silla)</td>
+                  <td class="py-2.5 px-3 font-bold text-[#232321] border-r border-[#ECE8E1]">5-STS (Sentarse y Levantarse 5x de la Silla)</td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-center">
                     <input v-model.number="seniorSitToStand" type="number" step="0.1" class="w-20 h-7 text-center font-bold border border-[#CBD5E1] rounded text-xs" />
                   </td>
@@ -1521,7 +1521,7 @@ async function downloadPdf() {
                   </td>
                 </tr>
                 <tr>
-                  <td class="py-2.5 px-3 font-bold text-[#191A1D] border-r border-[#ECE8E1]">Timed Up & Go (TUG 3 metros)</td>
+                  <td class="py-2.5 px-3 font-bold text-[#232321] border-r border-[#ECE8E1]">Timed Up & Go (TUG 3 metros)</td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-center">
                     <input v-model.number="seniorTug" type="number" step="0.1" class="w-20 h-7 text-center font-bold border border-[#CBD5E1] rounded text-xs" />
                   </td>
@@ -1534,7 +1534,7 @@ async function downloadPdf() {
                   </td>
                 </tr>
                 <tr>
-                  <td class="py-2.5 px-3 font-bold text-[#191A1D] border-r border-[#ECE8E1]">Chair Stand 30 seg (Reps completas)</td>
+                  <td class="py-2.5 px-3 font-bold text-[#232321] border-r border-[#ECE8E1]">Chair Stand 30 seg (Reps completas)</td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-center">
                     <input v-model.number="seniorChairStand" type="number" class="w-20 h-7 text-center font-bold border border-[#CBD5E1] rounded text-xs" />
                   </td>
@@ -1543,7 +1543,7 @@ async function downloadPdf() {
                   <td class="py-2 px-3 text-center text-emerald-700 font-bold">Saludable / Funcional</td>
                 </tr>
                 <tr>
-                  <td class="py-2.5 px-3 font-bold text-[#191A1D] border-r border-[#ECE8E1]">Arm Curl 30 seg (Mancuerna 3.6kg H / 2.3kg M)</td>
+                  <td class="py-2.5 px-3 font-bold text-[#232321] border-r border-[#ECE8E1]">Arm Curl 30 seg (Mancuerna 3.6kg H / 2.3kg M)</td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-center">
                     <input v-model.number="seniorArmCurl" type="number" class="w-20 h-7 text-center font-bold border border-[#CBD5E1] rounded text-xs" />
                   </td>
@@ -1552,7 +1552,7 @@ async function downloadPdf() {
                   <td class="py-2 px-3 text-center text-emerald-700 font-bold">Fuerza Brazo Adecuada</td>
                 </tr>
                 <tr>
-                  <td class="py-2.5 px-3 font-bold text-[#191A1D] border-r border-[#ECE8E1]">Marcha 6 Minutos (6MWT)</td>
+                  <td class="py-2.5 px-3 font-bold text-[#232321] border-r border-[#ECE8E1]">Marcha 6 Minutos (6MWT)</td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-center">
                     <input v-model.number="senior6mwt" type="number" class="w-20 h-7 text-center font-bold border border-[#CBD5E1] rounded text-xs" />
                   </td>
@@ -1567,7 +1567,7 @@ async function downloadPdf() {
 
         <!-- Athletes & General: Batería Bosco -->
         <div v-else class="space-y-4">
-          <div class="bg-[#191A1D] text-white p-3 rounded-t-md border-l-4 border-[#CEA549]">
+          <div class="bg-[#232321] text-white p-3 rounded-t-md border-l-4 border-[#CEA746]">
             <h3 class="font-bold text-sm tracking-wide">INVERFIT | BATERÍA DE SALTABILIDAD BOSCO (PLATAFORMA / ERGOJUMP)</h3>
             <p class="text-[11px] text-[#8E9097]">VALORACIÓN DE POTENCIA MECÁNICA, ÍNDICE ELÁSTICO (IE) Y COORDINACIÓN DE BRAZOS (CARMELO BOSCO)</p>
           </div>
@@ -1586,7 +1586,7 @@ async function downloadPdf() {
               </thead>
               <tbody class="divide-y divide-[#ECE8E1]">
                 <tr>
-                  <td class="py-2.5 px-3 font-bold text-[#191A1D] border-r border-[#ECE8E1]">Squat Jump (SJ - Fuerza Contráctil Pura)</td>
+                  <td class="py-2.5 px-3 font-bold text-[#232321] border-r border-[#ECE8E1]">Squat Jump (SJ - Fuerza Contráctil Pura)</td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-center">
                     <input v-model.number="boscoSjCm" type="number" step="0.1" class="w-18 h-7 text-center font-bold border border-[#CBD5E1] rounded text-xs" />
                   </td>
@@ -1596,7 +1596,7 @@ async function downloadPdf() {
                   <td class="py-2 px-3 text-slate-600 font-mono">28 - 38 cm</td>
                 </tr>
                 <tr>
-                  <td class="py-2.5 px-3 font-bold text-[#191A1D] border-r border-[#ECE8E1]">Countermovement Jump (CMJ - Ciclo CEA)</td>
+                  <td class="py-2.5 px-3 font-bold text-[#232321] border-r border-[#ECE8E1]">Countermovement Jump (CMJ - Ciclo CEA)</td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-center">
                     <input v-model.number="boscoCmjCm" type="number" step="0.1" class="w-18 h-7 text-center font-bold border border-[#CBD5E1] rounded text-xs" />
                   </td>
@@ -1608,7 +1608,7 @@ async function downloadPdf() {
                   <td class="py-2 px-3 text-slate-600 font-mono">34 - 44 cm (&gt;10% sobre SJ)</td>
                 </tr>
                 <tr>
-                  <td class="py-2.5 px-3 font-bold text-[#191A1D] border-r border-[#ECE8E1]">Abalakov (CMJa - Con Brazos)</td>
+                  <td class="py-2.5 px-3 font-bold text-[#232321] border-r border-[#ECE8E1]">Abalakov (CMJa - Con Brazos)</td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-center">
                     <input v-model.number="boscoAbalakovCm" type="number" step="0.1" class="w-18 h-7 text-center font-bold border border-[#CBD5E1] rounded text-xs" />
                   </td>
@@ -1620,7 +1620,7 @@ async function downloadPdf() {
                   <td class="py-2 px-3 text-slate-600 font-mono">+10% a +15% sobre CMJ</td>
                 </tr>
                 <tr>
-                  <td class="py-2.5 px-3 font-bold text-[#191A1D] border-r border-[#ECE8E1]">Drop Jump (DJ - Reactividad / RSI)</td>
+                  <td class="py-2.5 px-3 font-bold text-[#232321] border-r border-[#ECE8E1]">Drop Jump (DJ - Reactividad / RSI)</td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-center">
                     <input v-model.number="boscoDjCm" type="number" step="0.1" class="w-18 h-7 text-center font-bold border border-[#CBD5E1] rounded text-xs" />
                   </td>
@@ -1641,17 +1641,17 @@ async function downloadPdf() {
       <!-- SHEET 4: 5. Perfil F-V (Encoder ADR)                               -->
       <!-- ------------------------------------------------------------------ -->
       <div v-if="exporting || activeTab === 4" v-show="activeTab === 4" class="space-y-6">
-        <div class="bg-[#191A1D] text-white p-3 rounded-t-md border-l-4 border-[#CEA549]">
+        <div class="bg-[#232321] text-white p-3 rounded-t-md border-l-4 border-[#CEA746]">
           <h3 class="font-bold text-sm tracking-wide">INVERFIT | PERFIL FUERZA-VELOCIDAD & 1RM ESTIMADO (ENCODER LINEAL ADR)</h3>
           <p class="text-[11px] text-[#8E9097]">CENTRO DE ENTRENAMIENTO — VELOCIDAD CONCÉNTRICA, CARGA Y ZONAS DE ENTRENAMIENTO</p>
-          <p class="text-[10px] text-[#CEA549] mt-0.5 font-medium">REFERENCIAS CIENTÍFICAS: González-Badillo & Sánchez-Medina (2010), Amador García-Ramos, Verkhoshansky</p>
+          <p class="text-[10px] text-[#CEA746] mt-0.5 font-medium">REFERENCIAS CIENTÍFICAS: González-Badillo & Sánchez-Medina (2010), Amador García-Ramos, Verkhoshansky</p>
         </div>
 
         <div class="bg-white border border-[#E2DFD8] rounded-b-md shadow-2xs overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs border-collapse min-w-[800px]">
               <thead>
-                <tr class="bg-[#24262B] text-white border-b border-[#191A1D]">
+                <tr class="bg-[#24262B] text-white border-b border-[#232321]">
                   <th class="py-2.5 px-3 font-bold border-r border-[#34373F]">Ejercicio Evaluado</th>
                   <th class="py-2.5 px-3 font-bold border-r border-[#34373F] text-center w-[120px]">Carga (kg)</th>
                   <th class="py-2.5 px-3 font-bold border-r border-[#34373F] text-center w-[120px]">VMP (m/s)</th>
@@ -1665,7 +1665,7 @@ async function downloadPdf() {
 
               <tbody class="divide-y divide-[#ECE8E1]">
                 <tr class="hover:bg-slate-50">
-                  <td class="py-2.5 px-3 font-bold text-[#191A1D] border-r border-[#ECE8E1]">SENTADILLA LIBRE (Encoder ADR)</td>
+                  <td class="py-2.5 px-3 font-bold text-[#232321] border-r border-[#ECE8E1]">SENTADILLA LIBRE (Encoder ADR)</td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-center">
                     <input v-model.number="adrSquatLoad" type="number" class="w-18 h-7 text-center font-bold border border-[#CBD5E1] rounded text-xs" />
                   </td>
@@ -1686,7 +1686,7 @@ async function downloadPdf() {
                 </tr>
 
                 <tr class="hover:bg-slate-50">
-                  <td class="py-2.5 px-3 font-bold text-[#191A1D] border-r border-[#ECE8E1]">PRESS BANCA (Encoder ADR)</td>
+                  <td class="py-2.5 px-3 font-bold text-[#232321] border-r border-[#ECE8E1]">PRESS BANCA (Encoder ADR)</td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-center">
                     <input v-model.number="adrBenchLoad" type="number" class="w-18 h-7 text-center font-bold border border-[#CBD5E1] rounded text-xs" />
                   </td>
@@ -1707,7 +1707,7 @@ async function downloadPdf() {
                 </tr>
 
                 <tr class="hover:bg-slate-50">
-                  <td class="py-2.5 px-3 font-bold text-[#191A1D] border-r border-[#ECE8E1]">PESO MUERTO / HINGE (ADR)</td>
+                  <td class="py-2.5 px-3 font-bold text-[#232321] border-r border-[#ECE8E1]">PESO MUERTO / HINGE (ADR)</td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-center">
                     <input v-model.number="adrDeadliftLoad" type="number" class="w-18 h-7 text-center font-bold border border-[#CBD5E1] rounded text-xs" />
                   </td>
@@ -1728,7 +1728,7 @@ async function downloadPdf() {
                 </tr>
 
                 <tr class="hover:bg-slate-50">
-                  <td class="py-2.5 px-3 font-bold text-[#191A1D] border-r border-[#ECE8E1]">DOMINADAS LASTRADAS (ADR)</td>
+                  <td class="py-2.5 px-3 font-bold text-[#232321] border-r border-[#ECE8E1]">DOMINADAS LASTRADAS (ADR)</td>
                   <td class="py-2 px-3 border-r border-[#ECE8E1] text-center">
                     <input v-model.number="adrPullupLoad" type="number" class="w-18 h-7 text-center font-bold border border-[#CBD5E1] rounded text-xs" />
                   </td>
@@ -1754,12 +1754,12 @@ async function downloadPdf() {
 
         <!-- Reference Table Below -->
         <div class="bg-white border border-[#E2DFD8] rounded-md shadow-2xs overflow-hidden">
-          <div class="bg-[#191A1D] text-white px-4 py-2 text-xs font-bold tracking-wider border-l-4 border-[#CEA549]">
+          <div class="bg-[#232321] text-white px-4 py-2 text-xs font-bold tracking-wider border-l-4 border-[#CEA746]">
             TABLA DE REFERENCIA CIENTÍFICA — ZONAS DE ENTRENAMIENTO SEGÚN VELOCIDAD CONCÉNTRICA
           </div>
           <table class="w-full text-left text-xs border-collapse">
             <thead>
-              <tr class="bg-slate-100 text-[#191A1D] border-b border-slate-200 font-bold">
+              <tr class="bg-slate-100 text-[#232321] border-b border-slate-200 font-bold">
                 <th class="py-2 px-3 border-r border-slate-200">Zona de Entrenamiento</th>
                 <th class="py-2 px-3 border-r border-slate-200">Velocidad Conc. (m/s)</th>
                 <th class="py-2 px-3 border-r border-slate-200">% 1RM Estimado</th>
@@ -1805,7 +1805,7 @@ async function downloadPdf() {
       <!-- SHEET 5: Referencias y Baremos M-F                                 -->
       <!-- ------------------------------------------------------------------ -->
       <div v-if="exporting || activeTab === 5" v-show="activeTab === 5" class="space-y-6">
-        <div class="bg-[#191A1D] text-white p-3 rounded-t-md border-l-4 border-[#CEA549]">
+        <div class="bg-[#232321] text-white p-3 rounded-t-md border-l-4 border-[#CEA746]">
           <h3 class="font-bold text-sm tracking-wide">INVERFIT | COMPENDIO CIENTÍFICO Y NORMAS DE REFERENCIA</h3>
           <p class="text-[11px] text-[#8E9097]">MARCO BIBLIOGRÁFICO DE REFERENCIA (OMS, ACSM, EWGSOP2, VALD, BOSCO, BADILLO)</p>
         </div>
@@ -1823,49 +1823,49 @@ async function downloadPdf() {
             </thead>
             <tbody class="divide-y divide-[#ECE8E1] text-slate-700">
               <tr>
-                <td class="py-2.5 px-3 font-bold text-[#191A1D] border-r border-[#ECE8E1]">Índice de Masa Corporal (IMC)</td>
+                <td class="py-2.5 px-3 font-bold text-[#232321] border-r border-[#ECE8E1]">Índice de Masa Corporal (IMC)</td>
                 <td class="py-2 px-3 border-r border-[#ECE8E1] font-mono text-slate-600">OMS (2024)</td>
                 <td class="py-2 px-3 border-r border-[#ECE8E1]">Normopeso: 18.5 - 24.9 kg/m²</td>
                 <td class="py-2 px-3 border-r border-[#ECE8E1]">Normopeso: 18.5 - 24.9 kg/m²</td>
                 <td class="py-2 px-3">Clasificación metabólica trimestral</td>
               </tr>
               <tr>
-                <td class="py-2.5 px-3 font-bold text-[#191A1D] border-r border-[#ECE8E1]">Presión Arterial en Reposo</td>
+                <td class="py-2.5 px-3 font-bold text-[#232321] border-r border-[#ECE8E1]">Presión Arterial en Reposo</td>
                 <td class="py-2 px-3 border-r border-[#ECE8E1] font-mono text-slate-600">AHA / ACC (2017)</td>
                 <td class="py-2 px-3 border-r border-[#ECE8E1]">Normal: &lt; 120 / 80 mmHg</td>
                 <td class="py-2 px-3 border-r border-[#ECE8E1]">Normal: &lt; 120 / 80 mmHg</td>
                 <td class="py-2 px-3">Filtro de seguridad previo al esfuerzo</td>
               </tr>
               <tr>
-                <td class="py-2.5 px-3 font-bold text-[#191A1D] border-r border-[#ECE8E1]">Porcentaje de Grasa Corporal</td>
+                <td class="py-2.5 px-3 font-bold text-[#232321] border-r border-[#ECE8E1]">Porcentaje de Grasa Corporal</td>
                 <td class="py-2 px-3 border-r border-[#ECE8E1] font-mono text-slate-600">ACSM (11th Ed.)</td>
                 <td class="py-2 px-3 border-r border-[#ECE8E1]">Saludable (20-39a): 11.0% - 21.0%</td>
                 <td class="py-2 px-3 border-r border-[#ECE8E1]">Saludable (20-39a): 15.0% - 24.0%</td>
                 <td class="py-2 px-3">Composición corporal y salud metabólica</td>
               </tr>
               <tr>
-                <td class="py-2.5 px-3 font-bold text-[#191A1D] border-r border-[#ECE8E1]">Fuerza Prensil (Dinamometría)</td>
+                <td class="py-2.5 px-3 font-bold text-[#232321] border-r border-[#ECE8E1]">Fuerza Prensil (Dinamometría)</td>
                 <td class="py-2 px-3 border-r border-[#ECE8E1] font-mono text-slate-600">EWGSOP2 / Bohannon</td>
                 <td class="py-2 px-3 border-r border-[#ECE8E1] font-bold text-emerald-800">Normal / Saludable: &gt; 30 kg</td>
                 <td class="py-2 px-3 border-r border-[#ECE8E1] font-bold text-emerald-800">Normal / Saludable: &gt; 20 kg</td>
                 <td class="py-2 px-3">Marcador de fuerza global y sarcopenia</td>
               </tr>
               <tr>
-                <td class="py-2.5 px-3 font-bold text-[#191A1D] border-r border-[#ECE8E1]">Perfil Fuerza-Velocidad (1RM)</td>
+                <td class="py-2.5 px-3 font-bold text-[#232321] border-r border-[#ECE8E1]">Perfil Fuerza-Velocidad (1RM)</td>
                 <td class="py-2 px-3 border-r border-[#ECE8E1] font-mono text-slate-600">González-Badillo (2010)</td>
                 <td class="py-2 px-3 border-r border-[#ECE8E1]">Velocidad teórica 1RM: ~0.30 m/s</td>
                 <td class="py-2 px-3 border-r border-[#ECE8E1]">Velocidad teórica 1RM: ~0.30 m/s</td>
                 <td class="py-2 px-3">Control de cargas y zonas de potencia</td>
               </tr>
               <tr>
-                <td class="py-2.5 px-3 font-bold text-[#191A1D] border-r border-[#ECE8E1]">Batería de Saltabilidad (SJ/CMJ/DJ)</td>
+                <td class="py-2.5 px-3 font-bold text-[#232321] border-r border-[#ECE8E1]">Batería de Saltabilidad (SJ/CMJ/DJ)</td>
                 <td class="py-2 px-3 border-r border-[#ECE8E1] font-mono text-slate-600">Carmelo Bosco (1983)</td>
                 <td class="py-2 px-3 border-r border-[#ECE8E1]">CMJ Normal: 29 - 38 cm</td>
                 <td class="py-2 px-3 border-r border-[#ECE8E1]">CMJ Normal: 24 - 31 cm</td>
                 <td class="py-2 px-3">Cuantificación de capacidad reactiva</td>
               </tr>
               <tr>
-                <td class="py-2.5 px-3 font-bold text-[#191A1D] border-r border-[#ECE8E1]">Fuerza Isométrica IMTP & FIM</td>
+                <td class="py-2.5 px-3 font-bold text-[#232321] border-r border-[#ECE8E1]">Fuerza Isométrica IMTP & FIM</td>
                 <td class="py-2 px-3 border-r border-[#ECE8E1] font-mono text-slate-600">VALD Performance / Stone</td>
                 <td class="py-2 px-3 border-r border-[#ECE8E1]">IMTP Relativo: 32 - 42 N/kg</td>
                 <td class="py-2 px-3 border-r border-[#ECE8E1]">IMTP Relativo: 28 - 36 N/kg</td>
@@ -1880,10 +1880,10 @@ async function downloadPdf() {
       <!-- SHEET 6: Seguimiento Histórico                                     -->
       <!-- ------------------------------------------------------------------ -->
       <div v-if="exporting || activeTab === 6" v-show="activeTab === 6" class="space-y-6">
-        <div class="bg-[#191A1D] text-white p-3 rounded-t-md border-l-4 border-[#CEA549]">
+        <div class="bg-[#232321] text-white p-3 rounded-t-md border-l-4 border-[#CEA746]">
           <h3 class="font-bold text-sm tracking-wide">INVERFIT | REGISTRO EVOLUTIVO</h3>
           <p class="text-[11px] text-[#8E9097]">CENTRO DE ENTRENAMIENTO — SEGUIMIENTO & PROTOCOLO CLÍNICO-DEPORTIVO (OMS / ACSM)</p>
-          <p class="text-[10px] text-[#CEA549] mt-0.5 font-medium">CONTROL HISTÓRICO DE EVALUACIONES</p>
+          <p class="text-[10px] text-[#CEA746] mt-0.5 font-medium">CONTROL HISTÓRICO DE EVALUACIONES</p>
         </div>
 
         <div class="bg-white border border-[#E2DFD8] rounded-b-md shadow-2xs overflow-hidden">
@@ -1904,7 +1904,7 @@ async function downloadPdf() {
             <tbody class="divide-y divide-[#ECE8E1]">
               <tr v-for="ev in tracking" :key="ev.id" class="hover:bg-slate-50">
                 <td class="py-2 px-3 border-r border-[#ECE8E1] font-mono text-slate-500">V{{ ev.version ?? 1 }}</td>
-                <td class="py-2 px-3 border-r border-[#ECE8E1] font-bold text-[#191A1D]">{{ ev.studentName }}</td>
+                <td class="py-2 px-3 border-r border-[#ECE8E1] font-bold text-[#232321]">{{ ev.studentName }}</td>
                 <td class="py-2 px-3 border-r border-[#ECE8E1] text-center font-mono">{{ ev.workbookData?.studentCustomGender || '—' }}</td>
                 <td class="py-2 px-3 border-r border-[#ECE8E1] text-center">{{ ev.date }}</td>
                 <td class="py-2 px-3 border-r border-[#ECE8E1] text-center font-bold">{{ ev.anthropometry?.weightKg ?? '—' }}</td>
@@ -1928,22 +1928,22 @@ async function downloadPdf() {
     <!-- ==================================================================== -->
     <!-- 4. BOTTOM STATUS BAR                                                 -->
     <!-- ==================================================================== -->
-    <div class="bg-[#191A1D] text-[#8E9097] px-4 py-2.5 border-t border-[#282A30] text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+    <div class="bg-[#232321] text-[#8E9097] px-4 py-2.5 border-t border-[#282A30] text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
       <div class="flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-[#CEA549]"></span>
+        <span class="w-2 h-2 rounded-full bg-[#CEA746]"></span>
         <span class="text-white font-semibold">Evaluación Oficial Activa</span>
         <span class="text-[#3A3D46]">|</span>
         <span class="text-[#8E9097]">Guarda los cambios antes de salir</span>
       </div>
 
       <div class="flex items-center gap-3">
-        <span class="text-[11px] text-[#CEA549] font-mono font-bold">
+        <span class="text-[11px] text-[#CEA746] font-mono font-bold">
           {{ sheetTabs[activeTab].shortName }}
         </span>
         <button
           @click="handleSaveWorkbook"
           :disabled="locked || !currentStudent"
-          class="px-3 py-1 bg-[#CEA549] hover:bg-[#BA923B] text-[#0B0B0D] rounded text-xs font-bold transition-colors cursor-pointer shadow-xs"
+          class="px-3 py-1 bg-[#CEA746] hover:bg-[#BA923B] text-[#0B0B0D] rounded text-xs font-bold transition-colors cursor-pointer shadow-xs"
         >
           {{ isSaving ? 'Guardando...' : historical ? 'Solo lectura' : selected ? 'Guardar corrección' : 'Guardar ficha' }}
         </button>

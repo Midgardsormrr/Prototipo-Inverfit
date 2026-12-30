@@ -307,7 +307,7 @@ function handleAddStudentFromBlock(block: ScheduleBlock) {
     <!-- Header -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
       <div>
-        <h1 class="text-[26px] font-bold text-[#191A1D] tracking-tight">Horario Semanal INVERFIT</h1>
+        <h1 class="text-[26px] font-bold text-[#232321] tracking-tight">Horario Semanal INVERFIT</h1>
         <p class="text-[14px] text-[#6B6D74] mt-0.5">
           Lunes a Viernes 06:30 a 22:00 hrs (9 bloques de 75 min) · Sábados Evaluaciones 06:30 a 13:00 hrs · Haz clic en cualquier bloque para agendar o ver alumnos
         </p>
@@ -318,7 +318,7 @@ function handleAddStudentFromBlock(block: ScheduleBlock) {
         <button
           @click="refreshAgenda"
           :disabled="isRefreshing"
-          class="h-[38px] px-3.5 bg-white border border-[#DCD8CF] hover:bg-[#FAF9F6] text-[#191A1D] rounded-[6px] text-[13px] font-semibold transition-all flex items-center gap-2 cursor-pointer shadow-2xs disabled:opacity-50"
+          class="h-[38px] px-3.5 bg-white border border-[#DCD8CF] hover:bg-[#FAF9F6] text-[#232321] rounded-[6px] text-[13px] font-semibold transition-all flex items-center gap-2 cursor-pointer shadow-2xs disabled:opacity-50"
           title="Recargar sesiones de la semana"
         >
           <RefreshCw class="w-4 h-4 text-[#8C6B1B]" :class="{ 'animate-spin': isRefreshing }" />
@@ -347,17 +347,17 @@ function handleAddStudentFromBlock(block: ScheduleBlock) {
     <!-- Toolbar: Week Switcher & Clean Legend -->
     <div class="bg-white rounded-[10px] border border-[#E2DFD8] px-4 py-3 flex flex-wrap items-center justify-between gap-4 shadow-2xs">
       <div class="flex items-center gap-2.5">
-        <span class="px-3 py-1 bg-[#191A1D] border border-[#282A30] rounded-[6px] text-[13px] font-bold text-[#CEA549]">
+        <span class="px-3 py-1 bg-[#232321] border border-[#282A30] rounded-[6px] text-[13px] font-bold text-[#CEA746]">
           {{ weekOffsetLabel }}
         </span>
 
-        <span class="text-sm font-bold text-[#191A1D] px-1">
+        <span class="text-sm font-bold text-[#232321] px-1">
           {{ weekRangeLabel }}
         </span>
 
         <button
           @click="resetWeek"
-          class="h-[32px] px-3 bg-white border border-[#DCD8CF] hover:bg-[#FAF9F6] rounded-[6px] text-[12px] font-semibold text-[#191A1D] transition-colors cursor-pointer"
+          class="h-[32px] px-3 bg-white border border-[#DCD8CF] hover:bg-[#FAF9F6] rounded-[6px] text-[12px] font-semibold text-[#232321] transition-colors cursor-pointer"
         >
           Hoy
         </button>
@@ -365,14 +365,14 @@ function handleAddStudentFromBlock(block: ScheduleBlock) {
         <div class="flex items-center border border-[#DCD8CF] rounded-[6px] overflow-hidden bg-white">
           <button
             @click="prevWeek"
-            class="h-[32px] px-3 hover:bg-[#FAF9F6] text-[#191A1D] text-sm border-r border-[#DCD8CF] transition-colors cursor-pointer"
+            class="h-[32px] px-3 hover:bg-[#FAF9F6] text-[#232321] text-sm border-r border-[#DCD8CF] transition-colors cursor-pointer"
             title="Semana anterior"
           >
             ‹
           </button>
           <button
             @click="nextWeek"
-            class="h-[32px] px-3 hover:bg-[#FAF9F6] text-[#191A1D] text-sm transition-colors cursor-pointer"
+            class="h-[32px] px-3 hover:bg-[#FAF9F6] text-[#232321] text-sm transition-colors cursor-pointer"
             title="Semana siguiente"
           >
             ›
@@ -387,7 +387,7 @@ function handleAddStudentFromBlock(block: ScheduleBlock) {
       <!-- Clean Legend -->
       <div class="flex items-center gap-5 text-xs text-[#6B6D74]">
         <div class="flex items-center gap-1.5">
-          <span class="w-2.5 h-2.5 rounded-full bg-[#191A1D] border border-[#CEA549]"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-[#232321] border border-[#CEA746]"></span>
           <span>Bloque con alumnos (1 a 3)</span>
         </div>
         <div class="flex items-center gap-1.5">
@@ -395,7 +395,7 @@ function handleAddStudentFromBlock(block: ScheduleBlock) {
           <span>Bloque disponible (0/3)</span>
         </div>
         <div class="flex items-center gap-1.5">
-          <span class="w-2.5 h-2.5 rounded-full bg-[#CEA549]"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-[#CEA746]"></span>
           <span>Evaluaciones (Sábados)</span>
         </div>
       </div>
@@ -412,7 +412,7 @@ function handleAddStudentFromBlock(block: ScheduleBlock) {
           class="flex flex-col rounded-lg border transition-all overflow-hidden min-h-[460px]"
           :class="[
             selectedDay === dayInfo.day
-              ? 'border-[#CEA549] ring-2 ring-[#CEA549]/20 bg-[#FAF9F6]/40'
+              ? 'border-[#CEA746] ring-2 ring-[#CEA746]/20 bg-[#FAF9F6]/40'
               : 'border-[#E2DFD8] hover:border-[#DCD8CF] bg-white'
           ]"
         >
@@ -420,7 +420,7 @@ function handleAddStudentFromBlock(block: ScheduleBlock) {
           <div
             class="p-3 border-b transition-colors flex flex-col gap-1"
             :class="[
-              selectedDay === dayInfo.day ? 'bg-[#191A1D] text-white' : 'bg-[#FAF9F6] text-[#191A1D]'
+              selectedDay === dayInfo.day ? 'bg-[#232321] text-white' : 'bg-[#FAF9F6] text-[#232321]'
             ]"
           >
             <div class="flex items-center justify-between">
@@ -429,13 +429,13 @@ function handleAddStudentFromBlock(block: ScheduleBlock) {
               </span>
               <span
                 v-if="dayInfo.day === 'Sáb'"
-                class="px-1.5 py-0.2 bg-[#CEA549]/20 text-[#8C6B1B] text-[9px] font-bold rounded border border-[#CEA549]/30"
+                class="px-1.5 py-0.2 bg-[#CEA746]/20 text-[#8C6B1B] text-[9px] font-bold rounded border border-[#CEA746]/30"
               >
                 Evaluaciones
               </span>
               <span
                 v-else-if="dayInfo.isToday"
-                class="px-1.5 py-0.2 bg-[#CEA549] text-[#0B0B0D] text-[10px] font-bold rounded"
+                class="px-1.5 py-0.2 bg-[#CEA746] text-[#0B0B0D] text-[10px] font-bold rounded"
               >
                 Hoy
               </span>
@@ -456,7 +456,7 @@ function handleAddStudentFromBlock(block: ScheduleBlock) {
                 v-if="dayInfo.day !== 'Dom'"
                 class="text-[10px] px-1.5 py-0.2 rounded font-semibold"
                 :class="selectedDay === dayInfo.day
-                  ? 'bg-[#CEA549]/20 text-[#CEA549]'
+                  ? 'bg-[#CEA746]/20 text-[#CEA746]'
                   : 'bg-white border border-[#DCD8CF] text-[#6B6D74]'"
               >
                 {{ getDayStats(dayInfo.day).totalOccupiedCupos }}/{{ getDayStats(dayInfo.day).maxCupos }}
@@ -479,7 +479,7 @@ function handleAddStudentFromBlock(block: ScheduleBlock) {
               class="flex-1 flex flex-col items-center justify-center p-4 text-center text-xs text-[#8E9097] border border-dashed border-[#ECE8E1] rounded bg-[#FAF9F6]/50 min-h-[300px]"
             >
               <Clock class="w-6 h-6 text-[#8E9097] mb-2 opacity-40" />
-              <span class="font-bold text-[#191A1D]">Gimnasio Cerrado</span>
+              <span class="font-bold text-[#232321]">Gimnasio Cerrado</span>
               <span class="text-[11px] text-[#8E9097] mt-1">Día de descanso semanal</span>
             </div>
 
@@ -498,13 +498,13 @@ function handleAddStudentFromBlock(block: ScheduleBlock) {
                   :class="[
                     slot.isException
                       ? 'bg-amber-50/80 border-amber-300 hover:border-amber-500'
-                      : 'bg-white border-[#DCD8CF] hover:border-[#CEA549] hover:shadow-xs'
+                      : 'bg-white border-[#DCD8CF] hover:border-[#CEA746] hover:shadow-xs'
                   ]"
                 >
                   <!-- Time & Duration -->
                   <div class="flex items-center justify-between">
-                    <span class="text-[11px] font-bold text-[#191A1D] flex items-center gap-1">
-                      <Clock class="w-3 h-3 text-[#CEA549]" />
+                    <span class="text-[11px] font-bold text-[#232321] flex items-center gap-1">
+                      <Clock class="w-3 h-3 text-[#CEA746]" />
                       {{ slot.startTime }} – {{ slot.endTime }}
                     </span>
                     <span class="text-[10px] px-1 rounded font-semibold bg-[#FAF9F6] border border-[#ECE8E1] text-[#6B6D74]">
@@ -516,7 +516,7 @@ function handleAddStudentFromBlock(block: ScheduleBlock) {
                   <div class="flex items-center justify-between mt-1.5 gap-1">
                     <span
                       v-if="slot.isEvaluation"
-                      class="text-[9px] font-bold px-1.5 py-0.2 rounded bg-[#CEA549]/15 text-[#8C6B1B] border border-[#CEA549]/30"
+                      class="text-[9px] font-bold px-1.5 py-0.2 rounded bg-[#CEA746]/15 text-[#8C6B1B] border border-[#CEA746]/30"
                     >
                       Eval
                     </span>
@@ -537,7 +537,7 @@ function handleAddStudentFromBlock(block: ScheduleBlock) {
                   </div>
 
                   <!-- Student names -->
-                  <p class="text-[11px] font-bold text-[#191A1D] truncate leading-tight mt-1.5 group-hover:text-black">
+                  <p class="text-[11px] font-bold text-[#232321] truncate leading-tight mt-1.5 group-hover:text-black">
                     {{ slot.studentNames }}
                   </p>
                 </div>
@@ -546,11 +546,11 @@ function handleAddStudentFromBlock(block: ScheduleBlock) {
                 <div
                   v-else
                   @click.stop="openNewSessionModal(dayInfo.day, slot.startTime, dayInfo.dateStr)"
-                  class="p-2.5 rounded-lg border border-dashed border-[#DCD8CF] bg-[#FAF9F6]/60 hover:bg-white hover:border-[#CEA549] text-left cursor-pointer group transition-all"
+                  class="p-2.5 rounded-lg border border-dashed border-[#DCD8CF] bg-[#FAF9F6]/60 hover:bg-white hover:border-[#CEA746] text-left cursor-pointer group transition-all"
                 >
                   <div class="flex items-center justify-between">
-                    <span class="text-[11px] font-medium text-[#6B6D74] group-hover:text-[#191A1D] flex items-center gap-1">
-                      <Clock class="w-3 h-3 text-[#8E9097] group-hover:text-[#CEA549]" />
+                    <span class="text-[11px] font-medium text-[#6B6D74] group-hover:text-[#232321] flex items-center gap-1">
+                      <Clock class="w-3 h-3 text-[#8E9097] group-hover:text-[#CEA746]" />
                       {{ slot.startTime }} – {{ slot.endTime }}
                     </span>
                     <span class="text-[9px] px-1.5 py-0.2 rounded font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
@@ -560,7 +560,7 @@ function handleAddStudentFromBlock(block: ScheduleBlock) {
 
                   <div class="flex items-center justify-between mt-1 text-[11px] text-[#8E9097] group-hover:text-[#8C6B1B]">
                     <span>Disponible</span>
-                    <span class="font-bold flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity text-[#CEA549]">
+                    <span class="font-bold flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity text-[#CEA746]">
                       <Plus class="w-3 h-3" /> Agendar
                     </span>
                   </div>

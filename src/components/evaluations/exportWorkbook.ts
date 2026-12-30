@@ -15,7 +15,7 @@ function snapshot(source: HTMLElement) {
     fields[i]!.replaceWith(value)
   })
   for (const sheet of copy.children) (sheet as HTMLElement).style.display = 'block'
-  Object.assign(copy.style, { position: 'fixed', left: '-12000px', top: '0', width: '1120px', padding: '0', color: '#191A1D' })
+  Object.assign(copy.style, { position: 'fixed', left: '-12000px', top: '0', width: '1120px', padding: '0', color: '#232321' })
   copy.inert = true
   return copy
 }
@@ -32,7 +32,7 @@ export async function exportWorkbook(source: HTMLElement, titles: string[], stud
       const canvas = await toCanvas(sheet, { pixelRatio: 2, backgroundColor: '#FAF9F6', skipFonts: true })
       if (!canvas.height || !canvas.width) throw new Error('Hoja vacía')
       if (index) pdf.addPage()
-      pdf.setTextColor('#191A1D').setFontSize(11).text(title, 10, 12)
+      pdf.setTextColor('#232321').setFontSize(11).text(title, 10, 12)
       pdf.setFontSize(9).text(student, 10, 19, { maxWidth: 185 })
       const scale = Math.min(190 / canvas.width, 255 / canvas.height)
       pdf.addImage(canvas.toDataURL('image/jpeg', 0.95), 'JPEG', 10, 26, canvas.width * scale, canvas.height * scale)

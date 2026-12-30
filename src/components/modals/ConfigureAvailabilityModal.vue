@@ -219,12 +219,12 @@ async function handleSave() {
       <!-- Header -->
       <div class="px-6 py-4 border-b border-[#E2DFD8] flex items-center justify-between bg-[#FAF9F6]">
         <div>
-          <h2 class="text-lg font-bold text-[#191A1D]">Configurar Disponibilidad del Entrenador</h2>
+          <h2 class="text-lg font-bold text-[#232321]">Configurar Disponibilidad del Entrenador</h2>
           <p class="text-xs text-[#6B6D74] mt-0.5">Establece manualmente los días e intervalos horarios en que trabajas.</p>
         </div>
         <button
           @click="emit('close')"
-          class="text-[#8E9097] hover:text-[#191A1D] text-xl font-light w-8 h-8 rounded-full flex items-center justify-center hover:bg-[#F5F3EE] transition-colors"
+          class="text-[#8E9097] hover:text-[#232321] text-xl font-light w-8 h-8 rounded-full flex items-center justify-center hover:bg-[#F5F3EE] transition-colors"
         >
           ✕
         </button>
@@ -257,8 +257,8 @@ async function handleSave() {
         <!-- Pablo's Standard Template Banner & Quick Action -->
         <div class="p-3.5 bg-[#FAF6EC] border border-[#E8DEC7] rounded-xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <span class="text-xs font-bold text-[#191A1D] flex items-center gap-1.5">
-              <Sparkles class="w-3.5 h-3.5 text-[#CEA549]" />
+            <span class="text-xs font-bold text-[#232321] flex items-center gap-1.5">
+              <Sparkles class="w-3.5 h-3.5 text-[#CEA746]" />
               Plantilla Semanal Oficial INVERFIT (Pablo)
             </span>
             <p class="text-[11px] text-[#6B6D74] mt-0.5">
@@ -268,7 +268,7 @@ async function handleSave() {
           <button
             type="button"
             @click="applyPabloTemplate"
-            class="px-3 py-1.5 bg-[#CEA549] hover:bg-[#BA923B] text-[#0B0B0D] text-xs font-bold rounded-md transition-colors cursor-pointer shadow-xs self-start sm:self-auto flex items-center gap-1.5"
+            class="px-3 py-1.5 bg-[#CEA746] hover:bg-[#BA923B] text-[#0B0B0D] text-xs font-bold rounded-md transition-colors cursor-pointer shadow-xs self-start sm:self-auto flex items-center gap-1.5"
           >
             <Sparkles class="w-3.5 h-3.5" />
             Aplicar plantilla
@@ -289,8 +289,8 @@ async function handleSave() {
               class="py-2.5 rounded-md text-xs font-bold transition-all flex flex-col items-center gap-1 cursor-pointer"
               :class="[
                 activeDay === day
-                  ? 'bg-[#191A1D] text-[#CEA549] shadow-xs'
-                  : 'text-[#6B6D74] hover:bg-white hover:text-[#191A1D]'
+                  ? 'bg-[#232321] text-[#CEA746] shadow-xs'
+                  : 'text-[#6B6D74] hover:bg-white hover:text-[#232321]'
               ]"
             >
               <span>{{ day }}</span>
@@ -307,11 +307,11 @@ async function handleSave() {
         <div class="p-5 bg-[#FAF9F6] border border-[#E2DFD8] rounded-xl space-y-4">
           <div class="flex items-center justify-between border-b pb-3 border-[#ECE8E1]">
             <div class="flex items-center gap-3">
-              <span class="px-2.5 py-1 bg-[#191A1D] text-[#CEA549] text-xs font-bold rounded">
+              <span class="px-2.5 py-1 bg-[#232321] text-[#CEA746] text-xs font-bold rounded">
                 {{ activeDay }}
               </span>
               <div>
-                <h3 class="text-sm font-bold text-[#191A1D]">
+                <h3 class="text-sm font-bold text-[#232321]">
                   {{ currentDayAvail.enabled ? 'Día con disponibilidad activa' : 'Sin disponibilidad para este día' }}
                 </h3>
                 <p class="text-[11px] text-[#8E9097]">
@@ -327,7 +327,7 @@ async function handleSave() {
               class="px-3 py-1.5 text-xs font-bold rounded transition-colors cursor-pointer"
               :class="currentDayAvail.enabled
                 ? 'bg-[#E6F4EA] text-[#137333] hover:bg-rose-100 hover:text-rose-800'
-                : 'bg-[#191A1D] text-[#CEA549] hover:bg-[#24262B]'"
+                : 'bg-[#232321] text-[#CEA746] hover:bg-[#24262B]'"
             >
               {{ currentDayAvail.enabled ? '✓ Disponible (clic para desactivar)' : '+ Habilitar día' }}
             </button>
@@ -337,7 +337,7 @@ async function handleSave() {
           <div v-if="currentDayAvail.enabled" class="space-y-3">
             <div class="flex items-center justify-between">
               <label class="text-xs font-bold text-[#6B6D74] uppercase tracking-wider flex items-center gap-1.5">
-                <Clock class="w-3.5 h-3.5 text-[#CEA549]" />
+                <Clock class="w-3.5 h-3.5 text-[#CEA746]" />
                 Intervalos Horarios de Atención
               </label>
 
@@ -365,7 +365,7 @@ async function handleSave() {
                     <input
                       v-model="interval.startTime"
                       type="time"
-                      class="px-2.5 py-1.5 border border-[#DCD8CF] rounded text-xs font-bold text-[#191A1D] bg-[#FAF9F6] focus:outline-none focus:border-[#CEA549] focus:bg-white"
+                      class="px-2.5 py-1.5 border border-[#DCD8CF] rounded text-xs font-bold text-[#232321] bg-[#FAF9F6] focus:outline-none focus:border-[#CEA746] focus:bg-white"
                       required
                     />
                   </div>
@@ -375,7 +375,7 @@ async function handleSave() {
                     <input
                       v-model="interval.endTime"
                       type="time"
-                      class="px-2.5 py-1.5 border border-[#DCD8CF] rounded text-xs font-bold text-[#191A1D] bg-[#FAF9F6] focus:outline-none focus:border-[#CEA549] focus:bg-white"
+                      class="px-2.5 py-1.5 border border-[#DCD8CF] rounded text-xs font-bold text-[#232321] bg-[#FAF9F6] focus:outline-none focus:border-[#CEA746] focus:bg-white"
                       required
                     />
                   </div>
@@ -398,7 +398,7 @@ async function handleSave() {
               <button
                 type="button"
                 @click="copyToWeekdays"
-                class="text-xs font-bold text-[#191A1D] hover:text-[#CEA549] flex items-center gap-1.5 transition-colors cursor-pointer underline"
+                class="text-xs font-bold text-[#232321] hover:text-[#CEA746] flex items-center gap-1.5 transition-colors cursor-pointer underline"
               >
                 <Copy class="w-3.5 h-3.5" />
                 Copiar a todos los días hábiles (Lun a Vie)
@@ -417,7 +417,7 @@ async function handleSave() {
         <button
           type="button"
           @click="emit('close')"
-          class="px-4 py-2 border border-[#DCD8CF] rounded-md text-sm text-[#6B6D74] hover:bg-[#F5F3EE] hover:text-[#191A1D] font-medium transition-colors cursor-pointer"
+          class="px-4 py-2 border border-[#DCD8CF] rounded-md text-sm text-[#6B6D74] hover:bg-[#F5F3EE] hover:text-[#232321] font-medium transition-colors cursor-pointer"
         >
           Cancelar
         </button>
@@ -425,7 +425,7 @@ async function handleSave() {
           type="button"
           @click="handleSave"
           :disabled="isSubmitting"
-          class="px-5 py-2 bg-[#CEA549] hover:bg-[#BA923B] text-[#0B0B0D] rounded-md text-sm font-bold transition-all shadow-xs cursor-pointer disabled:opacity-50 flex items-center gap-2"
+          class="px-5 py-2 bg-[#CEA746] hover:bg-[#BA923B] text-[#0B0B0D] rounded-md text-sm font-bold transition-all shadow-xs cursor-pointer disabled:opacity-50 flex items-center gap-2"
         >
           <Check class="w-4 h-4" />
           {{ isSubmitting ? 'Guardando...' : 'Guardar Disponibilidad' }}

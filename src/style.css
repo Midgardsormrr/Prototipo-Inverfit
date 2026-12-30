@@ -2,22 +2,26 @@
 
 :root {
   --brand-black: #0B0B0D;
-  --brand-charcoal: #191A1D;
+  --brand-charcoal: #232321;
   --brand-charcoal-light: #24262B;
   --brand-charcoal-border: #282A30;
-  --brand-gold: #CEA549;
+  --brand-gold: #CEA746;
   --brand-gold-hover: #BA923B;
-  --brand-gold-subtle: rgba(206, 165, 73, 0.12);
-  --brand-gold-border: rgba(206, 165, 73, 0.35);
+  --brand-gold-subtle: rgba(206, 167, 70, 0.12);
+  --brand-gold-border: rgba(206, 167, 70, 0.35);
 
   --surface-background: #F5F3EE;
   --surface-card: #FFFFFF;
   --surface-border: #E2DFD8;
   --surface-border-subtle: #ECE8E1;
 
-  --text-main: #191A1D;
+  --text-main: #232321;
   --text-muted: #6B6D74;
   --text-subtle: #989AA0;
+}
+
+@theme {
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
@@ -26,8 +30,8 @@
   }
 
   body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    color: #191A1D;
+    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: #232321;
     background-color: #F5F3EE;
     margin: 0;
     padding: 0;
@@ -48,6 +52,6 @@
     border-radius: 3px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #CEA549;
+    background: #CEA746;
   }
 }

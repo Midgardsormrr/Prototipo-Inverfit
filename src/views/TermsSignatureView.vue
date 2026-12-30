@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import { CheckCircle2, RotateCcw, PenLine } from 'lucide-vue-next'
+import BrandLogo from '@/components/brand/BrandLogo.vue'
 import { contractService } from '@/services/contracts'
 
 const token = window.location.hash.slice(1)
@@ -39,7 +40,7 @@ function draw(e: PointerEvent) {
   const ctx = pad.getContext('2d')!
   ctx.lineCap = 'round'
   ctx.lineWidth = 4
-  ctx.strokeStyle = '#191A1D'
+  ctx.strokeStyle = '#232321'
   ctx.beginPath()
   ctx.moveTo(previous.x,previous.y)
   ctx.lineTo(x,y)
@@ -70,8 +71,8 @@ async function submit() {
 
 <template>
   <main class="w-full max-w-2xl mx-auto px-3 py-6 sm:py-12">
-    <header class="bg-[#191A1D] border-b-4 border-[#CEA549] rounded-t-xl flex justify-between items-center p-5 text-white">
-      <span class="italic font-black tracking-wide text-xl">INVERFIT<span class="text-[#CEA549]"> ❯❯</span></span>
+    <header class="bg-[#232321] border-b-4 border-[#CEA746] rounded-t-xl flex justify-between items-center p-5 text-white">
+      <BrandLogo variant="dark" :size="28" />
       <span class="text-xs font-semibold text-[#E5C47B]">{{ preview?.document.version }}</span>
     </header>
     <div class="bg-white p-5 sm:p-8 rounded-b-xl shadow-sm space-y-5">
@@ -97,7 +98,7 @@ async function submit() {
           <canvas ref="canvas" width="960" height="320" aria-label="Firma del alumno" class="w-full bg-white border border-stone-300 rounded-md touch-none cursor-crosshair"
             @pointerdown="draw" @pointermove="draw" @lostpointercapture="pointer=undefined" />
         </div>
-        <button type="submit" :disabled="busy || !accepted || !ink" class="flex items-center justify-center gap-2 bg-[#CEA549] py-3 rounded-md w-full font-bold disabled:opacity-50 cursor-pointer">
+        <button type="submit" :disabled="busy || !accepted || !ink" class="flex items-center justify-center gap-2 bg-[#CEA746] py-3 rounded-md w-full font-bold disabled:opacity-50 cursor-pointer">
           <PenLine class="size-4"/>{{ busy ? 'Guardando…' : 'Firmar y aceptar' }}
         </button>
         <p class="text-xs text-stone-500">Este enlace vence el {{ new Date(preview.expires).toLocaleString('es-CL') }}.</p>

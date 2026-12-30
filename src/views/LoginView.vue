@@ -48,8 +48,8 @@ async function handleLogin() {
 <template>
   <div class="min-h-screen bg-[#111215] text-[#FAF9F6] flex flex-col justify-between items-center p-4 sm:p-6 relative overflow-hidden font-sans">
     <!-- Background glow / subtle branding accents -->
-    <div class="absolute -top-40 -left-40 w-96 h-96 bg-[#CEA549]/10 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-[#CEA549]/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -top-40 -left-40 w-96 h-96 bg-[#CEA746]/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-[#CEA746]/10 rounded-full blur-3xl pointer-events-none"></div>
 
     <!-- Header: Simple logo center -->
     <div class="pt-6 sm:pt-10 z-10">
@@ -58,13 +58,13 @@ async function handleLogin() {
 
     <!-- Main Card -->
     <div class="w-full max-w-[440px] z-10 my-auto">
-      <div class="bg-[#191A1D] border border-[#2D3038] rounded-2xl p-6 sm:p-8 shadow-2xl relative">
-        <div class="absolute top-0 left-8 right-8 h-[2px] bg-gradient-to-r from-transparent via-[#CEA549] to-transparent"></div>
+      <div class="bg-[#232321] border border-[#2D3038] rounded-2xl p-6 sm:p-8 shadow-2xl relative">
+        <div class="absolute top-0 left-8 right-8 h-[2px] bg-gradient-to-r from-transparent via-[#CEA746] to-transparent"></div>
 
         <!-- Title -->
         <div class="text-center mb-6">
-          <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[#24262B] border border-[#CEA549]/40 mb-3 shadow-inner">
-            <ShieldCheck class="w-6 h-6 text-[#CEA549]" />
+          <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[#24262B] border border-[#CEA746]/40 mb-3 shadow-inner">
+            <ShieldCheck class="w-6 h-6 text-[#CEA746]" />
           </div>
           <h1 class="text-2xl font-bold tracking-tight text-white">Panel del Entrenador</h1>
           <p class="text-xs text-[#8E9097] mt-1.5">
@@ -81,7 +81,7 @@ async function handleLogin() {
           <button
             type="button"
             @click="fillPabloCredentials"
-            class="text-[#CEA549] hover:underline font-bold text-[11px] cursor-pointer"
+            class="text-[#CEA746] hover:underline font-bold text-[11px] cursor-pointer"
           >
             Autocompletar
           </button>
@@ -90,7 +90,7 @@ async function handleLogin() {
         <!-- Error Alert -->
         <div
           v-if="errorMsg"
-          class="mb-4 p-3 rounded-lg bg-[#FEF7E0]/10 border border-[#CEA549]/40 text-[#CEA549] text-xs flex items-center gap-2"
+          class="mb-4 p-3 rounded-lg bg-[#FEF7E0]/10 border border-[#CEA746]/40 text-[#CEA746] text-xs flex items-center gap-2"
         >
           <AlertCircle class="w-4 h-4 shrink-0" />
           <span>{{ errorMsg }}</span>
@@ -113,7 +113,7 @@ async function handleLogin() {
                 autocomplete="email"
                 required
                 placeholder="pablo@inverfit.cl"
-                class="w-full h-11 pl-10 pr-3.5 bg-[#141518] border border-[#2D3038] rounded-lg text-sm text-white placeholder-[#5A5D66] focus:outline-none focus:border-[#CEA549] focus:ring-1 focus:ring-[#CEA549] transition-all"
+                class="w-full h-11 pl-10 pr-3.5 bg-[#141518] border border-[#2D3038] rounded-lg text-sm text-white placeholder-[#5A5D66] focus:outline-none focus:border-[#CEA746] focus:ring-1 focus:ring-[#CEA746] transition-all"
               />
             </div>
           </div>
@@ -135,7 +135,7 @@ async function handleLogin() {
                 autocomplete="current-password"
                 required
                 placeholder="••••••••••••"
-                class="w-full h-11 pl-10 pr-10 bg-[#141518] border border-[#2D3038] rounded-lg text-sm text-white placeholder-[#5A5D66] focus:outline-none focus:border-[#CEA549] focus:ring-1 focus:ring-[#CEA549] transition-all font-mono"
+                class="w-full h-11 pl-10 pr-10 bg-[#141518] border border-[#2D3038] rounded-lg text-sm text-white placeholder-[#5A5D66] focus:outline-none focus:border-[#CEA746] focus:ring-1 focus:ring-[#CEA746] transition-all font-mono"
               />
               <button
                 type="button"
@@ -154,7 +154,7 @@ async function handleLogin() {
               <input
                 v-model="rememberMe"
                 type="checkbox"
-                class="rounded border-[#2D3038] bg-[#141518] text-[#CEA549] focus:ring-[#CEA549]"
+                class="rounded border-[#2D3038] bg-[#141518] text-[#CEA746] focus:ring-[#CEA746]"
               />
               <span>Recordar sesión</span>
             </label>
@@ -165,7 +165,7 @@ async function handleLogin() {
           <button
             type="submit"
             :disabled="isLoading"
-            class="w-full h-11 mt-2 bg-[#CEA549] hover:bg-[#BA923B] disabled:opacity-50 text-[#0B0B0D] font-bold rounded-lg text-sm transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md hover:shadow-lg active:scale-[0.99]"
+            class="w-full h-11 mt-2 bg-[#CEA746] hover:bg-[#BA923B] disabled:opacity-50 text-[#0B0B0D] font-bold rounded-lg text-sm transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md hover:shadow-lg active:scale-[0.99]"
           >
             <span v-if="isLoading" class="w-4 h-4 border-2 border-black/40 border-t-black rounded-full animate-spin"></span>
             <span v-else>Iniciar Sesión</span>
@@ -177,7 +177,7 @@ async function handleLogin() {
         <div class="mt-6 pt-5 border-t border-[#2D3038] text-center">
           <router-link
             to="/registro-alumno"
-            class="text-xs text-[#8E9097] hover:text-[#CEA549] transition-colors inline-flex items-center gap-1.5"
+            class="text-xs text-[#8E9097] hover:text-[#CEA746] transition-colors inline-flex items-center gap-1.5"
           >
             <span>¿Eres alumno? Ir al registro y consentimiento público</span>
             <ArrowRight class="w-3 h-3" />

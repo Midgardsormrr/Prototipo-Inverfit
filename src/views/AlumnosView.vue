@@ -93,7 +93,7 @@ async function handleDelete(studentId: string, name: string) {
     <!-- Header matching wireframe 03 -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
       <div>
-        <h1 class="text-[26px] font-bold text-[#191A1D] tracking-tight">Alumnos</h1>
+        <h1 class="text-[26px] font-bold text-[#232321] tracking-tight">Alumnos</h1>
         <p class="text-[14px] text-[#6B6D74] mt-0.5">Consulta alumnos, planes y estado de sus membresías.</p>
       </div>
 
@@ -101,7 +101,7 @@ async function handleDelete(studentId: string, name: string) {
         <button
           @click="copyPublicLink"
           title="Copiar enlace de ficha oficial y consentimiento para enviar por WhatsApp"
-          class="h-[40px] px-3.5 bg-white hover:bg-[#FAF9F6] border border-[#DCD8CF] text-[#191A1D] rounded-[6px] text-[13px] font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs hover:border-[#CEA549]"
+          class="h-[40px] px-3.5 bg-white hover:bg-[#FAF9F6] border border-[#DCD8CF] text-[#232321] rounded-[6px] text-[13px] font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs hover:border-[#CEA746]"
         >
           <Check v-if="copiedLink" class="w-4 h-4 text-[#137333]" />
           <Share2 v-else class="w-4 h-4 text-[#8C6B1B]" />
@@ -121,7 +121,7 @@ async function handleDelete(studentId: string, name: string) {
 
         <button
           @click="showRegisterModal = true"
-          class="h-[40px] px-5 bg-[#CEA549] hover:bg-[#BA923B] text-[#0B0B0D] rounded-[6px] text-[14px] font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-xs hover:shadow"
+          class="h-[40px] px-5 bg-[#CEA746] hover:bg-[#BA923B] text-[#0B0B0D] rounded-[6px] text-[14px] font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-xs hover:shadow"
         >
           + Nuevo alumno
         </button>
@@ -156,12 +156,12 @@ async function handleDelete(studentId: string, name: string) {
           v-model="searchName"
           type="text"
           placeholder="⌕  Buscar por nombre..."
-          class="w-full h-[40px] px-3.5 bg-[#FAF9F6] border border-[#DCD8CF] rounded-[6px] text-[13px] text-[#191A1D] placeholder-[#8E9097] focus:outline-none focus:border-[#CEA549] focus:bg-white focus:ring-1 focus:ring-[#CEA549]/30 transition-all"
+          class="w-full h-[40px] px-3.5 bg-[#FAF9F6] border border-[#DCD8CF] rounded-[6px] text-[13px] text-[#232321] placeholder-[#8E9097] focus:outline-none focus:border-[#CEA746] focus:bg-white focus:ring-1 focus:ring-[#CEA746]/30 transition-all"
         />
         <button
           v-if="searchName"
           @click="searchName = ''"
-          class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-[#8E9097] hover:text-[#191A1D]"
+          class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-[#8E9097] hover:text-[#232321]"
         >
           ✕
         </button>
@@ -170,7 +170,7 @@ async function handleDelete(studentId: string, name: string) {
       <div class="flex flex-wrap items-center gap-3 w-full md:w-auto">
         <select
           v-model="selectedStatus"
-          class="h-[40px] px-3.5 bg-[#FAF9F6] border border-[#DCD8CF] rounded-[6px] text-[13px] font-semibold text-[#191A1D] focus:outline-none focus:border-[#CEA549] focus:bg-white focus:ring-1 focus:ring-[#CEA549]/30 transition-all cursor-pointer"
+          class="h-[40px] px-3.5 bg-[#FAF9F6] border border-[#DCD8CF] rounded-[6px] text-[13px] font-semibold text-[#232321] focus:outline-none focus:border-[#CEA746] focus:bg-white focus:ring-1 focus:ring-[#CEA746]/30 transition-all cursor-pointer"
         >
           <option value="">Todos los estados  ▾</option>
           <option value="Activo">Activo</option>
@@ -180,7 +180,7 @@ async function handleDelete(studentId: string, name: string) {
 
         <select
           v-model="selectedFrequency"
-          class="h-[40px] px-3.5 bg-[#FAF9F6] border border-[#DCD8CF] rounded-[6px] text-[13px] font-semibold text-[#191A1D] focus:outline-none focus:border-[#CEA549] focus:bg-white focus:ring-1 focus:ring-[#CEA549]/30 transition-all cursor-pointer"
+          class="h-[40px] px-3.5 bg-[#FAF9F6] border border-[#DCD8CF] rounded-[6px] text-[13px] font-semibold text-[#232321] focus:outline-none focus:border-[#CEA746] focus:bg-white focus:ring-1 focus:ring-[#CEA746]/30 transition-all cursor-pointer"
         >
           <option value="">Todas las frecuencias  ▾</option>
           <option value="1 vez/sem.">1 vez/sem.</option>
@@ -223,7 +223,7 @@ async function handleDelete(studentId: string, name: string) {
             <tr v-if="gymStore.loadingStudents && gymStore.students.length === 0">
               <td colspan="6" class="py-12 text-center text-sm text-[#8E9097]">
                 <div class="flex items-center justify-center gap-2">
-                  <RefreshCw class="w-4 h-4 animate-spin text-[#CEA549]" />
+                  <RefreshCw class="w-4 h-4 animate-spin text-[#CEA746]" />
                   <span>Cargando alumnos desde {{ gymStore.dataSource === 'api' ? 'MongoDB...' : 'localStorage...' }}</span>
                 </div>
               </td>
@@ -247,14 +247,14 @@ async function handleDelete(studentId: string, name: string) {
               @click="goToProfile(student.id)"
             >
               <!-- Alumno -->
-              <td class="py-4 px-6 text-[13px] font-medium text-[#191A1D]">
+              <td class="py-4 px-6 text-[13px] font-medium text-[#232321]">
                 <div class="flex items-center gap-3">
-                  <div class="w-8 h-8 rounded-full bg-[#191A1D] text-[#CEA549] border border-[#CEA549]/40 flex items-center justify-center text-[12px] font-bold">
+                  <div class="w-8 h-8 rounded-full bg-[#232321] text-[#CEA746] border border-[#CEA746]/40 flex items-center justify-center text-[12px] font-bold">
                     {{ student.fullName.charAt(0) }}
                   </div>
                   <div>
                     <div class="flex items-center gap-1.5 flex-wrap">
-                      <span class="group-hover:text-black font-bold text-[#191A1D]">{{ student.fullName }}</span>
+                      <span class="group-hover:text-black font-bold text-[#232321]">{{ student.fullName }}</span>
                       <span
                         v-if="student.onboarding?.consentAccepted"
                         title="Ficha completada y consentimiento firmado digitalmente"
@@ -271,7 +271,7 @@ async function handleDelete(studentId: string, name: string) {
                       </span>
                     </div>
                     <p v-if="student.phone" class="text-[11px] text-[#8E9097] flex items-center gap-1 mt-0.5">
-                      <Phone class="w-3 h-3 text-[#CEA549]" />
+                      <Phone class="w-3 h-3 text-[#CEA746]" />
                       {{ student.phone }}
                     </p>
                     <p v-else class="text-[11px] text-[#8E9097] mt-0.5">{{ student.email || 'Sin contacto directo' }}</p>
@@ -280,15 +280,15 @@ async function handleDelete(studentId: string, name: string) {
               </td>
 
               <!-- Plan (Frecuencia) -->
-              <td class="py-4 px-6 text-[13px] font-bold text-[#191A1D]">
+              <td class="py-4 px-6 text-[13px] font-bold text-[#232321]">
                 {{ student.frequency }}
               </td>
 
               <!-- Horario Asignado -->
               <td class="py-4 px-6 text-[13px] text-[#4A4C52]">
                 <div class="flex items-center gap-1.5">
-                  <Clock class="w-3.5 h-3.5 text-[#CEA549] shrink-0" />
-                  <span :class="getStudentSchedule(student) === 'Por coordinar' ? 'text-[#8E9097] italic' : 'font-medium text-[#191A1D]'">
+                  <Clock class="w-3.5 h-3.5 text-[#CEA746] shrink-0" />
+                  <span :class="getStudentSchedule(student) === 'Por coordinar' ? 'text-[#8E9097] italic' : 'font-medium text-[#232321]'">
                     {{ getStudentSchedule(student) }}
                   </span>
                 </div>

@@ -25,13 +25,13 @@ async function download() {
     const record = last.value
     let y = 0
     function header() {
-      doc.setFillColor('#191A1D').rect(0,0,210,25,'F')
-      doc.setTextColor('#CEA549').setFontSize(14).text('INVERFIT   /   Ficha médica   ·   V' + (right.value + 1), 15,16)
+      doc.setFillColor('#232321').rect(0,0,210,25,'F')
+      doc.setTextColor('#CEA746').setFontSize(14).text('INVERFIT   /   Ficha médica   ·   V' + (right.value + 1), 15,16)
       doc.setFontSize(9).setTextColor('#656565').text('Confidencial    |    Página ' + doc.getNumberOfPages(),15,288)
       y = 37
     }
     function write(text: string, bold = false) {
-      doc.setFont('helvetica', bold ? 'bold' : 'normal').setTextColor('#191A1D').setFontSize(bold ? 11 : 10)
+      doc.setFont('helvetica', bold ? 'bold' : 'normal').setTextColor('#232321').setFontSize(bold ? 11 : 10)
       for (const line of doc.splitTextToSize(text || 'Sin registro', 180)) {
         if (y > 275) { doc.addPage(); header() }
         doc.text(line, 15, y)
@@ -58,7 +58,7 @@ async function download() {
   <section class="space-y-4 border-t border-[#E2DFD8] pt-5 mt-6 text-sm">
     <div class="flex flex-wrap items-center justify-between gap-3">
       <h3 class="font-bold text-base">Historial médico · {{ versions.length }} {{ versions.length === 1 ? 'versión' : 'versiones' }}</h3>
-      <button @click="download" class="bg-[#191A1D] text-white px-4 py-2 rounded-md cursor-pointer">Descargar PDF · V{{ right + 1 }}</button>
+      <button @click="download" class="bg-[#232321] text-white px-4 py-2 rounded-md cursor-pointer">Descargar PDF · V{{ right + 1 }}</button>
     </div>
     <p class="text-xs text-gray-600">La firma se conserva en el expediente de ingreso. Las actualizaciones no requieren otra firma.</p>
     <div class="flex gap-3 flex-wrap">
@@ -74,7 +74,7 @@ async function download() {
       </label>
     </div>
     <table class="w-full table-fixed text-left text-xs">
-      <thead class="bg-[#191A1D] text-white"><tr><th class="p-3">Antecedente</th><th v-if="left !== right">V{{ left+1 }}</th><th>V{{ right+1 }}</th></tr></thead>
+      <thead class="bg-[#232321] text-white"><tr><th class="p-3">Antecedente</th><th v-if="left !== right">V{{ left+1 }}</th><th>V{{ right+1 }}</th></tr></thead>
       <tbody><tr v-for="(label,key) in medicalLabels" :key="key" class="border-b border-stone-200" :class="{'bg-amber-50': first[key] !== last[key]}">
         <th class="p-3 font-medium">{{ label }}</th>
         <td v-if="left !== right" class="whitespace-pre-wrap break-words">{{ first[key] || '—' }}</td>

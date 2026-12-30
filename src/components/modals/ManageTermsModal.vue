@@ -73,12 +73,12 @@ async function handleSave() {
       <!-- Header -->
       <div class="px-6 py-4 border-b border-[#E2DFD8] flex items-center justify-between bg-[#FAF9F6]">
         <div>
-          <h2 class="text-lg font-bold text-[#191A1D]">Gestionar Términos y Condiciones</h2>
+          <h2 class="text-lg font-bold text-[#232321]">Gestionar Términos y Condiciones</h2>
           <p class="text-xs text-[#6B6D74] mt-0.5">Versión vigente {{ previous }}</p>
         </div>
         <button
           @click="emit('close')"
-          class="text-[#8E9097] hover:text-[#191A1D] text-xl font-light w-8 h-8 rounded-full flex items-center justify-center hover:bg-[#F5F3EE] transition-colors"
+          class="text-[#8E9097] hover:text-[#232321] text-xl font-light w-8 h-8 rounded-full flex items-center justify-center hover:bg-[#F5F3EE] transition-colors"
         >
           ✕
         </button>
@@ -95,7 +95,7 @@ async function handleSave() {
               v-model="version"
               type="text"
               placeholder="v1.1 (2026)"
-              class="w-full px-3 py-2 border border-[#DCD8CF] rounded-md text-sm text-[#191A1D] bg-white focus:outline-none focus:border-[#CEA549] focus:ring-1 focus:ring-[#CEA549]/30 transition-all"
+              class="w-full px-3 py-2 border border-[#DCD8CF] rounded-md text-sm text-[#232321] bg-white focus:outline-none focus:border-[#CEA746] focus:ring-1 focus:ring-[#CEA746]/30 transition-all"
               required
             />
           </div>
@@ -107,7 +107,7 @@ async function handleSave() {
             <input
               v-model="title"
               type="text"
-              class="w-full px-3 py-2 border border-[#DCD8CF] rounded-md text-sm text-[#191A1D] bg-white focus:outline-none focus:border-[#CEA549] focus:ring-1 focus:ring-[#CEA549]/30 transition-all"
+              class="w-full px-3 py-2 border border-[#DCD8CF] rounded-md text-sm text-[#232321] bg-white focus:outline-none focus:border-[#CEA746] focus:ring-1 focus:ring-[#CEA746]/30 transition-all"
             />
           </div>
         </div>
@@ -119,7 +119,7 @@ async function handleSave() {
           <textarea
             v-model="content"
             rows="12"
-            class="w-full px-3 py-2 font-mono text-xs text-[#191A1D] border border-[#DCD8CF] rounded-md leading-relaxed focus:outline-none focus:border-[#CEA549] focus:ring-1 focus:ring-[#CEA549]/30 transition-all"
+            class="w-full px-3 py-2 font-mono text-xs text-[#232321] border border-[#DCD8CF] rounded-md leading-relaxed focus:outline-none focus:border-[#CEA746] focus:ring-1 focus:ring-[#CEA746]/30 transition-all"
             required
           ></textarea>
         </div>
@@ -139,14 +139,14 @@ async function handleSave() {
           <button
             type="button"
             @click="confirming ? confirming = false : emit('close')"
-            class="px-4 py-2 border border-[#DCD8CF] rounded-md text-sm text-[#6B6D74] hover:bg-[#F5F3EE] hover:text-[#191A1D] font-medium transition-colors cursor-pointer"
+            class="px-4 py-2 border border-[#DCD8CF] rounded-md text-sm text-[#6B6D74] hover:bg-[#F5F3EE] hover:text-[#232321] font-medium transition-colors cursor-pointer"
           >
             {{ confirming ? 'Volver a editar' : 'Cancelar' }}
           </button>
           <button
             type="submit"
             :disabled="isSubmitting"
-            class="px-5 py-2 bg-[#CEA549] hover:bg-[#BA923B] text-[#0B0B0D] rounded-md text-sm font-bold transition-colors shadow-xs cursor-pointer disabled:opacity-50"
+            class="px-5 py-2 bg-[#CEA746] hover:bg-[#BA923B] text-[#0B0B0D] rounded-md text-sm font-bold transition-colors shadow-xs cursor-pointer disabled:opacity-50"
           >
             {{ isSubmitting ? 'Publicando…' : confirming ? (gymStore.mailReady ? 'Publicar y notificar' : 'Publicar versión') : 'Revisar publicación' }}
           </button>

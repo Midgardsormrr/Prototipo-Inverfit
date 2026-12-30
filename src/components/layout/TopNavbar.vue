@@ -31,7 +31,7 @@ function handleLogout() {
     <div class="flex items-center gap-3 sm:gap-4">
       <button
         @click="emit('toggle-mobile')"
-        class="md:hidden p-2 text-[#191A1D] hover:bg-[#F5F3EE] rounded-md transition-colors"
+        class="md:hidden p-2 text-[#232321] hover:bg-[#F5F3EE] rounded-md transition-colors"
         aria-label="Abrir menú"
       >
         <Menu class="w-5 h-5" />
@@ -45,7 +45,7 @@ function handleLogout() {
       <!-- Desktop Status / Context Indicator -->
       <div class="hidden sm:flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-[#FAF9F6] border border-[#E2DFD8] text-xs">
         <span class="w-2 h-2 rounded-full bg-[#137333] shadow-xs"></span>
-        <span class="font-bold text-[#191A1D]">INVERFIT</span>
+        <span class="font-bold text-[#232321]">INVERFIT</span>
         <span class="text-[#DCD8CF]">|</span>
         <span class="text-[#6B6D74]">Sistema de Gestión Operativa</span>
       </div>
@@ -67,7 +67,7 @@ function handleLogout() {
       <!-- Help Button -->
       <button
         @click="showHelpModal = true"
-        class="text-[13px] text-[#6B6D74] hover:text-[#191A1D] font-medium transition-colors flex items-center gap-1.5 cursor-pointer py-1.5 px-2 rounded hover:bg-[#FAF9F6]"
+        class="text-[13px] text-[#6B6D74] hover:text-[#232321] font-medium transition-colors flex items-center gap-1.5 cursor-pointer py-1.5 px-2 rounded hover:bg-[#FAF9F6]"
       >
         <HelpCircle class="w-4 h-4 text-[#8E9097]" />
         <span>Ayuda</span>
@@ -80,12 +80,12 @@ function handleLogout() {
           class="flex items-center gap-2 pl-2 pr-1 py-1 rounded-full hover:bg-[#FAF9F6] transition-colors cursor-pointer border border-transparent hover:border-[#E2DFD8]"
         >
           <div
-            class="w-[36px] h-[36px] rounded-full bg-[#191A1D] border border-[#CEA549]/60 flex items-center justify-center text-[14px] font-bold text-[#CEA549] select-none shadow-xs"
+            class="w-[36px] h-[36px] rounded-full bg-[#232321] border border-[#CEA746]/60 flex items-center justify-center text-[14px] font-bold text-[#CEA746] select-none shadow-xs"
             title="Coach Pablo"
           >
             P
           </div>
-          <span class="text-xs font-bold text-[#191A1D] hidden md:inline">Pablo</span>
+          <span class="text-xs font-bold text-[#232321] hidden md:inline">Pablo</span>
         </button>
 
         <!-- Dropdown Menu -->
@@ -95,7 +95,7 @@ function handleLogout() {
           @click="showUserMenu = false"
         >
           <div class="px-4 py-2 border-b border-[#ECE8E1]">
-            <p class="text-xs font-bold text-[#191A1D]">Coach Pablo</p>
+            <p class="text-xs font-bold text-[#232321]">Coach Pablo</p>
             <p class="text-[11px] text-[#8E9097]">Entrenador Principal · INVERFIT</p>
           </div>
 
@@ -124,7 +124,7 @@ function handleLogout() {
             <BrandLogo variant="light" :size="20" />
             <span class="text-xs font-semibold text-[#6B6D74] uppercase tracking-wider">· Guía Operativa INVERFIT</span>
           </div>
-          <button @click="showHelpModal = false" class="text-[#8E9097] hover:text-[#191A1D] text-lg font-bold">✕</button>
+          <button @click="showHelpModal = false" class="text-[#8E9097] hover:text-[#232321] text-lg font-bold">✕</button>
         </div>
 
         <div class="space-y-3 text-sm text-[#4A4C52] leading-relaxed max-h-[60vh] overflow-y-auto pr-1">
@@ -133,8 +133,8 @@ function handleLogout() {
           </p>
 
           <div class="bg-[#FAF9F6] p-3.5 rounded-lg border border-[#E2DFD8] space-y-2">
-            <p class="font-semibold text-[#191A1D] flex items-center gap-1.5">
-              <span class="w-2 h-2 rounded-full bg-[#CEA549]"></span>
+            <p class="font-semibold text-[#232321] flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-[#CEA746]"></span>
               Reglas operativas oficiales:
             </p>
             <ul class="list-disc pl-5 space-y-1 text-xs text-[#555861]">
@@ -153,7 +153,7 @@ function handleLogout() {
         <div class="pt-2 flex justify-end">
           <button
             @click="showHelpModal = false"
-            class="px-5 py-2 bg-[#CEA549] hover:bg-[#BA923B] text-[#0B0B0D] rounded-md text-sm font-bold transition-colors shadow-xs cursor-pointer"
+            class="px-5 py-2 bg-[#CEA746] hover:bg-[#BA923B] text-[#0B0B0D] rounded-md text-sm font-bold transition-colors shadow-xs cursor-pointer"
           >
             Entendido
           </button>
