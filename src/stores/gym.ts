@@ -1,3 +1,5 @@
+import { contractFor } from '@/services/contracts'
+import { chronological } from '@/services/evaluations'
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import {
@@ -30,7 +32,7 @@ import type {
   AssignSessionDTO,
   CreateExceptionDTO,
   CreateEvaluationDTO,
-  ContractStatus,
+  TermsRequest,
   FinancialSummary,
   PaymentFilter
 } from '@/types'
@@ -76,7 +78,12 @@ export const useGymStore = defineStore('gym', () => {
   const scheduleDataSource = computed(() => getScheduleDataSource())
 
   const evaluations = ref<Evaluation[]>([])
-  const contracts = ref<ContractConsent[]>([])
+  const requests = ref<TermsRequest[]>([])
+  const mailReady = ref(false)
+  const contracts = computed<ContractConsent[]>(() => {
+    const current = terms.value.find(t => t.isCurrent)
+    return current ? students.value.map(st => contractFor(st,current,requests.value)) : []
+  })
   const terms = ref<TermsVersion[]>([])
   const loading = ref(false)
   const toasts = ref<ToastNotification[]>([])
@@ -95,9 +102,8 @@ export const useGymStore = defineStore('gym', () => {
     if (!isPaymentsApiMode()) {
       payments.value = storage.getPayments()
     }
-    evaluations.value = storage.getEvaluations()
-    contracts.value = storage.getContracts()
-    terms.value = storage.getTerms()
+    if (!isStudentsApiMode()) evaluations.value = storage.getEvaluations()
+    if (!isStudentsApiMode()) await refreshTerms()
   }
 
   // Load payments explicitly from paymentService (supports both API and mock)
@@ -181,8 +187,16 @@ export const useGymStore = defineStore('gym', () => {
     try {
       const list = await studentService.getAll(filter)
       students.value = list
-      syncContractsWithStudents(list)
-      syncEvaluationsWithStudents(list)
+      try { await refreshTerms() } catch {
+        showToast('No se pudieron consultar los términos vigentes.', 'error')
+      }
+      try {
+        const records = await evaluationService.getAll()
+        const ids = new Set(list.map(student => student.id))
+        evaluations.value = records.filter(ev => ids.has(ev.studentId)).sort(chronological).reverse()
+      } catch {
+        showToast('No se pudo cargar el historial de evaluaciones. Recarga la página.', 'error')
+      }
       return list
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'Error al cargar alumnos'
@@ -196,94 +210,18 @@ export const useGymStore = defineStore('gym', () => {
     }
   }
 
-  /**
-   * Sincroniza dinámicamente los consentimientos y contratos con los alumnos reales del gimnasio.
-   * Elimina cualquier alumno de prueba residual y asegura que cada alumno registrado tenga su contrato.
-   */
-  function syncContractsWithStudents(studentList: Student[]) {
-    if (!studentList || studentList.length === 0) {
-      contracts.value = []
-      storage.setContracts([])
-      return
-    }
-
-    const existingContracts = storage.getContracts().filter(c => !c.studentName.toLowerCase().includes('alumno de ejemplo'))
-    const syncedContracts: ContractConsent[] = []
-
-    for (const student of studentList) {
-      const existing = existingContracts.find(c =>
-        c.studentId === student.id ||
-        c.studentName.trim().toLowerCase() === student.fullName.trim().toLowerCase()
-      )
-
-      const isConsentGiven = !!student.onboarding?.consentAccepted
-      let consentDate = 'Por registrar'
-      if (student.onboarding?.consentTimestamp) {
-        consentDate = student.onboarding.consentTimestamp.includes(',')
-          ? student.onboarding.consentTimestamp.split(',')[0].trim()
-          : student.onboarding.consentTimestamp.split('T')[0]
-      } else if (isConsentGiven) {
-        consentDate = student.createdAt?.split('T')[0] || '2026-11-18'
-      }
-
-      if (existing) {
-        syncedContracts.push({
-          ...existing,
-          id: existing.id || `cnt-${student.id}`,
-          studentId: student.id,
-          studentName: student.fullName,
-          status: isConsentGiven ? 'Aceptado' : existing.status,
-          date: existing.status === 'Aceptado' && existing.date !== 'Por registrar' ? existing.date : consentDate,
-          termsVersion: student.onboarding?.termsVersion || existing.termsVersion || 'v1.0 (2026)',
-          signedCopyAvailable: isConsentGiven || existing.signedCopyAvailable || existing.status === 'Aceptado',
-          notes: student.onboarding?.digitalSignature
-            ? 'Consentimiento y reglamento firmado digitalmente en pantalla táctil durante onboarding.'
-            : (existing.notes || 'Consentimiento informado registrado en el sistema.')
-        })
-      } else {
-        syncedContracts.push({
-          id: `cnt-${student.id}`,
-          studentId: student.id,
-          studentName: student.fullName,
-          documentType: 'Consentimiento informado y reglamento',
-          status: isConsentGiven ? 'Aceptado' : 'Pendiente',
-          date: consentDate,
-          termsVersion: student.onboarding?.termsVersion || 'v1.0 (2026)',
-          signedCopyAvailable: isConsentGiven,
-          notes: student.onboarding?.digitalSignature
-            ? 'Consentimiento firmado digitalmente en pantalla táctil durante onboarding.'
-            : (isConsentGiven ? 'Consentimiento aceptado al registrarse.' : 'Pendiente de firma digital o aceptación formal.')
-        })
-      }
-    }
-
-    contracts.value = syncedContracts
-    storage.setContracts(syncedContracts)
+  async function refreshTerms() {
+    const state = await contractService.state()
+    terms.value = state.documents
+    requests.value = state.requests
+    mailReady.value = state.mailReady
   }
 
-  /**
-   * Sincroniza dinámicamente las evaluaciones con los alumnos reales del gimnasio.
-   */
-  function syncEvaluationsWithStudents(studentList: Student[]) {
-    if (!studentList || studentList.length === 0) {
-      evaluations.value = []
-      storage.setEvaluations([])
-      return
-    }
+  window.addEventListener('storage', event => {
+    if (event.key?.startsWith('inverfit_terms')) void refreshTerms().catch(() => {})
+  })
+  window.addEventListener('focus', () => { void refreshTerms().catch(() => {}) })
 
-    const currentEvals = storage.getEvaluations()
-    const validStudentIds = new Set(studentList.map(s => s.id))
-    const validStudentNames = new Set(studentList.map(s => s.fullName.trim().toLowerCase()))
-
-    const filteredEvals = currentEvals.filter(e => 
-      validStudentIds.has(e.studentId) || validStudentNames.has(e.studentName.trim().toLowerCase())
-    )
-
-    evaluations.value = filteredEvals
-    storage.setEvaluations(filteredEvals)
-  }
-
-  // Subscribe to storage changes
   storage.subscribe(() => {
     reloadData()
   })
@@ -357,7 +295,6 @@ export const useGymStore = defineStore('gym', () => {
       if (isStudentsApiMode()) {
         students.value = [student, ...students.value.filter(s => s.id !== student.id)]
       }
-      syncContractsWithStudents(students.value)
       showToast(`Alumno "${student.fullName}" registrado exitosamente.`, 'success', 'Registro completado')
       return student
     } catch (err: unknown) {
@@ -395,7 +332,6 @@ export const useGymStore = defineStore('gym', () => {
       if (isStudentsApiMode()) {
         students.value = students.value.filter(s => s.id !== id)
       }
-      syncContractsWithStudents(students.value)
       showToast(`Alumno "${student?.fullName || 'seleccionado'}" archivado exitosamente.`, 'info')
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'Error al eliminar alumno'
@@ -410,7 +346,16 @@ export const useGymStore = defineStore('gym', () => {
       if (isPaymentsApiMode()) {
         await loadPayments()
       }
-      showToast(`Pago registrado exitosamente para ${p?.studentName}.`, 'success', 'Pago Registrado')
+      const messages = {
+        sent: 'Se envió la confirmación por correo.',
+        invalid_email: 'El alumno no tiene un correo válido.',
+        unconfigured: 'El envío de correos no está configurado.',
+        failed: 'No se pudo confirmar el envío del correo.'
+      }
+      const notice = !isPaymentsApiMode()
+        ? 'Modo demo, sin envío de correo.'
+        : messages[p?.notification ?? 'failed']
+      showToast(notice, p?.notification === 'sent' ? 'success' : 'info', `Pago registrado para ${p?.studentName}`)
       return p
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'Error al registrar pago'
@@ -621,7 +566,7 @@ export const useGymStore = defineStore('gym', () => {
         dto.studentName = student.fullName
       }
       const ev = await evaluationService.create(dto)
-      evaluations.value = [ev, ...evaluations.value.filter(e => e.id !== ev.id)]
+      evaluations.value = [ev, ...evaluations.value.filter(e => e.id !== ev.id && !(e.studentId === ev.studentId && e.status === 'Pendiente'))]
       showToast(`Evaluación registrada para ${ev.studentName}.`, 'success', 'Evaluación Guardada')
       return ev
     } catch (err: unknown) {
@@ -631,63 +576,20 @@ export const useGymStore = defineStore('gym', () => {
     }
   }
 
-  async function updateEvaluation(id: string, updates: Partial<Evaluation>) {
+  async function updateEvaluation(previous: Evaluation, updates: Partial<Evaluation>) {
     try {
-      const ev = await evaluationService.update(id, updates)
+      const ev = await evaluationService.update(previous, updates)
       if (ev) {
-        const idx = evaluations.value.findIndex(e => e.id === id)
+        const idx = evaluations.value.findIndex(e => e.id === previous.id && e.studentId === previous.studentId)
         if (idx !== -1) {
           evaluations.value[idx] = ev
           evaluations.value = [...evaluations.value]
         }
       }
-      showToast('Evaluación actualizada.', 'success')
+      showToast('Se conservó la versión anterior.', 'success', 'Corrección guardada')
       return ev
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'Error al actualizar evaluación'
-      showToast(msg, 'error')
-      throw err
-    }
-  }
-
-  async function deleteEvaluation(id: string) {
-    try {
-      await evaluationService.delete(id)
-      evaluations.value = evaluations.value.filter(e => e.id !== id)
-      showToast('Evaluación eliminada.', 'info')
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'Error al eliminar evaluación'
-      showToast(msg, 'error')
-      throw err
-    }
-  }
-
-  async function updateContractStatus(id: string, status: ContractStatus) {
-    try {
-      const c = await contractService.updateStatus(id, status)
-      if (c) {
-        const idx = contracts.value.findIndex(item => item.id === id)
-        if (idx !== -1) {
-          contracts.value[idx] = c
-          contracts.value = [...contracts.value]
-        }
-      }
-      showToast(`Estado de contrato actualizado a "${status}" para ${c?.studentName}.`, 'success', 'Contratos')
-      return c
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'Error al actualizar contrato'
-      showToast(msg, 'error')
-      throw err
-    }
-  }
-
-  async function saveTerms(version: string, title: string, content: string) {
-    try {
-      const newT = await contractService.updateCurrentTerms(version, title, content)
-      showToast(`Versión de términos "${version}" guardada y establecida como vigente.`, 'success', 'Términos Actualizados')
-      return newT
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'Error al guardar términos'
       showToast(msg, 'error')
       throw err
     }
@@ -776,12 +678,13 @@ export const useGymStore = defineStore('gym', () => {
     getWeekOccurrences,
     createEvaluation,
     updateEvaluation,
-    deleteEvaluation,
-    updateContractStatus,
-    saveTerms,
+
+    refreshTerms,
+    mailReady,
+
     resetDemoData,
     reloadData,
     loadStudents,
-    syncContractsWithStudents
+
   }
 })

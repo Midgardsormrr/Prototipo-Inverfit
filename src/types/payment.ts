@@ -12,6 +12,7 @@ export type PaymentMethod =
   | 'Por definir'
 
 export interface Payment {
+  notification?: 'sent' | 'unconfigured' | 'invalid_email' | 'failed'
   id: string
   studentId: string
   studentName: string

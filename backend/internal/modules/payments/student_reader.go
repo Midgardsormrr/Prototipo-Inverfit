@@ -4,6 +4,7 @@ import "context"
 
 // StudentInfo contains student metadata needed by the Payments module.
 type StudentInfo struct {
+	Email            string
 	ID               string `json:"id"`
 	FullName         string `json:"fullName"`
 	PlanName         string `json:"planName"`

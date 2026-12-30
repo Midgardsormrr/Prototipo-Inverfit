@@ -19,7 +19,7 @@ func setupTestRouter() (*gin.Engine, Service, *mockStudentReader) {
 
 	repo := newMockRepo()
 	reader := newMockStudentReader()
-	svc := NewService(repo, reader)
+	svc := NewService(repo, reader, nil)
 	h := NewHandler(svc)
 
 	rg := r.Group("/api/v1/payments")

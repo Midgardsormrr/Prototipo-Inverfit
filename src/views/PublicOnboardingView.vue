@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
-import { useGymStore } from '@/stores/gym'
+import { studentService } from '@/services/students'
 import type { FrequencyType, StudentOnboarding } from '@/types'
 import {
   User,
@@ -18,7 +18,13 @@ import {
   Check
 } from 'lucide-vue-next'
 
-const gymStore = useGymStore()
+import { contractService } from '@/services/contracts'
+import type { TermsVersion } from '@/types'
+const currentTerms = ref<TermsVersion>()
+onMounted(async () => {
+  try { currentTerms.value = await contractService.getCurrentTerms() }
+  catch { errorMessage.value = 'No se pudieron cargar los términos. Recarga la página antes de firmar.' }
+})
 
 // Wizard state
 const currentStep = ref(1)
@@ -224,6 +230,10 @@ function validateStep(step: number): boolean {
   }
 
   if (step === 4) {
+    if (!currentTerms.value) {
+      errorMessage.value = 'No se pudieron cargar los términos. Recarga la página.'
+      return false
+    }
     if (!form.value.consentTermsRead || !form.value.consentTruthDeclared) {
       errorMessage.value = 'Debes aceptar las cláusulas de consentimiento y declaración jurada.'
       return false
@@ -267,6 +277,14 @@ async function handleSubmit() {
   errorMessage.value = ''
 
   try {
+    const latest = await contractService.getCurrentTerms()
+    if (currentTerms.value?.version !== latest.version) {
+      currentTerms.value = latest
+      clearSignature()
+      form.value.consentTermsRead = false
+      errorMessage.value = 'Los términos se actualizaron. Revisa la nueva versión antes de firmar.'
+      return
+    }
     const onboardingPayload: StudentOnboarding = {
       rut: form.value.rut.trim(),
       birthDate: form.value.birthDate,
@@ -295,7 +313,7 @@ async function handleSubmit() {
       consentAccepted: true,
       consentTimestamp: signatureTimestamp.value || new Date().toISOString(),
       digitalSignature: signatureDataUrl.value,
-      termsVersion: 'v1.0 (Noviembre 2026 - Oficial Pablo)'
+      termsVersion: currentTerms.value?.version
     }
 
     // Build synthesized health conditions
@@ -305,7 +323,7 @@ async function handleSubmit() {
     if (form.value.injuriesPreventExercise === 'Si') healthParts.push('Presenta dolor/limitación física')
     if (form.value.hadCovid === 'Si' && form.value.covidSequelae.trim()) healthParts.push(`Secuelas COVID: ${form.value.covidSequelae.trim()}`)
 
-    await gymStore.createStudent({
+    await studentService.create({
       fullName: form.value.fullName.trim(),
       email: form.value.email.trim(),
       phone: form.value.phone.trim(),
@@ -996,40 +1014,11 @@ const whatsappMessageUrl = computed(() => {
               </p>
             </div>
 
-            <!-- Terms Box -->
-            <div class="p-4 bg-[#FAF9F6] rounded-xl border border-[#E2DFD8] text-xs text-[#4A4C52] space-y-3 max-h-52 overflow-y-auto leading-relaxed shadow-inner">
-              <p class="font-bold text-[#191A1D] uppercase tracking-wider">
-                TÉRMINOS Y CONDICIONES DEL SERVICIO DE ENTRENAMIENTO — INVERFIT
-              </p>
-
-              <div>
-                <p class="font-bold text-[#191A1D]">1. Declaración Jurada de Salud y Veracidad:</p>
-                <p>
-                  El alumno declara bajo fe de juramento que la información médica consignada en este formulario es completa y verídica, eximiendo a INVERFIT de consecuencias derivadas de omisiones deliberadas sobre su salud.
-                </p>
-              </div>
-
-              <div>
-                <p class="font-bold text-[#191A1D]">2. Asunción Voluntaria de Riesgos:</p>
-                <p>
-                  El alumno comprende que la actividad física guiada de fuerza y acondicionamiento involucra exigencia corporal. Se compromete a acatar las instrucciones de técnica y seguridad impartidas por el Coach Pablo y a reportar inmediatamente cualquier molestia o dolor agudo durante las sesiones.
-                </p>
-              </div>
-
-              <div>
-                <p class="font-bold text-[#191A1D]">3. Política de Facturación y Pago Mensual (Días 1 al 5):</p>
-                <p>
-                  Para garantizar la reserva de su cupo en el bloque horario fijo acordado (máximo 3 alumnos por bloque de 75 minutos), <strong class="text-[#191A1D]">la mensualidad debe cancelarse de manera anticipada durante los primeros 5 días hábiles de cada mes (del 1 al 5)</strong>. Pagos posteriores al día 5 quedan sujetos a pérdida de reserva del bloque horario preferencial.
-                </p>
-              </div>
-
-              <div>
-                <p class="font-bold text-[#191A1D]">4. Asistencia y Recuperaciones:</p>
-                <p>
-                  Las inasistencias avisadas con al menos 24 horas de anticipación podrán ser reagendadas dentro de la misma semana calendario, según cupos disponibles en otros bloques y mutuo acuerdo con el entrenador. Inasistencias sin aviso no aplazan la mensualidad.
-                </p>
-              </div>
-            </div>
+            <article v-if="currentTerms" class="p-4 bg-[#FAF9F6] rounded-xl border border-[#E2DFD8] text-xs max-h-64 overflow-y-auto leading-relaxed">
+              <h3 class="font-bold mb-3">{{ currentTerms.title }} · {{ currentTerms.version }}</h3>
+              <p class="whitespace-pre-wrap">{{ currentTerms.content }}</p>
+            </article>
+            <p v-else class="text-sm text-amber-800">Términos no disponibles. Recarga la página antes de firmar.</p>
 
             <!-- Checkboxes obligatorios -->
             <div class="space-y-2.5 pt-2">
@@ -1041,7 +1030,7 @@ const whatsappMessageUrl = computed(() => {
                   required
                 />
                 <span>
-                  He leído y acepto íntegramente las políticas del gimnasio, en especial el pago de la mensualidad entre los días 1 y 5 de cada mes y los bloques reducidos de 75 minutos. <span class="text-rose-500">*</span>
+                  He leído y acepto los términos y condiciones de INVERFIT, versión {{ currentTerms?.version }}. <span class="text-rose-500">*</span>
                 </span>
               </label>
 
@@ -1155,7 +1144,7 @@ const whatsappMessageUrl = computed(() => {
     <footer class="py-6 text-center text-xs text-[#8E9097] border-t border-[#E2DFD8] mt-8 bg-white/60">
       <div class="max-w-3xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
         <p>© 2026 INVERFIT — Pablo Henríquez San Martín · Entrenador Personal</p>
-        <p class="text-[11px] text-[#A6A8B0]">Formulario Oficial y Consentimiento Informado v1.0</p>
+        <p class="text-[11px] text-[#A6A8B0]">Formulario Oficial y Consentimiento Informado {{ currentTerms?.version }}</p>
       </div>
     </footer>
   </div>

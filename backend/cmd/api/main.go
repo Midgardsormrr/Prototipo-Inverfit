@@ -16,6 +16,7 @@ import (
 	"inverfit-backend/internal/modules/payments"
 	"inverfit-backend/internal/modules/schedule"
 	"inverfit-backend/internal/modules/students"
+	"inverfit-backend/internal/modules/terms"
 	"inverfit-backend/internal/router"
 )
 
@@ -53,6 +54,7 @@ func (a *paymentsStudentReaderAdapter) GetStudent(ctx context.Context, id string
 		return nil, err
 	}
 	return &payments.StudentInfo{
+		Email:            st.Email,
 		ID:               st.ID,
 		FullName:         st.FullName,
 		PlanName:         st.PlanName,
@@ -137,6 +139,9 @@ func main() {
 	}
 	studentsService := students.NewService(studentsRepo)
 	studentsHandler := students.NewHandler(studentsService)
+	if mongoDB != nil && mongoDB.Database != nil {
+		studentsHandler.UseEvaluationCollection(mongoDB.Database)
+	}
 
 	// 5. Configurar Módulo de Agenda (Schedule)
 	var scheduleRepo schedule.Repository
@@ -152,6 +157,10 @@ func main() {
 		scheduleRepo = schedule.NewRepository(nil)
 	}
 	studentReader := &studentReaderAdapter{service: studentsService}
+	var agreements *terms.Service
+	if mongoDB != nil && mongoDB.Database != nil {
+		agreements = terms.New(mongoDB.Database, studentsService, os.Getenv("TERMS_ADMIN_KEY"), os.Getenv("PUBLIC_APP_URL"), os.Getenv("RESEND_API_KEY"), os.Getenv("PAYMENT_EMAIL_FROM"))
+	}
 	scheduleService := schedule.NewService(scheduleRepo, studentReader)
 	scheduleHandler := schedule.NewHandler(scheduleService)
 
@@ -168,7 +177,7 @@ func main() {
 		paymentRepo = payments.NewRepository(nil)
 	}
 	paymentStudentReader := &paymentsStudentReaderAdapter{service: studentsService}
-	paymentService := payments.NewService(paymentRepo, paymentStudentReader)
+	paymentService := payments.NewService(paymentRepo, paymentStudentReader, payments.NewPaymentMailer(os.Getenv("RESEND_API_KEY"), os.Getenv("PAYMENT_EMAIL_FROM")))
 	paymentHandler := payments.NewHandler(paymentService)
 
 	// 7. Configurar Router de Gin
@@ -178,6 +187,12 @@ func main() {
 	}
 	r := router.Setup(cfg, pinger, studentsHandler, scheduleHandler, paymentHandler, logger)
 
+	if agreements != nil {
+		agreements.Register(r)
+		workerCtx, stopWorker := context.WithCancel(context.Background())
+		defer stopWorker()
+		go agreements.Run(workerCtx)
+	}
 	// 8. Configurar Servidor HTTP con timeouts defensivos
 	srv := &http.Server{
 		Addr:         ":" + cfg.HTTPPort,

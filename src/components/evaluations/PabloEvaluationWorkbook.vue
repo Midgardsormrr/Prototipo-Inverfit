@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import { ref, computed, watch, onMounted } from 'vue'
+import { ref, computed, watch, nextTick } from 'vue'
+import { calcAsym, calcRel } from './strength'
+import { chronological } from '@/services/evaluations'
 import { useGymStore } from '@/stores/gym'
 import type { Student, Evaluation, EvaluationProtocol } from '@/types'
 import inverfitLogoWhiteGold from '@/assets/brand/inverfit-logo-white-gold.png'
 import {
   Save,
-  Printer,
+  Download,
   AlertTriangle,
   User,
   Heart,
@@ -22,6 +24,7 @@ import {
 const props = defineProps<{
   studentId?: string
   initialStudent?: Student | null
+  evaluationId?: string
   readOnly?: boolean
 }>()
 
@@ -79,7 +82,7 @@ const sheetTabs = computed(() => [
   {
     id: 6,
     shortName: '7. Seguimiento',
-    fullName: '7. Registro Evolutivo y Comparativa Trimestral',
+    fullName: '7. Registro Evolutivo y Comparativa por fecha',
     icon: Calendar
   }
 ])
@@ -122,7 +125,7 @@ const studentGender = computed<'M' | 'F'>(() => {
 // --------------------------------------------------------------------------
 // 1. FICHA EVALUACIÓN ACTIVA STATE
 // --------------------------------------------------------------------------
-const evalDate = ref(new Date().toISOString().split('T')[0])
+const evalDate = ref(new Date().toLocaleDateString('sv-SE'))
 const evalResponsible = ref('Pablo')
 const activityLevel = ref('Activa (3-4 días/sem)')
 const studentCustomGender = ref<'M' | 'F'>('M')
@@ -295,18 +298,6 @@ const fimLegCurlDer = ref<number | null>(null)
 const fimHipAbdIzq = ref<number | null>(null)
 const fimHipAbdDer = ref<number | null>(null)
 
-function calcAsym(izq: number | null, der: number | null): number | null {
-  if (izq == null || der == null || izq <= 0 || der <= 0) return null
-  const avg = (izq + der) / 2
-  if (avg <= 0) return null
-  return Number((Math.abs(izq - der) / avg * 100).toFixed(1))
-}
-
-function calcRel(val: number | null, peso: number | null): number | null {
-  if (val == null || !peso || peso <= 0) return null
-  return Number((val / peso).toFixed(1))
-}
-
 // --------------------------------------------------------------------------
 // 4. SALTABILIDAD BOSCO / SENIOR FITNESS
 // --------------------------------------------------------------------------
@@ -410,7 +401,10 @@ function getZone(vmp: number | null): string {
 // LIMPIAR TODOS LOS CAMPOS (PARA NUEVO ALUMNO O NUEVA EVALUACIÓN)
 // --------------------------------------------------------------------------
 function clearWorkbookFields() {
-  evalDate.value = new Date().toISOString().split('T')[0]
+  evalResponsible.value = 'Pablo'
+  activityLevel.value = 'Activa (3-4 días/sem)'
+  selectedProtocol.value = studentAge.value >= 60 ? 'adulto_mayor' : 'clinico_deportivo'
+  evalDate.value = new Date().toLocaleDateString('sv-SE')
   spo2.value = null
   pas.value = null
   pad.value = null
@@ -467,13 +461,38 @@ function clearWorkbookFields() {
 // --------------------------------------------------------------------------
 // LOAD EXISTING EVALUATION OR CLEAN FOR NEW EVALUATION
 // --------------------------------------------------------------------------
-function loadExistingOrBaselineData() {
+const records = computed(() => gymStore.evaluations
+  .filter(e => e.studentId === currentStudent.value?.id && e.status === 'Registrada')
+  .sort(chronological))
+const selected = ref<Evaluation>()
+const isSaving = ref(false)
+const historical = computed(() => !!selected.value && records.value.some(e =>
+  e.id === selected.value!.id && (e.version ?? 1) !== (selected.value!.version ?? 1)))
+const locked = computed(() => historical.value || !!props.readOnly || isSaving.value)
+const versions = computed(() => records.value.flatMap((ev, i) =>
+  [...(ev.history || []), ev].map((entry, index) => ({
+    entry, key: ev.id + ':' + (index + 1),
+    label: '#' + (i + 1) + ' · ' + entry.date + ' · V' + (index + 1) + ' · ' + (entry.conductedBy || 'Entrenador') + (entry === ev ? '' : ' · Histórica')
+  }))).reverse())
+const selectedKey = computed(() => selected.value ? selected.value.id + ':' + (selected.value.version ?? 1) : '')
+const tracking = computed(() => {
+  const index = records.value.findIndex(e => e.id === selected.value?.id)
+  if (index < 0 || !selected.value) return records.value
+  const current = selected.value
+  return [...records.value.filter(row => row.id !== current.id && chronological(row, current) < 0), current]
+})
+const extraFields = { activityLevel, studentCustomGender, romSquatDer, romLungeDer, romHingeDer, seniorTug,
+  adrBenchLoad, adrBenchVmp, adrBenchRpe, adrSquatRpe, adrDeadliftLoad, adrDeadliftVmp, adrDeadliftRpe,
+  adrPullupLoad, adrPullupVmp, adrPullupRpe }
+
+function loadExistingOrBaselineData(existing?: Evaluation) {
+  selected.value = existing
+  activeTab.value = 0
   clearWorkbookFields()
   if (!currentStudent.value) return
 
   studentCustomGender.value = studentGender.value
 
-  const existing = gymStore.evaluations.find(e => e.studentId === currentStudent.value!.id && e.status === 'Registrada')
   if (existing) {
     if (existing.date && existing.date !== 'Por registrar') evalDate.value = existing.date
     if (existing.protocol) selectedProtocol.value = existing.protocol
@@ -532,6 +551,9 @@ function loadExistingOrBaselineData() {
       if (existing.velocityEncoder.loadKg != null) adrSquatLoad.value = existing.velocityEncoder.loadKg
       if (existing.velocityEncoder.velocityMs != null) adrSquatVmp.value = existing.velocityEncoder.velocityMs
     }
+    for (const [key, field] of Object.entries(extraFields)) {
+      if (existing.workbookData?.[key] != null) field.value = existing.workbookData[key]
+    }
   } else {
     // Alumno nuevo (sin evaluación registrada): campos quedan totalmente limpios
     if (currentStudent.value.healthConditions && currentStudent.value.healthConditions !== 'Ninguna') {
@@ -540,32 +562,23 @@ function loadExistingOrBaselineData() {
   }
 }
 
-onMounted(() => {
-  loadExistingOrBaselineData()
-})
-
-watch(currentStudent, (st) => {
-  if (st) {
-    if (studentAge.value >= 60) {
-      selectedProtocol.value = 'adulto_mayor'
-    } else {
-      selectedProtocol.value = 'clinico_deportivo'
-    }
-    loadExistingOrBaselineData()
+watch([() => currentStudent.value?.id, () => props.evaluationId], () => {
+  loadExistingOrBaselineData(props.evaluationId === 'new' ? undefined :
+    records.value.find(ev => ev.id === props.evaluationId) || records.value.at(-1))
+}, { immediate: true })
+watch(records, (rows, old) => {
+  if (!old.length && rows.length && !selected.value && !isSaving.value && props.evaluationId !== 'new') {
+    loadExistingOrBaselineData(rows.find(ev => ev.id === props.evaluationId) || rows.at(-1))
   }
 })
 
-// --------------------------------------------------------------------------
-// SAVE ACTION: SYNC BACK TO GYMSTORE
-// --------------------------------------------------------------------------
-const isSaving = ref(false)
-
 async function handleSaveWorkbook() {
-  if (!currentStudent.value) return
+  if (!currentStudent.value || locked.value) return
+  if (!evalDate.value) return gymStore.showToast('Selecciona la fecha de evaluación.', 'error')
   isSaving.value = true
 
   try {
-    const existing = gymStore.evaluations.find(e => e.studentId === currentStudent.value!.id)
+    const existing = selected.value
 
     const metricsList = [
       { name: 'Saturación SpO2', value: spo2.value != null ? `${spo2.value}` : '—', unit: '%' },
@@ -574,14 +587,21 @@ async function handleSaveWorkbook() {
       { name: 'Peso / Talla', value: pesoKg.value != null ? `${pesoKg.value} kg / ${tallaM.value || ''} m` : '—' },
       { name: 'IMC', value: imcValor.value > 0 ? `${imcValor.value} (${imcClasificacion.value})` : '—', unit: 'kg/m²' },
       { name: 'Fuerza Prensil Der/Izq', value: gripDerKg.value != null ? `${gripDerKg.value} / ${gripIzqKg.value || ''}` : '—', unit: 'kg' },
-      { name: 'Asimetría Prensil', value: gripAsimetriaPct.value > 0 ? `${gripAsimetriaPct.value}% (${gripAsimetriaClasificacion.value})` : '—' }
+      { name: 'Asimetría Prensil', value: gripDerKg.value && gripIzqKg.value ? `${gripAsimetriaPct.value}% (${gripAsimetriaClasificacion.value})` : '—' }
     ]
 
     const evalPayload = {
       studentId: currentStudent.value.id,
       studentName: currentStudent.value.fullName,
       date: evalDate.value,
-      type: (existing?.type || 'Evaluación inicial') as any,
+      type: existing?.type ?? (records.value.length ? 'Seguimiento' as const : 'Evaluación inicial' as const),
+      workbookData: {
+        ...Object.fromEntries(Object.entries(extraFields).map(([key, field]) => [key, field.value])),
+        age: existing?.workbookData?.age ?? studentAge.value,
+        adrBenchRM: calc1RM('bench', adrBenchLoad.value, adrBenchVmp.value),
+        adrDeadliftRM: calc1RM('squat', adrDeadliftLoad.value, adrDeadliftVmp.value),
+        adrPullupRM: calc1RM('bench', adrPullupLoad.value, adrPullupVmp.value)
+      },
       status: 'Registrada' as const,
       protocol: selectedProtocol.value,
       conductedBy: evalResponsible.value,
@@ -606,7 +626,7 @@ async function handleSaveWorkbook() {
       dynamometry: {
         rightHandKg: gripDerKg.value ?? undefined,
         leftHandKg: gripIzqKg.value ?? undefined,
-        asymmetryPercent: gripAsimetriaPct.value > 0 ? gripAsimetriaPct.value : undefined,
+        asymmetryPercent: gripDerKg.value && gripIzqKg.value ? gripAsimetriaPct.value : undefined,
         asymmetryClassification: gripAsimetriaClasificacion.value !== '—' ? gripAsimetriaClasificacion.value : undefined,
         strengthClassification: gripDerClasificacion.value !== '—' ? gripDerClasificacion.value : undefined
       },
@@ -654,24 +674,18 @@ async function handleSaveWorkbook() {
         estimated1RM: calc1RM('squat', adrSquatLoad.value, adrSquatVmp.value) ?? undefined,
         trainingZone: adrSquatVmp.value ? getZone(adrSquatVmp.value) : undefined
       },
-      clinicalAlert: currentStudent.value.healthConditions || undefined,
+      clinicalAlert: existing ? existing.clinicalAlert : currentStudent.value.healthConditions || undefined,
       metrics: metricsList,
       observations: `Evaluación científica oficial registrada por ${evalResponsible.value}.`
     }
 
-    let savedEval: Evaluation
-    if (existing) {
-      const updated = await gymStore.updateEvaluation(existing.id, evalPayload)
-      savedEval = updated || (evalPayload as any)
-    } else {
-      savedEval = await gymStore.createEvaluation(evalPayload)
-    }
-
+    const savedEval = existing
+      ? await gymStore.updateEvaluation(existing, evalPayload)
+      : await gymStore.createEvaluation(evalPayload)
+    selected.value = savedEval
     emit('saved', savedEval)
-    gymStore.showToast(`Evaluación de ${currentStudent.value.fullName} guardada correctamente.`, 'success', 'Evaluación Guardada')
   } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : 'Error al guardar la evaluación'
-    gymStore.showToast(msg, 'error')
+    console.error('No se guardó la evaluación', err)
   } finally {
     isSaving.value = false
   }
@@ -679,11 +693,7 @@ async function handleSaveWorkbook() {
 
 function handleClearForm() {
   if (confirm('¿Limpiar los campos para ingresar una nueva evaluación en blanco?')) {
-    clearWorkbookFields()
-    if (currentStudent.value?.healthConditions && currentStudent.value.healthConditions !== 'Ninguna') {
-      romObs.value = `Antecedente médico declarado: ${currentStudent.value.healthConditions}`
-    }
-    gymStore.showToast('Formulario listo en blanco para nuevo registro.', 'info')
+    loadExistingOrBaselineData()
   }
 }
 
@@ -744,8 +754,23 @@ function handleLoadDemoValues() {
   }
 }
 
-function handlePrint() {
-  window.print()
+const sheets = ref<HTMLElement>()
+const exporting = ref(false)
+
+async function downloadPdf() {
+  if (!sheets.value || exporting.value) return
+  exporting.value = true
+  try {
+    await nextTick()
+    const { exportWorkbook } = await import('./exportWorkbook')
+    if (!sheets.value) return
+    await exportWorkbook(sheets.value, sheetTabs.value.map(tab => tab.fullName), [selected.value?.studentName || currentStudent.value?.fullName || 'Sin asignar', evalDate.value, selected.value ? 'V' + (selected.value.version ?? 1) : 'Borrador'].join(' · '))
+  } catch (error) {
+    console.error('Error al generar PDF', error)
+    gymStore.showToast('No se pudo generar el PDF. Inténtalo nuevamente.', 'error')
+  } finally {
+    exporting.value = false
+  }
 }
 </script>
 
@@ -784,9 +809,10 @@ function handlePrint() {
           <div v-if="!props.studentId" class="flex items-center bg-[#24262B] border border-[#3A3D46] rounded-md px-2.5 py-1.5">
             <User class="w-3.5 h-3.5 text-[#CEA549] mr-2" />
             <select
-              v-model="currentStudentId"
+              v-model="currentStudentId" :disabled="isSaving"
               class="bg-transparent text-xs text-white font-semibold focus:outline-none cursor-pointer pr-2"
             >
+              <option value="" disabled>Seleccionar alumno</option>
               <option v-for="st in gymStore.students" :key="st.id" :value="st.id" class="bg-[#191A1D] text-white">
                 {{ st.fullName }} ({{ st.frequency }})
               </option>
@@ -794,16 +820,16 @@ function handlePrint() {
           </div>
 
           <button
-            @click="handleClearForm"
+            @click="handleClearForm" :disabled="isSaving"
             title="Limpiar campos para ingresar una nueva evaluación en blanco"
             class="h-[34px] px-3 bg-[#24262B] hover:bg-[#2D3037] text-[#CEA549] border border-[#3A3D46] rounded text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors"
           >
             <FilePlus2 class="w-3.5 h-3.5" />
-            <span>Nueva en Blanco</span>
+            <span>Nueva evaluación</span>
           </button>
 
           <button
-            @click="handleLoadDemoValues"
+            @click="handleLoadDemoValues" :disabled="locked"
             title="Cargar ejemplo con valores de demostración"
             class="h-[34px] px-3 bg-[#24262B] hover:bg-[#2D3037] text-slate-300 border border-[#3A3D46] rounded text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
           >
@@ -812,25 +838,36 @@ function handlePrint() {
           </button>
 
           <button
-            @click="handlePrint"
-            title="Imprimir informe oficial"
+            @click="downloadPdf"
+            :disabled="exporting"
+            title="Descargar las siete hojas en PDF"
             class="h-[34px] px-3 bg-[#24262B] hover:bg-[#2D3037] text-slate-200 border border-[#3A3D46] rounded text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
           >
-            <Printer class="w-3.5 h-3.5 text-slate-300" />
-            <span class="hidden sm:inline">Imprimir</span>
+            <Download class="w-3.5 h-3.5 text-slate-300" />
+            <span>{{ exporting ? 'Generando…' : 'Descargar PDF' }}</span>
           </button>
 
           <button
             @click="handleSaveWorkbook"
-            :disabled="isSaving || !currentStudent"
+            :disabled="locked || !currentStudent"
             class="h-[34px] px-4 bg-[#CEA549] hover:bg-[#BA923B] text-[#0B0B0D] rounded text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-xs transition-all disabled:opacity-50"
           >
             <Save class="w-3.5 h-3.5" />
-            <span>{{ isSaving ? 'Guardando...' : 'Guardar Evaluación' }}</span>
+            <span>{{ isSaving ? 'Guardando...' : historical ? 'Solo lectura' : selected ? 'Guardar corrección' : 'Guardar evaluación' }}</span>
           </button>
         </div>
       </div>
 
+      <div v-if="currentStudent" class="mt-4 flex flex-wrap items-center gap-3 text-xs">
+        <label for="record-version" class="text-[#CEA549] font-semibold">Historial de evaluaciones</label>
+        <select id="record-version" class="rounded bg-[#303239] px-3 py-2 max-w-full" :disabled="isSaving"
+          :value="selectedKey" @change="loadExistingOrBaselineData(versions.find(v => v.key === ($event.target as HTMLSelectElement).value)?.entry)">
+          <option value="">Nueva evaluación</option>
+          <option v-for="v in versions" :key="v.key" :value="v.key">{{ v.label }}</option>
+        </select>
+        <span v-if="selected?.recordedAt" class="text-slate-300">Guardada el {{ new Date(selected.recordedAt).toLocaleString('es-CL') }}</span>
+        <span class="text-slate-300">{{ historical ? 'Versión histórica de solo lectura' : selected ? 'Las correcciones conservan la versión anterior.' : 'Se guardará un registro independiente.' }}</span>
+      </div>
       <!-- Quick Demographics Banner Strip -->
       <div v-if="currentStudent" class="mt-3 pt-3 border-t border-[#282A30] flex flex-wrap items-center justify-between text-xs gap-3">
         <div class="flex items-center gap-4 flex-wrap">
@@ -843,7 +880,7 @@ function handlePrint() {
           <span class="text-[#8E9097]">
             Protocolo:
             <select
-              v-model="selectedProtocol"
+              v-model="selectedProtocol" :disabled="locked"
               class="bg-[#24262B] text-[#CEA549] font-bold border border-[#3A3D46] rounded px-1.5 py-0.5 ml-1 text-[11px]"
             >
               <option value="clinico_deportivo">Clínico-Deportivo (Encoder/Bosco)</option>
@@ -887,11 +924,11 @@ function handlePrint() {
     <!-- ==================================================================== -->
     <!-- 3. SHEET CONTENTS                                                    -->
     <!-- ==================================================================== -->
-    <div class="p-4 sm:p-6 bg-[#FAF9F6]">
+    <fieldset :disabled="locked" class="min-w-0"><div ref="sheets" class="p-4 sm:p-6 bg-[#FAF9F6]">
       <!-- ------------------------------------------------------------------ -->
       <!-- SHEET 0: 1. Ficha Evaluación Activa                                -->
       <!-- ------------------------------------------------------------------ -->
-      <div v-if="activeTab === 0" class="space-y-6">
+      <div v-if="exporting || activeTab === 0" v-show="activeTab === 0" class="space-y-6">
         <!-- Sub-Banner -->
         <div class="bg-[#191A1D] text-white p-3 rounded-t-md border-l-4 border-[#CEA549] flex items-center justify-between">
           <div>
@@ -913,7 +950,7 @@ function handlePrint() {
             <div>
               <label class="block text-[#6B6D74] font-bold uppercase text-[10px] mb-1">Nombre Completo:</label>
               <input
-                :value="currentStudent?.fullName || 'Seleccione alumno'"
+                :value="selected?.studentName || currentStudent?.fullName || 'Seleccione alumno'"
                 readonly
                 class="w-full h-8 px-2.5 bg-[#FAF9F6] border border-[#DCD8CF] rounded font-bold text-[#191A1D] cursor-not-allowed"
               />
@@ -922,7 +959,7 @@ function handlePrint() {
             <div>
               <label class="block text-[#6B6D74] font-bold uppercase text-[10px] mb-1">Edad (años):</label>
               <input
-                :value="studentAge"
+                :value="selected?.workbookData?.age ?? studentAge"
                 readonly
                 class="w-full h-8 px-2.5 bg-[#FAF9F6] border border-[#DCD8CF] rounded font-bold text-[#191A1D] cursor-not-allowed"
               />
@@ -1184,7 +1221,7 @@ function handlePrint() {
       <!-- ------------------------------------------------------------------ -->
       <!-- SHEET 1: 2. ROM y Patrones                                         -->
       <!-- ------------------------------------------------------------------ -->
-      <div v-else-if="activeTab === 1" class="space-y-6">
+      <div v-if="exporting || activeTab === 1" v-show="activeTab === 1" class="space-y-6">
         <div class="bg-[#191A1D] text-white p-3 rounded-t-md border-l-4 border-[#CEA549]">
           <h3 class="font-bold text-sm tracking-wide">INVERFIT | ANÁLISIS ARTICULAR, ROM Y PATRONES BÁSICOS</h3>
           <p class="text-[11px] text-[#8E9097]">VALORACIÓN CUALITATIVA Y GONIOMÉTRICA DE MOVILIDAD Y ESTABILIDAD</p>
@@ -1283,7 +1320,7 @@ function handlePrint() {
       <!-- ------------------------------------------------------------------ -->
       <!-- SHEET 2: 3. Fuerza Isométrica (FIM)                                -->
       <!-- ------------------------------------------------------------------ -->
-      <div v-else-if="activeTab === 2" class="space-y-6">
+      <div v-if="exporting || activeTab === 2" v-show="activeTab === 2" class="space-y-6">
         <div class="bg-[#191A1D] text-white p-3 rounded-t-md border-l-4 border-[#CEA549]">
           <h3 class="font-bold text-sm tracking-wide">INVERFIT | FUERZA ISOMÉTRICA MÁXIMA (FIM) & ASIMETRÍAS NEUROMUSCULARES</h3>
           <p class="text-[11px] text-[#8E9097]">CENTRO DE ENTRENAMIENTO — IMTP, LEG EXTENSION, LEG CURL Y ABDUCCIÓN DE CADERA</p>
@@ -1450,7 +1487,7 @@ function handlePrint() {
       <!-- ------------------------------------------------------------------ -->
       <!-- SHEET 3: 4. Saltabilidad Bosco / Batería Adulto Mayor              -->
       <!-- ------------------------------------------------------------------ -->
-      <div v-else-if="activeTab === 3" class="space-y-6">
+      <div v-if="exporting || activeTab === 3" v-show="activeTab === 3" class="space-y-6">
         <!-- Older Adults SPPB -->
         <div v-if="selectedProtocol === 'adulto_mayor'" class="space-y-4">
           <div class="bg-[#191A1D] text-white p-3 rounded-t-md border-l-4 border-[#CEA549]">
@@ -1603,7 +1640,7 @@ function handlePrint() {
       <!-- ------------------------------------------------------------------ -->
       <!-- SHEET 4: 5. Perfil F-V (Encoder ADR)                               -->
       <!-- ------------------------------------------------------------------ -->
-      <div v-else-if="activeTab === 4" class="space-y-6">
+      <div v-if="exporting || activeTab === 4" v-show="activeTab === 4" class="space-y-6">
         <div class="bg-[#191A1D] text-white p-3 rounded-t-md border-l-4 border-[#CEA549]">
           <h3 class="font-bold text-sm tracking-wide">INVERFIT | PERFIL FUERZA-VELOCIDAD & 1RM ESTIMADO (ENCODER LINEAL ADR)</h3>
           <p class="text-[11px] text-[#8E9097]">CENTRO DE ENTRENAMIENTO — VELOCIDAD CONCÉNTRICA, CARGA Y ZONAS DE ENTRENAMIENTO</p>
@@ -1767,7 +1804,7 @@ function handlePrint() {
       <!-- ------------------------------------------------------------------ -->
       <!-- SHEET 5: Referencias y Baremos M-F                                 -->
       <!-- ------------------------------------------------------------------ -->
-      <div v-else-if="activeTab === 5" class="space-y-6">
+      <div v-if="exporting || activeTab === 5" v-show="activeTab === 5" class="space-y-6">
         <div class="bg-[#191A1D] text-white p-3 rounded-t-md border-l-4 border-[#CEA549]">
           <h3 class="font-bold text-sm tracking-wide">INVERFIT | COMPENDIO CIENTÍFICO Y NORMAS DE REFERENCIA</h3>
           <p class="text-[11px] text-[#8E9097]">MARCO BIBLIOGRÁFICO DE REFERENCIA (OMS, ACSM, EWGSOP2, VALD, BOSCO, BADILLO)</p>
@@ -1842,18 +1879,18 @@ function handlePrint() {
       <!-- ------------------------------------------------------------------ -->
       <!-- SHEET 6: Seguimiento Histórico                                     -->
       <!-- ------------------------------------------------------------------ -->
-      <div v-else-if="activeTab === 6" class="space-y-6">
+      <div v-if="exporting || activeTab === 6" v-show="activeTab === 6" class="space-y-6">
         <div class="bg-[#191A1D] text-white p-3 rounded-t-md border-l-4 border-[#CEA549]">
-          <h3 class="font-bold text-sm tracking-wide">INVERFIT | REGISTRO EVOLUTIVO TRIMESTRAL</h3>
-          <p class="text-[11px] text-[#8E9097]">CENTRO DE ENTRENAMIENTO — SEGUIMIENTO TRIMESTRAL & PROTOCOLO CLÍNICO-DEPORTIVO (OMS / ACSM)</p>
-          <p class="text-[10px] text-[#CEA549] mt-0.5 font-medium">CONTROL HISTÓRICO DE EVALUACIONES (COMPARATIVA CADA 3 MESES)</p>
+          <h3 class="font-bold text-sm tracking-wide">INVERFIT | REGISTRO EVOLUTIVO</h3>
+          <p class="text-[11px] text-[#8E9097]">CENTRO DE ENTRENAMIENTO — SEGUIMIENTO & PROTOCOLO CLÍNICO-DEPORTIVO (OMS / ACSM)</p>
+          <p class="text-[10px] text-[#CEA549] mt-0.5 font-medium">CONTROL HISTÓRICO DE EVALUACIONES</p>
         </div>
 
         <div class="bg-white border border-[#E2DFD8] rounded-b-md shadow-2xs overflow-hidden">
           <table class="w-full text-left text-xs border-collapse">
             <thead>
               <tr class="bg-[#24262B] text-white">
-                <th class="py-2.5 px-3 font-bold border-r border-[#34373F]">ID Alumno</th>
+                <th class="py-2.5 px-3 font-bold border-r border-[#34373F]">Versión</th>
                 <th class="py-2.5 px-3 font-bold border-r border-[#34373F]">Nombre Completo</th>
                 <th class="py-2.5 px-3 font-bold border-r border-[#34373F] text-center">Sexo (M/F)</th>
                 <th class="py-2.5 px-3 font-bold border-r border-[#34373F] text-center">Fecha Eval</th>
@@ -1861,24 +1898,24 @@ function handlePrint() {
                 <th class="py-2.5 px-3 font-bold border-r border-[#34373F] text-center">Talla (m)</th>
                 <th class="py-2.5 px-3 font-bold border-r border-[#34373F] text-center">IMC (kg/m²)</th>
                 <th class="py-2.5 px-3 font-bold border-r border-[#34373F]">Clasificación IMC</th>
-                <th class="py-2.5 px-3 font-bold text-center">Estado / Tendencia</th>
+                <th class="py-2.5 px-3 font-bold text-center">Tipo</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-[#ECE8E1]">
-              <tr v-for="ev in gymStore.evaluations.filter(e => e.status === 'Registrada')" :key="ev.id" class="hover:bg-slate-50">
-                <td class="py-2 px-3 border-r border-[#ECE8E1] font-mono text-slate-500">{{ ev.id }}</td>
+              <tr v-for="ev in tracking" :key="ev.id" class="hover:bg-slate-50">
+                <td class="py-2 px-3 border-r border-[#ECE8E1] font-mono text-slate-500">V{{ ev.version ?? 1 }}</td>
                 <td class="py-2 px-3 border-r border-[#ECE8E1] font-bold text-[#191A1D]">{{ ev.studentName }}</td>
-                <td class="py-2 px-3 border-r border-[#ECE8E1] text-center font-mono">M</td>
+                <td class="py-2 px-3 border-r border-[#ECE8E1] text-center font-mono">{{ ev.workbookData?.studentCustomGender || '—' }}</td>
                 <td class="py-2 px-3 border-r border-[#ECE8E1] text-center">{{ ev.date }}</td>
-                <td class="py-2 px-3 border-r border-[#ECE8E1] text-center font-bold">{{ ev.anthropometry?.weightKg || '78.5' }}</td>
-                <td class="py-2 px-3 border-r border-[#ECE8E1] text-center">{{ ev.anthropometry?.heightCm ? (ev.anthropometry.heightCm/100).toFixed(2) : '1.76' }}</td>
+                <td class="py-2 px-3 border-r border-[#ECE8E1] text-center font-bold">{{ ev.anthropometry?.weightKg ?? '—' }}</td>
+                <td class="py-2 px-3 border-r border-[#ECE8E1] text-center">{{ ev.anthropometry?.heightCm ? (ev.anthropometry.heightCm/100).toFixed(2) : '—' }}</td>
                 <td class="py-2 px-3 border-r border-[#ECE8E1] text-center bg-[#FFFF99] font-black border border-amber-300">
                   {{ ev.anthropometry?.imc || '—' }}
                 </td>
                 <td class="py-2 px-3 border-r border-[#ECE8E1] font-semibold text-slate-700">{{ ev.anthropometry?.imcClassification || '—' }}</td>
                 <td class="py-2 px-3 text-center">
                   <span class="px-2 py-0.5 rounded text-[11px] bg-[#E6F4EA] text-[#137333] font-semibold">
-                    Óptimo / Saludable
+                    {{ ev.type }}
                   </span>
                 </td>
               </tr>
@@ -1886,7 +1923,7 @@ function handlePrint() {
           </table>
         </div>
       </div>
-    </div>
+    </div></fieldset>
 
     <!-- ==================================================================== -->
     <!-- 4. BOTTOM STATUS BAR                                                 -->
@@ -1896,7 +1933,7 @@ function handlePrint() {
         <span class="w-2 h-2 rounded-full bg-[#CEA549]"></span>
         <span class="text-white font-semibold">Evaluación Oficial Activa</span>
         <span class="text-[#3A3D46]">|</span>
-        <span class="text-[#8E9097]">Autoguardado en Almacén Local / API Go REST</span>
+        <span class="text-[#8E9097]">Guarda los cambios antes de salir</span>
       </div>
 
       <div class="flex items-center gap-3">
@@ -1905,10 +1942,10 @@ function handlePrint() {
         </span>
         <button
           @click="handleSaveWorkbook"
-          :disabled="isSaving"
+          :disabled="locked || !currentStudent"
           class="px-3 py-1 bg-[#CEA549] hover:bg-[#BA923B] text-[#0B0B0D] rounded text-xs font-bold transition-colors cursor-pointer shadow-xs"
         >
-          {{ isSaving ? 'Guardando...' : 'Guardar Ficha' }}
+          {{ isSaving ? 'Guardando...' : historical ? 'Solo lectura' : selected ? 'Guardar corrección' : 'Guardar ficha' }}
         </button>
       </div>
     </div>

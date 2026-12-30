@@ -25,24 +25,28 @@ type CreateStudentRequest struct {
 // UpdateStudentRequest representa el payload recibido en PUT /api/v1/students/:id.
 // Se utilizan punteros para permitir modificaciones parciales seguras.
 type UpdateStudentRequest struct {
-	FullName            *string            `json:"fullName"`
-	Frequency           *string            `json:"frequency"`
-	Email               *string            `json:"email"`
-	Phone               *string            `json:"phone"`
-	PlanName            *string            `json:"planName"`
-	MembershipStatus    *string            `json:"membershipStatus"`
-	FixedSchedule       *string            `json:"fixedSchedule"`
-	MembershipStartDate *string            `json:"membershipStartDate"`
-	MembershipDueDate   *string            `json:"membershipDueDate"`
-	Notes               *string            `json:"notes"`
-	HealthConditions    *string            `json:"healthConditions"`
-	EmergencyContact    *string            `json:"emergencyContact"`
-	Onboarding          *StudentOnboarding `json:"onboarding,omitempty"`
+	Clinical             *ClinicalFields    `json:"clinical"`
+	MedicalAuthor        string             `json:"medicalAuthor"`
+	ExpectedMedicalCount *int               `json:"expectedMedicalCount"`
+	FullName             *string            `json:"fullName"`
+	Frequency            *string            `json:"frequency"`
+	Email                *string            `json:"email"`
+	Phone                *string            `json:"phone"`
+	PlanName             *string            `json:"planName"`
+	MembershipStatus     *string            `json:"membershipStatus"`
+	FixedSchedule        *string            `json:"fixedSchedule"`
+	MembershipStartDate  *string            `json:"membershipStartDate"`
+	MembershipDueDate    *string            `json:"membershipDueDate"`
+	Notes                *string            `json:"notes"`
+	HealthConditions     *string            `json:"healthConditions"`
+	EmergencyContact     *string            `json:"emergencyContact"`
+	Onboarding           *StudentOnboarding `json:"onboarding,omitempty"`
 }
 
 // StudentResponse representa el objeto JSON que se expone al frontend Vue.
 // Es 100% compatible con la interfaz TypeScript 'Student'.
 type StudentResponse struct {
+	MedicalHistory      []MedicalVersion   `json:"medicalHistory,omitempty"`
 	ID                  string             `json:"id"`
 	FullName            string             `json:"fullName"`
 	Email               string             `json:"email"`
@@ -95,6 +99,7 @@ func ToStudentResponse(s *Student) StudentResponse {
 		HealthConditions:    strings.TrimSpace(s.HealthConditions),
 		EmergencyContact:    strings.TrimSpace(s.EmergencyContact),
 		Onboarding:          s.Onboarding,
+		MedicalHistory:      s.MedicalHistory,
 		CreatedAt:           createdAtStr,
 		UpdatedAt:           updatedAtStr,
 	}

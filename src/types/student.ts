@@ -1,3 +1,4 @@
+import type { ClinicalFields, MedicalVersion } from '@/services/medical'
 export type FrequencyType = '1 vez/sem.' | '2 veces/sem.' | '3 veces/sem.' | '4 veces/sem.'
 
 export type StudentStatus = 'Activo' | 'Por revisar' | 'Inactivo'
@@ -42,6 +43,10 @@ export interface StudentOnboarding {
 }
 
 export interface Student {
+  medicalHistory?: MedicalVersion[]
+  clinical?: ClinicalFields
+  expectedMedicalCount?: number
+  medicalAuthor?: string
   id: string
   fullName: string
   email: string

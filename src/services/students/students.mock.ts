@@ -1,3 +1,4 @@
+import { updateMedicalHistory } from '../medical'
 import { storage } from '../storage'
 import type { Student, CreateStudentDTO, Payment, Evaluation, ContractConsent } from '@/types'
 
@@ -13,7 +14,7 @@ export class StudentMockService {
 
   async create(dto: CreateStudentDTO): Promise<Student> {
     const list = storage.getStudents()
-    const newId = `alu-${String(list.length + 1).padStart(2, '0')}-${Date.now().toString().slice(-4)}`
+    const newId = `alu-${crypto.randomUUID()}`
 
     const newStudent: Student = {
       id: newId,
@@ -30,7 +31,7 @@ export class StudentMockService {
       healthConditions: dto.healthConditions || (dto.onboarding?.chronicDiseases ? `Crónicas: ${dto.onboarding.chronicDiseases}` : 'Sin observaciones de salud registradas'),
       emergencyContact: dto.emergencyContact || 'Por registrar',
       onboarding: dto.onboarding,
-      createdAt: new Date().toISOString().split('T')[0]
+      createdAt: new Date().toISOString()
     }
 
     // Save student
@@ -39,7 +40,7 @@ export class StudentMockService {
     // Create synchronized initial payment record for mock demonstration
     const payments = storage.getPayments()
     const newPayment: Payment = {
-      id: `pay-${Date.now().toString().slice(-6)}`,
+      id: `pay-${crypto.randomUUID()}`,
       studentId: newStudent.id,
       studentName: newStudent.fullName,
       planName: newStudent.planName,
@@ -60,7 +61,7 @@ export class StudentMockService {
     // Create synchronized initial evaluation record for mock demonstration
     const evaluations = storage.getEvaluations()
     const newEval: Evaluation = {
-      id: `eval-${Date.now().toString().slice(-6)}`,
+      id: `eval-${crypto.randomUUID()}`,
       studentId: newStudent.id,
       studentName: newStudent.fullName,
       date: 'Por registrar',
@@ -82,13 +83,13 @@ export class StudentMockService {
     const contracts = storage.getContracts()
     const isConsentGiven = !!dto.onboarding?.consentAccepted
     const newContract: ContractConsent = {
-      id: `cnt-${Date.now().toString().slice(-6)}`,
+      id: `cnt-${crypto.randomUUID()}`,
       studentId: newStudent.id,
       studentName: newStudent.fullName,
       documentType: 'Términos y condiciones',
       status: isConsentGiven ? 'Aceptado' : 'Pendiente',
       date: isConsentGiven ? (dto.onboarding?.consentTimestamp?.split('T')[0] || new Date().toISOString().split('T')[0]) : 'Por registrar',
-      termsVersion: 'v1.0 (2026)',
+      termsVersion: dto.onboarding?.termsVersion || storage.getTerms().find(t => t.isCurrent)?.version || 'v1.0 (2026)',
       signedCopyAvailable: isConsentGiven,
       notes: isConsentGiven ? 'Consentimiento informado y declaración jurada firmada digitalmente.' : 'Pendiente de aceptación de términos del servicio.'
     }
@@ -103,7 +104,9 @@ export class StudentMockService {
     if (idx === -1) return null
 
     const oldStudent = list[idx]
-    const updatedStudent: Student = { ...oldStudent, ...updates }
+    const medicalHistory = updateMedicalHistory(oldStudent, updates)
+    const { clinical, medicalAuthor, expectedMedicalCount, ...fields } = updates
+    const updatedStudent: Student = { ...oldStudent, ...fields, onboarding: oldStudent.onboarding || fields.onboarding, medicalHistory }
     list[idx] = updatedStudent
     storage.setStudents([...list])
 
@@ -115,11 +118,6 @@ export class StudentMockService {
         p.studentId === id ? { ...p, studentName: newName, planName: updatedStudent.planName, frequency: updatedStudent.frequency } : p
       )
       storage.setPayments(payments)
-
-      const evaluations = storage.getEvaluations().map(e =>
-        e.studentId === id ? { ...e, studentName: newName } : e
-      )
-      storage.setEvaluations(evaluations)
 
       const contracts = storage.getContracts().map(c =>
         c.studentId === id ? { ...c, studentName: newName } : c

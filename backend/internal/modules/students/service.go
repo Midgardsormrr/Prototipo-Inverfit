@@ -178,6 +178,7 @@ func (s *service) Update(ctx context.Context, idStr string, req UpdateStudentReq
 		return nil, err
 	}
 
+	before := student.medicalBaseline()
 	if req.FullName != nil {
 		name := strings.TrimSpace(*req.FullName)
 		if name == "" {
@@ -238,8 +239,15 @@ func (s *service) Update(ctx context.Context, idStr string, req UpdateStudentReq
 		student.EmergencyContact = strings.TrimSpace(*req.EmergencyContact)
 	}
 
-	if req.Onboarding != nil {
+	if req.Onboarding != nil && student.Onboarding == nil {
 		student.Onboarding = req.Onboarding
+		if req.Clinical == nil {
+			fields := student.medicalBaseline().ClinicalFields
+			req.Clinical = &fields
+		}
+	}
+	if err := student.recordMedicalChange(before, req); err != nil {
+		return nil, err
 	}
 
 	if err := s.repo.Update(ctx, student); err != nil {
