@@ -63,16 +63,18 @@ func SanitizeCSVCell(val string) string {
 
 // Payment represents a financial transaction or pending billing record in INVERFIT.
 type Payment struct {
+	VoucherURL           string             `bson:"voucher_url,omitempty"`
+	VoucherFileName      string             `bson:"voucher_file_name,omitempty"`
 	ID                   primitive.ObjectID `bson:"_id,omitempty"`
 	StudentID            primitive.ObjectID `bson:"student_id"`
 	StudentName          string             `bson:"student_name"`
 	PlanName             string             `bson:"plan_name"`
 	Frequency            string             `bson:"frequency"`
-	DueDate              string             `bson:"due_date"`             // "YYYY-MM-DD" or "Por definir"
-	Amount               *int64             `bson:"amount,omitempty"`    // Integer CLP (null if undefined)
-	Status               string             `bson:"status"`               // "Pagado" | "Pendiente" | "Por definir"
+	DueDate              string             `bson:"due_date"`               // "YYYY-MM-DD" or "Por definir"
+	Amount               *int64             `bson:"amount,omitempty"`       // Integer CLP (null if undefined)
+	Status               string             `bson:"status"`                 // "Pagado" | "Pendiente" | "Por definir"
 	PaymentDate          *string            `bson:"payment_date,omitempty"` // "YYYY-MM-DD" or nil
-	PaymentMethod        string             `bson:"payment_method"`        // "Transferencia", "Webpay", etc.
+	PaymentMethod        string             `bson:"payment_method"`         // "Transferencia", "Webpay", etc.
 	TransactionReference string             `bson:"transaction_reference,omitempty"`
 	ReminderSentCount    int                `bson:"reminder_sent_count"`
 	LastReminderAt       *string            `bson:"last_reminder_at,omitempty"`

@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"net/http"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/gin-gonic/gin"
@@ -50,11 +51,26 @@ type Request struct {
 }
 
 type Service struct {
+	publication            sync.RWMutex
 	docs, requests         *mongo.Collection
 	students               students.Service
 	admin, base, key, from string
 	client                 *http.Client
 	wake                   chan struct{}
+}
+
+// AcceptCurrent coordina el registro con las publicaciones de esta instancia.
+func (s *Service) AcceptCurrent(ctx context.Context, version string, persist func() error) error {
+	s.publication.RLock()
+	defer s.publication.RUnlock()
+	doc, err := s.latest(ctx)
+	if err != nil {
+		return students.ErrDatabaseUnavailable
+	}
+	if version != doc.Version {
+		return students.ErrConsentVersionChanged
+	}
+	return persist()
 }
 
 func New(db *mongo.Database, reader students.Service, admin, base, key, from string) *Service {
@@ -68,6 +84,7 @@ func (s *Service) Register(r *gin.Engine) {
 	g.GET("/state", s.state)
 	g.POST("/preview", s.preview)
 	g.POST("/sign", s.sign)
+	g.POST("/read-history", s.history)
 	admin := g.Group("", func(c *gin.Context) {
 		if s.admin == "" || subtle.ConstantTimeCompare([]byte(c.GetHeader("Authorization")), []byte("Bearer "+s.admin)) != 1 {
 			fail(c, 403, "Configura o verifica la clave de administración de términos.")
@@ -146,6 +163,8 @@ func (s *Service) publish(c *gin.Context) {
 		fail(c, 400, "Indica una versión, un título y un contenido válidos.")
 		return
 	}
+	s.publication.Lock()
+	defer s.publication.Unlock()
 	docs, err := s.documents(ctx)
 	if err != nil {
 		unavailable(c)

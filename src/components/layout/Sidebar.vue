@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useRoute, useRouter } from 'vue-router'
+import { computed } from 'vue'
 import {
   LayoutDashboard,
   Calendar,
@@ -26,13 +27,15 @@ const router = useRouter()
 const authStore = useAuthStore()
 
 const navItems = [
-  { name: 'Inicio', path: '/inicio', icon: LayoutDashboard },
-  { name: 'Agenda', path: '/agenda', icon: Calendar },
-  { name: 'Alumnos', path: '/alumnos', icon: Users, matchPrefix: '/alumnos' },
-  { name: 'Membresías y pagos', path: '/membresias-pagos', icon: CreditCard },
-  { name: 'Evaluaciones', path: '/evaluaciones', icon: ClipboardCheck },
-  { name: 'Contratos', path: '/contratos', icon: FileText }
+  { name: 'Inicio', path: '/inicio', icon: LayoutDashboard, admin: true },
+  { name: 'Agenda', path: '/agenda', icon: Calendar, permission: 'agenda' },
+  { name: 'Alumnos', path: '/alumnos', icon: Users, matchPrefix: '/alumnos', permission: 'alumnos' },
+  { name: 'Membresías y pagos', path: '/membresias-pagos', icon: CreditCard, admin: true },
+  { name: 'Evaluaciones', path: '/evaluaciones', icon: ClipboardCheck, permission: 'evaluaciones' },
+  { name: 'Contratos', path: '/contratos', icon: FileText, permission: 'contratos' },
+  { name: 'Coaches', path: '/usuarios', icon: Users, admin: true }
 ]
+const visibleItems = computed(() => navItems.filter(item => item.admin ? authStore.user?.role === 'Administrador' : !item.permission || authStore.can(item.permission)))
 
 function isActive(item: typeof navItems[0]) {
   if (item.matchPrefix) {
@@ -46,9 +49,9 @@ function navigate(path: string) {
   emit('close-mobile')
 }
 
-function handleLogout() {
-  if (confirm('¿Cerrar sesión de Coach Pablo?')) {
-    authStore.logout()
+async function handleLogout() {
+  if (confirm('¿Cerrar sesión?')) {
+    await authStore.logout()
     router.push('/login')
   }
 }
@@ -64,7 +67,7 @@ function handleLogout() {
       <!-- Header with INVERFIT Logo -->
       <div class="px-5 pt-6 pb-4 relative">
         <div class="flex items-center justify-between">
-          <div class="cursor-pointer" @click="navigate('/inicio')">
+          <div class="cursor-pointer" @click="navigate(authStore.home())">
             <BrandLogo variant="dark" :size="24" />
             <p class="text-[11px] font-medium text-[#8E9097] tracking-wider uppercase mt-1">
               Panel del entrenador
@@ -85,7 +88,7 @@ function handleLogout() {
       <!-- Navigation items -->
       <nav class="px-3 space-y-1.5 mt-2">
         <button
-          v-for="item in navItems"
+          v-for="item in visibleItems"
           :key="item.path"
           @click="navigate(item.path)"
           class="w-full h-[42px] rounded-[6px] px-3 flex items-center gap-3 relative text-[14px] transition-all cursor-pointer text-left group"
@@ -119,11 +122,11 @@ function handleLogout() {
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-3">
           <div class="w-[36px] h-[36px] rounded-full bg-[#24262B] border border-[#CEA746]/50 flex items-center justify-center text-[#CEA746] font-bold text-[14px] shadow-xs">
-            P
+            {{ authStore.user?.avatarLetter }}
           </div>
           <div>
-            <p class="text-[13px] font-semibold text-white leading-none">Pablo</p>
-            <p class="text-[11px] text-[#8E9097] mt-1 leading-none">Entrenador</p>
+            <p class="text-[13px] font-semibold text-white leading-none">{{ authStore.user?.name }}</p>
+            <p class="text-[11px] text-[#8E9097] mt-1 leading-none">{{ authStore.user?.role }}</p>
           </div>
         </div>
 

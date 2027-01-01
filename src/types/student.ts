@@ -37,6 +37,7 @@ export interface StudentOnboarding {
 
   // 4. Consentimiento y Firma Digital
   consentAccepted: boolean
+  truthDeclared?: boolean
   consentTimestamp?: string
   digitalSignature?: string // Data URL base64 de la firma táctil
   termsVersion?: string

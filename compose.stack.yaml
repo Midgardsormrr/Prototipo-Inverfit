@@ -34,6 +34,8 @@ services:
     restart: unless-stopped
     environment:
       APP_ENV: ${APP_ENV:-production}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD_BCRYPT: ${ADMIN_PASSWORD_BCRYPT:-}
       HTTP_PORT: 8080
       TERMS_ADMIN_KEY: ${TERMS_ADMIN_KEY:-}
       PUBLIC_APP_URL: ${PUBLIC_APP_URL:-}

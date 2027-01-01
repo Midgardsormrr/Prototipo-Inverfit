@@ -54,6 +54,26 @@ func (r *mongoRepository) Create(ctx context.Context, student *Student) error {
 	student.UpdatedAt = now
 	student.ArchivedAt = nil
 
+	if hash, ok := ctx.Value(onboardingTokenKey{}).(string); ok {
+		var reservation struct {
+			ID primitive.ObjectID `bson:"_id"`
+		}
+		if err := r.collection.FindOne(ctx, bson.M{"onboardingTokenHash": hash}).Decode(&reservation); err != nil {
+			if errors.Is(err, mongo.ErrNoDocuments) {
+				return errOnboardingLink
+			}
+			return err
+		}
+		student.ID = reservation.ID
+		result, err := r.collection.ReplaceOne(ctx, bson.M{"_id": reservation.ID, "onboardingTokenHash": hash}, student)
+		if err != nil {
+			return err
+		}
+		if result.MatchedCount != 1 {
+			return errOnboardingLink
+		}
+		return nil
+	}
 	_, err := r.collection.InsertOne(ctx, student)
 	if err != nil {
 		return fmt.Errorf("error al insertar alumno en MongoDB: %w", err)

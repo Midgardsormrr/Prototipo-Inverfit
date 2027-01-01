@@ -58,6 +58,7 @@ func (h *Handler) ListPayments(c *gin.Context) {
 
 // RegisterPayment handles registering a new payment or confirming a pending one.
 func (h *Handler) RegisterPayment(c *gin.Context) {
+	c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, 3*1024*1024)
 	var req RegisterPaymentRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{
@@ -71,6 +72,10 @@ func (h *Handler) RegisterPayment(c *gin.Context) {
 
 	payment, err := h.service.RegisterPayment(c.Request.Context(), req)
 	if err != nil {
+		if errors.Is(err, ErrInvalidVoucher) {
+			c.JSON(http.StatusBadRequest, gin.H{"error": gin.H{"code": "INVALID_VOUCHER", "message": err.Error()}})
+			return
+		}
 		h.handleError(c, err)
 		return
 	}

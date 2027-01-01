@@ -3,6 +3,7 @@ package payments
 import "errors"
 
 var (
+	ErrInvalidVoucher = errors.New("el comprobante debe ser un PNG, JPEG o PDF válido de hasta 2 MB")
 	// ErrInvalidID indicates that the provided hexadecimal ID is not a valid MongoDB ObjectID.
 	ErrInvalidID = errors.New("identificador de pago inválido")
 

@@ -160,6 +160,7 @@ func main() {
 	var agreements *terms.Service
 	if mongoDB != nil && mongoDB.Database != nil {
 		agreements = terms.New(mongoDB.Database, studentsService, os.Getenv("TERMS_ADMIN_KEY"), os.Getenv("PUBLIC_APP_URL"), os.Getenv("RESEND_API_KEY"), os.Getenv("PAYMENT_EMAIL_FROM"))
+		studentsHandler.UseConsentVerifier(agreements)
 	}
 	scheduleService := schedule.NewService(scheduleRepo, studentReader)
 	scheduleHandler := schedule.NewHandler(scheduleService)

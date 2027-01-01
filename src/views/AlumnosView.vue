@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { onboardingService } from '@/services/onboarding'
+import { useAuthStore } from '@/stores/auth'
 import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useGymStore } from '@/stores/gym'
@@ -8,6 +10,7 @@ import type { Student } from '@/types'
 
 const router = useRouter()
 const gymStore = useGymStore()
+const auth = useAuthStore()
 
 const showRegisterModal = ref(false)
 const searchName = ref('')
@@ -33,16 +36,18 @@ function getStudentEvaluation(studentId: string) {
 }
 
 async function copyPublicLink() {
-  const url = `${window.location.origin}/registro-alumno`
   try {
-    await navigator.clipboard.writeText(url)
-    copiedLink.value = true
-    gymStore.showToast('Enlace copiado al portapapeles. ¡Pégalo en WhatsApp para que el alumno complete su ficha y firma!', 'success', 'Enlace copiado')
-    setTimeout(() => {
-      copiedLink.value = false
-    }, 3000)
-  } catch {
-    gymStore.showToast(`Enlace: ${url}`, 'info')
+    const url = await onboardingService.issue()
+    try {
+      await navigator.clipboard.writeText(url)
+      copiedLink.value = true
+      gymStore.showToast('Enlace de un solo uso copiado.', 'success', 'Enlace copiado')
+      setTimeout(() => { copiedLink.value = false }, 3000)
+    } catch {
+      window.prompt('Copia este enlace de un solo uso:', url)
+    }
+  } catch (err: unknown) {
+    gymStore.showToast(err instanceof Error ? err.message : 'No se pudo generar el enlace.', 'error')
   }
 }
 
@@ -99,6 +104,7 @@ async function handleDelete(studentId: string, name: string) {
 
       <div class="flex items-center gap-2 self-start sm:self-auto flex-wrap">
         <button
+          v-if="auth.user?.role === 'Administrador'"
           @click="copyPublicLink"
           title="Copiar enlace de ficha oficial y consentimiento para enviar por WhatsApp"
           class="h-[40px] px-3.5 bg-white hover:bg-[#FAF9F6] border border-[#DCD8CF] text-[#232321] rounded-[6px] text-[13px] font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs hover:border-[#CEA746]"
@@ -296,8 +302,9 @@ async function handleDelete(studentId: string, name: string) {
 
               <!-- Evaluación -->
               <td class="py-4 px-6 text-[13px]" @click.stop>
+                <span v-if="!auth.can('evaluaciones')" class="text-[#6B6D74]">Sin acceso</span>
                 <router-link
-                  v-if="getStudentEvaluation(student.id)"
+                  v-else-if="getStudentEvaluation(student.id)"
                   :to="'/evaluaciones?studentId=' + student.id"
                   class="inline-flex items-center gap-1 px-2.5 py-1 rounded-[4px] text-[11px] font-bold bg-[#E6F4EA] text-[#137333] border border-[#137333]/20 hover:bg-[#CEEAD6] transition-colors"
                   title="Evaluación física registrada. Clic para ver evaluación"

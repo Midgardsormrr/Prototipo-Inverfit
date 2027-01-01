@@ -79,8 +79,8 @@ export const contractService = {
     storage.set(key,[...requests.filter(r=>r!==found),{studentId,version,token,expires,delivery:'idle',sent:false,reminders:0}])
     return { token, expires, mailReady:false }
   },
-  async history(studentId:string,secret:string) {
-    if (isStudentsApiMode()) return httpClient.post<TermsRequest[]>('terms/history',{studentId},secret)
+  async history(studentId:string,secret:string,coach = false) {
+    if (isStudentsApiMode()) return httpClient.post<TermsRequest[]>(coach ? 'terms/read-history' : 'terms/history',{studentId},coach ? undefined : secret)
     return localRequests().filter(r => r.studentId === studentId && r.signedAt)
   },
   async preview(token:string):Promise<Preview> {

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { Menu, HelpCircle, LogOut, ExternalLink } from 'lucide-vue-next'
+import { Menu, HelpCircle, LogOut } from 'lucide-vue-next'
 import { useAuthStore } from '@/stores/auth'
 import BrandLogo from '@/components/brand/BrandLogo.vue'
 
@@ -19,8 +19,8 @@ const authStore = useAuthStore()
 const showHelpModal = ref(false)
 const showUserMenu = ref(false)
 
-function handleLogout() {
-  authStore.logout()
+async function handleLogout() {
+  await authStore.logout()
   router.push('/login')
 }
 </script>
@@ -53,17 +53,6 @@ function handleLogout() {
 
     <!-- Right: Portal Alumnos, Ayuda, Coach Profile & Logout -->
     <div class="flex items-center gap-3 sm:gap-4 relative">
-      <!-- Direct Link to Public Onboarding Portal -->
-      <router-link
-        to="/registro-alumno"
-        target="_blank"
-        class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#8C6B1B] hover:text-[#614910] hover:bg-[#FAF9F6] rounded-md border border-[#E2DFD8] transition-colors"
-        title="Abrir formulario de onboarding público para alumnos"
-      >
-        <span>Portal Alumnos</span>
-        <ExternalLink class="w-3.5 h-3.5" />
-      </router-link>
-
       <!-- Help Button -->
       <button
         @click="showHelpModal = true"
@@ -81,11 +70,11 @@ function handleLogout() {
         >
           <div
             class="w-[36px] h-[36px] rounded-full bg-[#232321] border border-[#CEA746]/60 flex items-center justify-center text-[14px] font-bold text-[#CEA746] select-none shadow-xs"
-            title="Coach Pablo"
+            :title="authStore.user?.name"
           >
-            P
+            {{ authStore.user?.avatarLetter }}
           </div>
-          <span class="text-xs font-bold text-[#232321] hidden md:inline">Pablo</span>
+          <span class="text-xs font-bold text-[#232321] hidden md:inline">{{ authStore.user?.name }}</span>
         </button>
 
         <!-- Dropdown Menu -->
@@ -95,8 +84,8 @@ function handleLogout() {
           @click="showUserMenu = false"
         >
           <div class="px-4 py-2 border-b border-[#ECE8E1]">
-            <p class="text-xs font-bold text-[#232321]">Coach Pablo</p>
-            <p class="text-[11px] text-[#8E9097]">Entrenador Principal · INVERFIT</p>
+            <p class="text-xs font-bold text-[#232321]">{{ authStore.user?.name }}</p>
+            <p class="text-[11px] text-[#8E9097]">{{ authStore.user?.role }} · INVERFIT</p>
           </div>
 
           <div class="py-1">

@@ -12,12 +12,9 @@ import (
 func CORS(allowedOrigins []string) gin.HandlerFunc {
 	// Mapeo en memoria para búsqueda O(1) de orígenes permitidos
 	allowedMap := make(map[string]bool, len(allowedOrigins))
-	allowAll := false
 	for _, origin := range allowedOrigins {
 		trimmed := strings.TrimSpace(origin)
-		if trimmed == "*" {
-			allowAll = true
-		} else if trimmed != "" {
+		if trimmed != "" && trimmed != "*" {
 			allowedMap[trimmed] = true
 		}
 	}
@@ -27,15 +24,14 @@ func CORS(allowedOrigins []string) gin.HandlerFunc {
 
 		isAllowed := false
 		if origin != "" {
-			if allowAll || allowedMap[origin] {
-				isAllowed = true
-			} else if strings.Contains(origin, "vercel.app") || strings.Contains(origin, "onrender.com") {
+			if allowedMap[origin] {
 				isAllowed = true
 			}
 		}
 
 		if isAllowed {
 			c.Header("Access-Control-Allow-Origin", origin)
+			c.Header("Access-Control-Allow-Credentials", "true")
 			c.Header("Access-Control-Allow-Methods", "GET, POST, PUT, PATCH, DELETE, OPTIONS")
 			c.Header("Access-Control-Allow-Headers", "Origin, Content-Type, Accept, Authorization, X-Requested-With")
 			c.Header("Access-Control-Max-Age", "86400")

@@ -9,18 +9,11 @@ const router = useRouter()
 const route = useRoute()
 const authStore = useAuthStore()
 
-const email = ref('pablo@inverfit.cl')
-const password = ref('inverfit2026')
+const email = ref('')
+const password = ref('')
 const showPassword = ref(false)
-const rememberMe = ref(true)
 const isLoading = ref(false)
 const errorMsg = ref<string | null>(null)
-
-function fillPabloCredentials() {
-  email.value = 'pablo@inverfit.cl'
-  password.value = 'inverfit2026'
-  errorMsg.value = null
-}
 
 async function handleLogin() {
   errorMsg.value = null
@@ -30,14 +23,12 @@ async function handleLogin() {
   }
 
   isLoading.value = true
-  // Small simulated latency for smooth UX
-  await new Promise(r => setTimeout(r, 300))
-
-  const success = authStore.login(email.value, password.value)
+  const success = await authStore.login(email.value, password.value)
   isLoading.value = false
 
   if (success) {
-    const redirect = (route.query.redirect as string) || '/inicio'
+    const candidate = route.query.redirect
+    const redirect = typeof candidate === 'string' && candidate.startsWith('/') && !candidate.startsWith('//') ? candidate : authStore.home()
     router.push(redirect)
   } else {
     errorMsg.value = authStore.authError || 'Credenciales inválidas.'
@@ -70,21 +61,6 @@ async function handleLogin() {
           <p class="text-xs text-[#8E9097] mt-1.5">
             Ingreso exclusivo para gestión operativa de INVERFIT
           </p>
-        </div>
-
-        <!-- Quick Access Helper Chip -->
-        <div class="mb-5 p-3 rounded-lg bg-[#24262B]/80 border border-[#3A3D47] flex items-center justify-between text-xs">
-          <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-[#137333] animate-pulse"></span>
-            <span class="text-[#A0A2A8]">Acceso rápido: <strong>Pablo</strong></span>
-          </div>
-          <button
-            type="button"
-            @click="fillPabloCredentials"
-            class="text-[#CEA746] hover:underline font-bold text-[11px] cursor-pointer"
-          >
-            Autocompletar
-          </button>
         </div>
 
         <!-- Error Alert -->
@@ -148,19 +124,6 @@ async function handleLogin() {
             </div>
           </div>
 
-          <!-- Remember me & Hint -->
-          <div class="flex items-center justify-between text-xs pt-1">
-            <label class="flex items-center gap-2 cursor-pointer text-[#8E9097] hover:text-[#C5C7CE]">
-              <input
-                v-model="rememberMe"
-                type="checkbox"
-                class="rounded border-[#2D3038] bg-[#141518] text-[#CEA746] focus:ring-[#CEA746]"
-              />
-              <span>Recordar sesión</span>
-            </label>
-            <span class="text-[#6B6D74] text-[11px]">Coach Pablo · INVERFIT</span>
-          </div>
-
           <!-- Submit Button -->
           <button
             type="submit"
@@ -173,16 +136,9 @@ async function handleLogin() {
           </button>
         </form>
 
-        <!-- Divider -->
-        <div class="mt-6 pt-5 border-t border-[#2D3038] text-center">
-          <router-link
-            to="/registro-alumno"
-            class="text-xs text-[#8E9097] hover:text-[#CEA746] transition-colors inline-flex items-center gap-1.5"
-          >
-            <span>¿Eres alumno? Ir al registro y consentimiento público</span>
-            <ArrowRight class="w-3 h-3" />
-          </router-link>
-        </div>
+        <p class="mt-6 pt-5 border-t border-[#2D3038] text-center text-xs text-[#8E9097]">
+          Para completar tu ingreso, solicita a Pablo un enlace personal de registro.
+        </p>
       </div>
     </div>
 

@@ -91,7 +91,7 @@ function onEvaluationSaved(ev: { id: string }) {
 
 onMounted(() => {
   fetchStudentData()
-  if (gymStore.isPaymentsApiMode()) {
+  if (auth.user?.role === 'Administrador' && gymStore.isPaymentsApiMode()) {
     gymStore.loadPayments()
   }
 })
@@ -288,7 +288,7 @@ async function handleSendPaymentLink() {
       </div>
 
       <!-- Action: Enviar enlace de pago in Brand Gold -->
-      <div class="flex flex-wrap items-center gap-3">
+      <div v-if="auth.user?.role === 'Administrador'" class="flex flex-wrap items-center gap-3">
         <button
           @click="handleSendPaymentLink"
           class="h-[40px] px-5 bg-[#CEA746] hover:bg-[#BA923B] text-[#0B0B0D] rounded-[6px] text-[14px] font-bold transition-all flex items-center gap-2 cursor-pointer shadow-xs hover:shadow"
@@ -333,6 +333,7 @@ async function handleSendPaymentLink() {
       </button>
 
       <button
+        v-if="auth.user?.role === 'Administrador'"
         @click="currentTab = 'pagos'"
         class="py-3 px-4 text-[13px] font-bold border-b-2 transition-colors cursor-pointer whitespace-nowrap flex items-center gap-1.5"
         :class="currentTab === 'pagos' ? 'border-[#CEA746] text-[#232321]' : 'border-transparent text-[#6B6D74] hover:text-[#232321]'"
@@ -344,6 +345,7 @@ async function handleSendPaymentLink() {
       </button>
 
       <button
+        v-if="auth.can('evaluaciones')"
         @click="openEvaluation('')"
         class="py-3 px-4 text-[13px] font-bold border-b-2 transition-colors cursor-pointer whitespace-nowrap flex items-center gap-1.5"
         :class="currentTab === 'evaluaciones' ? 'border-[#CEA746] text-[#232321]' : 'border-transparent text-[#6B6D74] hover:text-[#232321]'"
@@ -354,9 +356,10 @@ async function handleSendPaymentLink() {
         </span>
       </button>
 
-      <button @click="currentTab = 'evolucion'" class="py-3 px-4 text-[13px] font-bold border-b-2 cursor-pointer"
+      <button v-if="auth.can('evaluaciones')" @click="currentTab = 'evolucion'" class="py-3 px-4 text-[13px] font-bold border-b-2 cursor-pointer"
         :class="currentTab === 'evolucion' ? 'border-[#CEA746]' : 'border-transparent text-[#6B6D74]'">Evolución</button>
       <button
+        v-if="auth.can('contratos')"
         @click="currentTab = 'contrato'"
         class="py-3 px-4 text-[13px] font-bold border-b-2 transition-colors cursor-pointer whitespace-nowrap"
         :class="currentTab === 'contrato' ? 'border-[#CEA746] text-[#232321]' : 'border-transparent text-[#6B6D74] hover:text-[#232321]'"
@@ -404,7 +407,7 @@ async function handleSendPaymentLink() {
       </div>
 
       <!-- Card 2: Contrato y consentimiento -->
-      <div class="bg-white rounded-[10px] border border-[#E2DFD8] p-6 shadow-2xs space-y-4 flex flex-col justify-between">
+      <div v-if="auth.can('contratos')" class="bg-white rounded-[10px] border border-[#E2DFD8] p-6 shadow-2xs space-y-4 flex flex-col justify-between">
         <div>
           <h3 class="text-[16px] font-bold text-[#232321]">Contrato y consentimiento</h3>
 
@@ -444,7 +447,7 @@ async function handleSendPaymentLink() {
       </div>
 
       <!-- Card 3: Últimos pagos -->
-      <div class="bg-white rounded-[10px] border border-[#E2DFD8] p-6 shadow-2xs space-y-4 flex flex-col justify-between">
+      <div v-if="auth.user?.role === 'Administrador'" class="bg-white rounded-[10px] border border-[#E2DFD8] p-6 shadow-2xs space-y-4 flex flex-col justify-between">
         <div>
           <h3 class="text-[16px] font-bold text-[#232321]">Últimos pagos</h3>
 
@@ -489,7 +492,7 @@ async function handleSendPaymentLink() {
       </div>
 
       <!-- Card 4: Evaluaciones y resultados -->
-      <div class="bg-white rounded-[10px] border border-[#E2DFD8] p-6 shadow-2xs space-y-4 flex flex-col justify-between">
+      <div v-if="auth.can('evaluaciones')" class="bg-white rounded-[10px] border border-[#E2DFD8] p-6 shadow-2xs space-y-4 flex flex-col justify-between">
         <div>
           <h3 class="text-[16px] font-bold text-[#232321]">Evaluaciones y resultados</h3>
 

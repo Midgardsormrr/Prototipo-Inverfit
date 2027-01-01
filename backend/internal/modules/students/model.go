@@ -49,6 +49,7 @@ type StudentOnboarding struct {
 
 	// 4. Consentimiento y Firma Digital
 	ConsentAccepted  bool   `bson:"consentAccepted" json:"consentAccepted"`
+	TruthDeclared    bool   `bson:"truthDeclared,omitempty" json:"truthDeclared"`
 	ConsentTimestamp string `bson:"consentTimestamp,omitempty" json:"consentTimestamp"`
 	DigitalSignature string `bson:"digitalSignature,omitempty" json:"digitalSignature"`
 	TermsVersion     string `bson:"termsVersion,omitempty" json:"termsVersion"`

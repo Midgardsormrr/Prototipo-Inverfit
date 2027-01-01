@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { onboardingService } from '@/services/onboarding'
 import { ref } from 'vue'
 import { useGymStore } from '@/stores/gym'
 import type { FrequencyType, StudentStatus, StudentOnboarding } from '@/types'
@@ -83,16 +84,18 @@ function handleBirthDateChange() {
 }
 
 async function copyOnboardingLink() {
-  const url = `${window.location.origin}/registro-alumno`
   try {
-    await navigator.clipboard.writeText(url)
-    copiedOnboardingLink.value = true
-    gymStore.showToast('Enlace copiado al portapapeles. ¡Pégalo en WhatsApp para que el alumno se auto-registre!', 'success', 'Enlace copiado')
-    setTimeout(() => {
-      copiedOnboardingLink.value = false
-    }, 3000)
-  } catch {
-    gymStore.showToast(`Enlace: ${url}`, 'info')
+    const url = await onboardingService.issue()
+    try {
+      await navigator.clipboard.writeText(url)
+      copiedOnboardingLink.value = true
+      gymStore.showToast('Enlace de un solo uso copiado.', 'success', 'Enlace copiado')
+      setTimeout(() => { copiedOnboardingLink.value = false }, 3000)
+    } catch {
+      window.prompt('Copia este enlace de un solo uso:', url)
+    }
+  } catch (err: unknown) {
+    gymStore.showToast(err instanceof Error ? err.message : 'No se pudo generar el enlace.', 'error')
   }
 }
 

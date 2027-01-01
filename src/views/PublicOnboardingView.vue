@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
-import { studentService } from '@/services/students'
+import { onboardingService } from '@/services/onboarding'
 import type { FrequencyType, StudentOnboarding } from '@/types'
 import {
   User,
@@ -20,10 +20,25 @@ import {
 
 import { contractService } from '@/services/contracts'
 import type { TermsVersion } from '@/types'
+import { HttpClientError } from '@/services/api/httpClient'
 const currentTerms = ref<TermsVersion>()
 onMounted(async () => {
   try { currentTerms.value = await contractService.getCurrentTerms() }
   catch { errorMessage.value = 'No se pudieron cargar los términos. Recarga la página antes de firmar.' }
+})
+
+const linkToken = window.location.hash.slice(1)
+const linkState = ref<'checking' | 'valid' | 'invalid'>('checking')
+const linkError = ref('')
+onMounted(async () => {
+  try {
+    if (!linkToken) throw new Error('Solicita a Pablo un enlace personal de registro.')
+    await onboardingService.preview(linkToken)
+    linkState.value = 'valid'
+  } catch (err: unknown) {
+    linkError.value = err instanceof Error ? err.message : 'El enlace no es válido o ya fue utilizado.'
+    linkState.value = 'invalid'
+  }
 })
 
 // Wizard state
@@ -311,7 +326,7 @@ async function handleSubmit() {
       frequentConsumption: form.value.frequentConsumption.trim(),
 
       consentAccepted: true,
-      consentTimestamp: signatureTimestamp.value || new Date().toISOString(),
+      truthDeclared: form.value.consentTruthDeclared,
       digitalSignature: signatureDataUrl.value,
       termsVersion: currentTerms.value?.version
     }
@@ -323,7 +338,7 @@ async function handleSubmit() {
     if (form.value.injuriesPreventExercise === 'Si') healthParts.push('Presenta dolor/limitación física')
     if (form.value.hadCovid === 'Si' && form.value.covidSequelae.trim()) healthParts.push(`Secuelas COVID: ${form.value.covidSequelae.trim()}`)
 
-    await studentService.create({
+    await onboardingService.complete(linkToken, {
       fullName: form.value.fullName.trim(),
       email: form.value.email.trim(),
       phone: form.value.phone.trim(),
@@ -337,8 +352,19 @@ async function handleSubmit() {
     })
 
     submitSuccess.value = true
+    history.replaceState(null, '', location.pathname)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   } catch (err: unknown) {
+    if (err instanceof HttpClientError && err.code === 'TERMS_CHANGED') {
+      clearSignature()
+      form.value.consentTermsRead = false
+      try {
+        currentTerms.value = await contractService.getCurrentTerms()
+      } catch {
+        errorMessage.value = 'No se pudieron cargar los términos vigentes. Recarga la página antes de firmar.'
+        return
+      }
+    }
     errorMessage.value = err instanceof Error ? err.message : 'Ocurrió un error al enviar el formulario. Por favor intenta nuevamente.'
   } finally {
     isSubmitting.value = false
@@ -453,6 +479,9 @@ const whatsappMessageUrl = computed(() => {
       </div>
 
       <!-- ONBOARDING FORM WIZARD -->
+      <div v-else-if="linkState !== 'valid'" class="bg-white rounded-2xl border border-[#E2DFD8] p-6 text-sm" role="status">
+        {{ linkState === 'checking' ? 'Comprobando enlace de registro…' : linkError }}
+      </div>
       <div v-else class="bg-white rounded-2xl border border-[#E2DFD8] shadow-sm overflow-hidden">
         <!-- Progress Stepper Header -->
         <div class="bg-[#FAF9F6] border-b border-[#E2DFD8] p-4 sm:p-6">

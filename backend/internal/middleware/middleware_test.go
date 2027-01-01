@@ -145,3 +145,25 @@ func TestLoggingMiddleware(t *testing.T) {
 		t.Errorf("el log no debe contener parámetros de consulta sensibles (query strings), obtenido: %s", logOutput)
 	}
 }
+
+func TestCORSRejectsUnlistedDomainsAndWildcard(t *testing.T) {
+	r := gin.New()
+	r.Use(CORS([]string{"https://inverfit.example", "*"}))
+	r.GET("/test", func(c *gin.Context) { c.Status(204) })
+	for _, origin := range []string{"https://attacker.vercel.app", "https://vercel.app.attacker.invalid", "https://random.example"} {
+		req := httptest.NewRequest(http.MethodGet, "/test", nil)
+		req.Header.Set("Origin", origin)
+		w := httptest.NewRecorder()
+		r.ServeHTTP(w, req)
+		if got := w.Header().Get("Access-Control-Allow-Origin"); got != "" {
+			t.Errorf("unexpected origin %s accepted as %s", origin, got)
+		}
+	}
+	req := httptest.NewRequest(http.MethodGet, "/test", nil)
+	req.Header.Set("Origin", "https://inverfit.example")
+	w := httptest.NewRecorder()
+	r.ServeHTTP(w, req)
+	if w.Header().Get("Access-Control-Allow-Origin") != "https://inverfit.example" || w.Header().Get("Access-Control-Allow-Credentials") != "true" {
+		t.Fatal("expected explicit origin with credentials")
+	}
+}

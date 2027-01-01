@@ -54,6 +54,9 @@ func NewService(repo Repository, studentReader StudentReader, mailer *PaymentMai
 
 // RegisterPayment handles manual payment registration, matching existing pending records or creating new ones.
 func (s *service) RegisterPayment(ctx context.Context, req RegisterPaymentRequest) (*PaymentResponse, error) {
+	if !validVoucher(req.VoucherURL, req.VoucherFileName) {
+		return nil, ErrInvalidVoucher
+	}
 	stOID, err := primitive.ObjectIDFromHex(strings.TrimSpace(req.StudentID))
 	if err != nil {
 		return nil, ErrInvalidID
@@ -128,6 +131,10 @@ func (s *service) RegisterPayment(ctx context.Context, req RegisterPaymentReques
 		pendingPayment.PaymentDate = &payDateStr
 		pendingPayment.PaymentMethod = method
 		pendingPayment.TransactionReference = txRef
+		if req.VoucherURL != "" {
+			pendingPayment.VoucherURL = req.VoucherURL
+			pendingPayment.VoucherFileName = req.VoucherFileName
+		}
 		if notes != "" {
 			pendingPayment.Notes = notes
 		} else if pendingPayment.Notes == "" {
@@ -141,6 +148,8 @@ func (s *service) RegisterPayment(ctx context.Context, req RegisterPaymentReques
 	} else {
 		// Create new paid payment record
 		newPayment := &Payment{
+			VoucherURL:           req.VoucherURL,
+			VoucherFileName:      req.VoucherFileName,
 			StudentID:            stOID,
 			StudentName:          student.FullName,
 			PlanName:             student.PlanName,

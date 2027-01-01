@@ -3,12 +3,14 @@ import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { FileText, PenLine, RefreshCw } from 'lucide-vue-next'
 import { useGymStore } from '@/stores/gym'
+import { useAuthStore } from '@/stores/auth'
 import ManageTermsModal from '@/components/modals/ManageTermsModal.vue'
 import { contractService, type RequestAction } from '@/services/contracts'
 import { isStudentsApiMode } from '@/services/students'
 import type { ContractConsent, TermsRequest } from '@/types'
 
 const gym = useGymStore()
+const auth = useAuthStore()
 const print = () => window.print()
 const api = isStudentsApiMode()
 const secret = ref('')
@@ -57,9 +59,10 @@ function adminReady() {
   return false
 }
 async function view(c:ContractConsent) {
-  if (!adminReady()) return
+  const coach = auth.user?.role === 'Coach'
+  if (!coach && !adminReady()) return
   try {
-    history.value = await contractService.history(c.studentId,secret.value)
+    history.value = await contractService.history(c.studentId,secret.value,coach)
     version.value = c.termsVersion
     selectedId.value = c.studentId
   } catch (e) { showError(e) }
@@ -103,7 +106,7 @@ onUnmounted(()=>window.clearInterval(timer))
   <div class="space-y-5 max-w-[1150px] mx-auto pb-10">
     <header class="flex justify-between flex-wrap gap-4 items-center">
       <div><h1 class="text-[26px] font-bold">Contratos</h1><p class="text-sm text-stone-500">Términos vigentes, avisos y firmas de los alumnos.</p></div>
-      <button class="primary" @click="adminReady() && (managing=true)" :disabled="!active"><FileText class="size-4"/>Gestionar términos</button>
+      <button v-if="auth.user?.role === 'Administrador'" class="primary" @click="adminReady() && (managing=true)" :disabled="!active"><FileText class="size-4"/>Gestionar términos</button>
     </header>
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
       <div class="panel"><span>Versión vigente</span><strong>{{ active?.version || '—' }}</strong></div>
@@ -112,11 +115,11 @@ onUnmounted(()=>window.clearInterval(timer))
       <div class="panel"><span>Alumnos notificados por correo</span><strong>{{ notified }} / {{ gym.contracts.length }}</strong></div>
     </div>
     <div class="panel space-y-3">
-      <div v-if="api" class="flex gap-3 flex-wrap items-center">
+      <div v-if="api && auth.user?.role === 'Administrador'" class="flex gap-3 flex-wrap items-center">
         <label for="terms-key" class="font-bold">Clave de administración de términos</label>
         <input id="terms-key" v-model="secret" type="password" autocomplete="off" placeholder="Solo para esta pantalla"/>
       </div>
-      <p v-if="!gym.mailReady" class="text-amber-800">{{ api ? 'El servidor no tiene configurado el envío de correos. Puedes solicitar firmas presenciales o compartir enlaces.' : 'Modo demo. Los enlaces funcionan en este navegador y no se envían correos.' }}</p>
+      <p v-if="!gym.mailReady && auth.user?.role === 'Administrador'" class="text-amber-800">{{ api ? 'El servidor no tiene configurado el envío de correos. Puedes solicitar firmas presenciales o compartir enlaces.' : 'Modo demo. Los enlaces funcionan en este navegador y no se envían correos.' }}</p>
       <details>
         <summary class="cursor-pointer font-bold">Historial de términos · {{ gym.terms.length }} versiones</summary>
         <details v-for="doc in gym.terms" :key="doc.version" class="mt-3 p-3 bg-stone-50 rounded">
@@ -136,12 +139,12 @@ onUnmounted(()=>window.clearInterval(timer))
         <thead class="bg-[#232321] text-white"><tr><th>Alumno</th><th>Estado</th><th>Notificaciones</th><th class="text-right">Acciones</th></tr></thead>
         <tbody class="divide-y divide-stone-200">
           <tr v-for="c in filtered" :key="c.id" class="hover:bg-stone-50">
-            <td><router-link class="font-bold text-sm hover:underline" :to="'/alumnos/'+c.studentId">{{ c.studentName }}</router-link><p class="mt-1 text-stone-500">{{ gym.students.find(st=>st.id===c.studentId)?.email }}</p></td>
+            <td><router-link v-if="auth.can('alumnos')" class="font-bold text-sm hover:underline" :to="'/alumnos/'+c.studentId">{{ c.studentName }}</router-link><span v-else class="font-bold text-sm">{{ c.studentName }}</span><p class="mt-1 text-stone-500">{{ gym.students.find(st=>st.id===c.studentId)?.email }}</p></td>
             <td><span class="font-semibold px-2 py-1 rounded whitespace-nowrap" :class="c.status==='Aceptado'?'bg-green-50 text-green-800':'bg-amber-50 text-amber-800'">{{ c.status==='Aceptado' ? 'Firmado' : 'Pendiente' }}</span>
               <p class="mt-2 text-stone-500">{{ c.termsVersion }} · {{ c.date }}</p></td>
             <td>{{ delivery(c) }}<p class="mt-1 text-stone-500">{{ c.request?.reminders || 0 }} / 3 recordatorios</p></td>
             <td><div class="flex flex-wrap gap-1.5 justify-end min-w-[265px]">
-              <template v-if="c.status==='Pendiente'">
+              <template v-if="c.status==='Pendiente' && auth.user?.role === 'Administrador'">
                 <button class="action" @click="issue(c,'link',true)"><PenLine class="size-3"/>Firmar presencialmente</button>
                 <button class="action" @click="issue(c,'link')">Copiar enlace</button>
                 <button v-if="c.request" class="action" @click="issue(c,'renew')">Regenerar</button>

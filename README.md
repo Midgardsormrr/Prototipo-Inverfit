@@ -178,19 +178,12 @@ La aplicación web quedará disponible en: **`http://localhost:5173/`**
 
 ---
 
-## 🔐 Credenciales de Acceso (Coach Pablo)
+## 🔐 Acceso administrativo
 
-Al ingresar a `http://localhost:5173/login`, el sistema presenta una pantalla de inicio de sesión con branding oficial INVERFIT:
-
-| Campo | Valor |
-|---|---|
-| **Correo electrónico** | `pablo@inverfit.cl` |
-| **Contraseña** | `inverfit2026` |
-| **Acceso Rápido** | Se incluye un botón de 1 clic *"Pablo (Coach & Admin)"* para autocompletar credenciales |
+El correo del administrador y el hash de su contraseña se configuran en el servidor mediante `ADMIN_EMAIL` y `ADMIN_PASSWORD_BCRYPT`. Consulta la sección de autenticación para configurarlos. No guardes contraseñas ni hashes reales en el repositorio.
 
 ### 📝 Portal Público de Onboarding y Firma Digital
-Cualquier alumno nuevo puede completar su ficha médica y firmar su consentimiento informado en pantalla táctil/mouse accediendo a la ruta pública:
-- **`http://localhost:5173/registro-alumno`** (No requiere login de entrenador).
+Cada alumno recibe un enlace personal de un solo uso para completar su ficha y firmar el consentimiento. Pablo genera el enlace desde el panel.
 
 ---
 
@@ -254,3 +247,31 @@ En **Contratos → Gestionar términos**, introduce una versión nueva, edita el
 - Para los correos configura `PUBLIC_APP_URL` con el origen HTTPS del frontend, `RESEND_API_KEY` y `PAYMENT_EMAIL_FROM` con el remitente verificado. El frontend debe servir la ruta `/firmar-terminos`. Mantén las claves fuera de las variables VITE. Reinicia la API tras cambiar el entorno.
 - El servidor consulta la cola de MongoDB cada minuto mientras está activo. Si falta configuración, los envíos quedan pendientes y se procesarán al activarla para la versión vigente. Una dirección ausente o de ejemplo requiere corrección y reenvío manual. El indicador de envío refleja la aceptación del proveedor.
 - Cada enlace es personal, sirve una sola vez y vence a los siete días. Regenerarlo invalida el anterior. Tras el primer correo se envían hasta tres recordatorios separados por 72 horas si no hay firma. El servidor renueva el enlace caducado al enviar un recordatorio. Una firma o una publicación posterior detiene los avisos de la versión anterior. Un reenvío manual no consume recordatorios y aplaza el siguiente aviso automático 72 horas.
+
+### Enlaces de registro de alumnos
+
+En modo API, cada acción de copiar enlace genera una invitación distinta para el formulario de ingreso. El alumno abre el enlace y lo usa una sola vez al enviar su ficha. El registro y el consumo de la invitación se realizan mediante una sustitución atómica en MongoDB. Los enlaces no utilizados no tienen vencimiento por tiempo.
+
+Para generar enlaces, configura `TERMS_ADMIN_KEY` en la API. Pablo debe ingresar esa clave al generar cada enlace. El frontend y la API deben desplegarse juntos y el frontend debe usar `VITE_STUDENTS_DATA_SOURCE=api`. El modo demo no admite enlaces compartibles entre dispositivos. Una vez registrado el alumno, volver a abrir el enlace indica que ya no está disponible.
+
+El resto de las operaciones de alumnos requiere una sesión autorizada. La invitación solo permite completar el registro público.
+
+### Acceso administrativo
+
+El panel requiere la API y una cuenta administrativa configurada en el servidor. Define `ADMIN_EMAIL` y `ADMIN_PASSWORD_BCRYPT` en el entorno de la API. La contraseña no debe guardarse en variables VITE ni enviarse al repositorio. Para generar su hash ejecuta `go run ./cmd/hash-admin` desde `backend`; el comando muestra la contraseña mientras se escribe, por lo que debe utilizarse en una terminal privada. Guarda solamente el hash en el gestor de secretos del despliegue.
+
+Configura `CORS_ALLOWED_ORIGINS` con el origen exacto del frontend, por ejemplo `https://prototipo-inverfit.vercel.app`. Para desarrollo incluye `http://localhost:5173` si corresponde. Usa HTTPS y `APP_ENV=production` en producción. La cookie de sesión es HttpOnly, SameSite Strict y Secure en producción; dura ocho horas y el cierre de sesión la invalida.
+
+### Coaches y permisos
+
+Pablo puede crear, editar y desactivar coaches desde la sección **Coaches**. Cada cuenta tiene su propio correo, contraseña de al menos 16 caracteres y hasta 72 bytes, y permisos para agenda, alumnos, evaluaciones y contratos. La contraseña se guarda como hash bcrypt. Pablo define la contraseña inicial y puede reemplazarla desde esa sección. Al cambiarla o desactivar la cuenta se cierran sus sesiones. Los cambios de permisos se comprueban en cada solicitud.
+
+Los pagos y la administración de cuentas son exclusivos del administrador. Los permisos de agenda, alumnos y evaluaciones habilitan las operaciones disponibles en esas secciones, incluidas las modificaciones. Contratos permite consultar documentos y firmas. La publicación y emisión de enlaces siguen reservadas al administrador y usan la clave de términos.
+
+Un coach que no tenga permiso de Contratos no recibe las firmas ni los datos de consentimiento en las respuestas de alumnos. Al cambiar permisos, la API aplica la restricción en la siguiente solicitud. La interfaz comprueba periódicamente la sesión y al volver a enfocarse para actualizar las vistas, por lo que puede tardar más si el navegador suspende una pestaña.
+
+Para utilizar coaches, configura los tres orígenes de datos del frontend en modo API (`VITE_STUDENTS_DATA_SOURCE=api`, `VITE_SCHEDULE_DATA_SOURCE=api` y `VITE_PAYMENTS_DATA_SOURCE=api`). Los datos de demostración de localStorage no ofrecen aislamiento entre cuentas. Las cuentas de coaches se almacenan en MongoDB en `coach_users`. Las sesiones siguen en memoria y esta implementación requiere una única instancia de la API. Al reiniciarla se cierran las sesiones.
+
+Las sesiones y el límite de intentos se almacenan en la memoria del proceso. Esta implementación admite una sola instancia de API; al reiniciarla se cierran las sesiones. Antes de ejecutar varias réplicas hay que usar un almacén compartido y un límite de intentos distribuido. Los registros públicos mediante invitación y la firma de términos siguen abiertos con sus tokens. La clave `TERMS_ADMIN_KEY` sigue siendo necesaria para operaciones administrativas de términos y emisión de enlaces.
+
+Antes de publicar hay que configurar el correo, el hash, los orígenes, las fuentes de datos en modo API y comprobar desde el dominio real que las cookies y el proxy funcionan. El modo de datos de prueba en el navegador no constituye un modo de autenticación autónomo.

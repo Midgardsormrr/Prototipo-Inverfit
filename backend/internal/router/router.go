@@ -1,8 +1,10 @@
 package router
 
 import (
+	"inverfit-backend/internal/auth"
 	"log/slog"
 	"net/http"
+	"os"
 
 	"inverfit-backend/internal/config"
 	"inverfit-backend/internal/database"
@@ -27,6 +29,13 @@ func Setup(cfg *config.Config, db database.Pinger, studentsHandler *students.Han
 	r.Use(middleware.Recovery(logger))
 	r.Use(middleware.Logging(logger))
 	r.Use(middleware.CORS(cfg.CORSAllowedOrigins))
+
+	manager := auth.New(os.Getenv("ADMIN_EMAIL"), os.Getenv("ADMIN_PASSWORD_BCRYPT"), cfg.AppEnv == "production", cfg.CORSAllowedOrigins)
+	if mongoDB, ok := db.(*database.MongoDB); ok && mongoDB != nil && mongoDB.Database != nil {
+		manager.UseUsers(auth.NewMongoUsers(mongoDB.Database))
+	}
+	r.Use(manager.Guard())
+	manager.Register(r)
 
 	// Manejo uniforme de rutas inexistentes (404)
 	r.NoRoute(func(c *gin.Context) {

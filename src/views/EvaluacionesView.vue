@@ -3,12 +3,14 @@ import { ref, computed } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { onMounted } from 'vue'
 import { useGymStore } from '@/stores/gym'
+import { useAuthStore } from '@/stores/auth'
 import { AlertTriangle, Activity, List, Plus, ArrowLeft } from 'lucide-vue-next'
 import PabloEvaluationWorkbook from '@/components/evaluations/PabloEvaluationWorkbook.vue'
 
 const router = useRouter()
 const route = useRoute()
 const gymStore = useGymStore()
+const auth = useAuthStore()
 
 // View Mode: 'list' (general overview of all students) as default, 'workbook' (official evaluation workbook)
 const viewMode = ref<'list' | 'workbook'>('list')
@@ -372,6 +374,7 @@ function goToStudent(studentId: string) {
                       <span>{{ ev.isRegistered ? 'Ver Evaluación →' : 'Evaluar →' }}</span>
                     </button>
                     <button
+                      v-if="auth.can('alumnos')"
                       @click="goToStudent(ev.studentId)"
                       class="text-[#8C6B1B] hover:text-[#614910] hover:underline cursor-pointer font-bold"
                     >

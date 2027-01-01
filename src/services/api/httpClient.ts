@@ -61,6 +61,7 @@ export class HttpClient {
     try {
       const response = await fetch(url, {
         ...options,
+        credentials: 'include',
         headers,
         signal: controller.signal
       })
@@ -84,6 +85,9 @@ export class HttpClient {
       }
 
       if (!response.ok) {
+        if (response.status === 403 && typeof window !== 'undefined') {
+          window.dispatchEvent(new Event('inverfit:access-check'))
+        }
         let errorMsg = `Error HTTP ${response.status}: ${response.statusText}`
         let errorCode = 'HTTP_ERROR'
 

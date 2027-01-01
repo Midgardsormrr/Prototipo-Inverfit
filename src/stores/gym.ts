@@ -1,6 +1,8 @@
 import { contractFor } from '@/services/contracts'
 import { chronological } from '@/services/evaluations'
 import { defineStore } from 'pinia'
+import { useAuthStore } from '@/stores/auth'
+import { httpClient } from '@/services/api/httpClient'
 import { ref, computed } from 'vue'
 import {
   storage,
@@ -91,6 +93,8 @@ export const useGymStore = defineStore('gym', () => {
 
   // Load from services
   async function reloadData() {
+    const auth = useAuthStore()
+    if (auth.user?.role !== 'Administrador') return
     if (!isStudentsApiMode()) {
       students.value = storage.getStudents()
     }
@@ -185,13 +189,16 @@ export const useGymStore = defineStore('gym', () => {
     loadingStudents.value = true
     studentsError.value = null
     try {
-      const list = await studentService.getAll(filter)
+      const auth = useAuthStore()
+      const list = isStudentsApiMode() && !auth.can('alumnos')
+        ? await httpClient.get<Student[]>('students/overview')
+        : await studentService.getAll(filter)
       students.value = list
-      try { await refreshTerms() } catch {
+      try { if (auth.can('contratos')) await refreshTerms() } catch {
         showToast('No se pudieron consultar los términos vigentes.', 'error')
       }
       try {
-        const records = await evaluationService.getAll()
+        const records = auth.can('evaluaciones') ? await evaluationService.getAll() : []
         const ids = new Set(list.map(student => student.id))
         evaluations.value = records.filter(ev => ids.has(ev.studentId)).sort(chronological).reverse()
       } catch {
@@ -220,7 +227,7 @@ export const useGymStore = defineStore('gym', () => {
   window.addEventListener('storage', event => {
     if (event.key?.startsWith('inverfit_terms')) void refreshTerms().catch(() => {})
   })
-  window.addEventListener('focus', () => { void refreshTerms().catch(() => {}) })
+  window.addEventListener('focus', () => { if (useAuthStore().can('contratos')) void refreshTerms().catch(() => {}) })
 
   storage.subscribe(() => {
     reloadData()
@@ -606,12 +613,12 @@ export const useGymStore = defineStore('gym', () => {
   loadStudents().catch(() => {
     // Los errores quedan reflejados en studentsError
   })
-  if (isScheduleApiMode()) {
+  if (isScheduleApiMode() && useAuthStore().can('agenda')) {
     loadSchedule().catch(() => {
       // Los errores quedan reflejados en scheduleError
     })
   }
-  if (isPaymentsApiMode()) {
+  if (isPaymentsApiMode() && useAuthStore().user?.role === 'Administrador') {
     loadPayments().catch(() => {
       // Los errores quedan reflejados en paymentsError
     })

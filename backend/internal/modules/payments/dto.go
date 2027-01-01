@@ -4,6 +4,8 @@ import "time"
 
 // RegisterPaymentRequest represents the payload received when creating or confirming a payment.
 type RegisterPaymentRequest struct {
+	VoucherURL           string `json:"voucherUrl"`
+	VoucherFileName      string `json:"voucherFileName"`
 	StudentID            string `json:"studentId" binding:"required"`
 	Amount               *int64 `json:"amount"`
 	DueDate              string `json:"dueDate"`
@@ -27,6 +29,8 @@ type UpdatePaymentRequest struct {
 // PaymentResponse represents the payment object exposed to the Vue 3 frontend.
 // It is 100% compatible with the TypeScript 'Payment' interface.
 type PaymentResponse struct {
+	VoucherURL           string  `json:"voucherUrl,omitempty"`
+	VoucherFileName      string  `json:"voucherFileName,omitempty"`
 	Notification         string  `json:"notification,omitempty"`
 	ID                   string  `json:"id"`
 	StudentID            string  `json:"studentId"`
@@ -69,6 +73,8 @@ type PaymentFilter struct {
 // ToPaymentResponse transforms a domain Payment model into a JSON-friendly DTO.
 func ToPaymentResponse(p *Payment) PaymentResponse {
 	return PaymentResponse{
+		VoucherURL:           p.VoucherURL,
+		VoucherFileName:      p.VoucherFileName,
 		ID:                   p.ID.Hex(),
 		StudentID:            p.StudentID.Hex(),
 		StudentName:          p.StudentName,

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { onboardingService } from '@/services/onboarding'
 import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useGymStore } from '@/stores/gym'
@@ -324,17 +325,18 @@ async function copyPermanentSumupLink() {
 }
 
 async function copyPublicOnboardingLink() {
-  const url = `${window.location.origin}/registro-alumno`
-  const text = `¡Hola! Te comparto tu enlace de ingreso oficial a INVERFIT para completar tu ficha de salud y firmar tu consentimiento informado:\n${url}`
   try {
-    await navigator.clipboard.writeText(text)
-    copiedOnboardingLink.value = true
-    gymStore.showToast('Enlace de Onboarding copiado. ¡Listo para enviar por WhatsApp!', 'success', 'Enlace copiado')
-    setTimeout(() => {
-      copiedOnboardingLink.value = false
-    }, 3000)
-  } catch {
-    gymStore.showToast(`Enlace: ${url}`, 'info')
+    const url = await onboardingService.issue()
+    try {
+      await navigator.clipboard.writeText(url)
+      copiedOnboardingLink.value = true
+      gymStore.showToast('Enlace de un solo uso copiado.', 'success', 'Enlace copiado')
+      setTimeout(() => { copiedOnboardingLink.value = false }, 3000)
+    } catch {
+      window.prompt('Copia este enlace de un solo uso:', url)
+    }
+  } catch (err: unknown) {
+    gymStore.showToast(err instanceof Error ? err.message : 'No se pudo generar el enlace.', 'error')
   }
 }
 </script>
